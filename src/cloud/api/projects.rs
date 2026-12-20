@@ -22,7 +22,6 @@ crate::open_enum! {
         ComPyxisGreenhopperJiraGhCrossTeamPlanningTemplate => "com.pyxis.greenhopper.jira:gh-cross-team-planning-template",
         ComAtlassianServicedeskSimplifiedItServiceManagement => "com.atlassian.servicedesk:simplified-it-service-management",
         ComAtlassianServicedeskSimplifiedItServiceManagementBasic => "com.atlassian.servicedesk:simplified-it-service-management-basic",
-        ComAtlassianServicedeskSimplifiedItServiceManagementOperations => "com.atlassian.servicedesk:simplified-it-service-management-operations",
         ComAtlassianServicedeskSimplifiedInternalServiceDesk => "com.atlassian.servicedesk:simplified-internal-service-desk",
         ComAtlassianServicedeskSimplifiedExternalServiceDesk => "com.atlassian.servicedesk:simplified-external-service-desk",
         ComAtlassianServicedeskSimplifiedHrServiceDesk => "com.atlassian.servicedesk:simplified-hr-service-desk",
@@ -66,6 +65,19 @@ crate::open_enum! {
         Business => "business",
         CustomerService => "customer_service",
         ProductDiscovery => "product_discovery",
+    }
+}
+
+crate::open_enum! {
+    pub enum GetRecentRequestExpandValue {
+        Description => "description",
+        ProjectKeys => "projectKeys",
+        Lead => "lead",
+        IssueTypes => "issueTypes",
+        Url => "url",
+        Permissions => "permissions",
+        Insight => "insight",
+        Value => "*",
     }
 }
 
@@ -216,6 +228,19 @@ impl<'a> ProjectsService<'a> {
         ProjectsCreateProjectRequest::new(self.client, key, lead_account_id, name)
     }
 
+    /// **Experimental.** Returns a list of up to 20 projects recently viewed by the user that are still visible to the user.
+    ///
+    /// This operation can be accessed anonymously.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Projects are returned only where the user has one of:
+    ///
+    ///  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
+    ///  *  *Administer Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_recent(&self) -> GetRecentRequest<'a> {
+        GetRecentRequest::new(self.client)
+    }
+
     /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of projects visible to the user.
     ///
     /// This operation can be accessed anonymously.
@@ -265,6 +290,31 @@ impl<'a> ProjectsService<'a> {
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn archive_project(&self, project_id_or_key: impl Into<String>) -> ArchiveProjectRequest<'a> {
         ArchiveProjectRequest::new(self.client, project_id_or_key)
+    }
+
+    /// **Experimental.** Deletes a project asynchronously.
+    ///
+    /// This operation is:
+    ///
+    ///  *  transactional, that is, if part of the delete fails the project is not deleted.
+    ///  *  [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn delete_project_asynchronously(
+        &self,
+        project_id_or_key: impl Into<String>,
+    ) -> DeleteProjectAsynchronouslyRequest<'a> {
+        DeleteProjectAsynchronouslyRequest::new(self.client, project_id_or_key)
+    }
+
+    /// **Experimental.** Restores a project that has been archived or placed in the Jira recycle bin.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)for Company managed projects.
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) or *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project for Team managed projects.
+    pub fn restore(&self, project_id_or_key: impl Into<String>) -> RestoreRequest<'a> {
+        RestoreRequest::new(self.client, project_id_or_key)
     }
 
     /// Returns the valid statuses for a project. The statuses are grouped by issue type, as each project has a set of valid issue types and each issue type has a set of valid statuses.
@@ -565,6 +615,82 @@ impl<'a> ProjectsCreateProjectRequest<'a> {
     }
 }
 
+/// **Experimental.** Returns a list of up to 20 projects recently viewed by the user that are still visible to the user.
+///
+/// This operation can be accessed anonymously.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Projects are returned only where the user has one of:
+///
+///  *  *Browse Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
+///  *  *Administer Projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project.
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetRecentRequest<'a> {
+    client: &'a crate::core::Client,
+    expand: Option<Vec<GetRecentRequestExpandValue>>,
+    properties: Option<Vec<StringList>>,
+}
+
+impl<'a> GetRecentRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client, expand: None, properties: None }
+    }
+
+    /// Use [expand](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#expansion) to include additional information in the response. This parameter accepts a comma-separated list. Expanded options include:
+    ///
+    ///  *  `description` Returns the project description.
+    ///  *  `projectKeys` Returns all project keys associated with a project.
+    ///  *  `lead` Returns information about the project lead.
+    ///  *  `issueTypes` Returns all issue types associated with the project.
+    ///  *  `url` Returns the URL associated with the project.
+    ///  *  `permissions` Returns the permissions associated with the project.
+    ///  *  `insight` EXPERIMENTAL. Returns the insight details of total issue count and last issue update time for the project.
+    ///  *  `*` Returns the project with all available expand options.
+    #[must_use]
+    pub fn expand(mut self, value: impl IntoIterator<Item = impl Into<GetRecentRequestExpandValue>>) -> Self {
+        self.expand = Some(value.into_iter().map(Into::into).collect());
+
+        self
+    }
+
+    /// **Experimental.** EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list. Invalid property names are ignored.
+    #[must_use]
+    pub fn properties(mut self, value: impl IntoIterator<Item = StringList>) -> Self {
+        self.properties = Some(value.into_iter().collect());
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/project/recent".to_owned());
+
+        if let Some(value) = &self.expand {
+            config.query.push((
+                "expand".to_owned(),
+                crate::core::QueryValue::Scalar(value.iter().map(ToString::to_string).collect::<Vec<_>>().join(",")),
+            ));
+        }
+
+        if let Some(value) = &self.properties {
+            config.query.push(("properties".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Vec<Project>> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of projects visible to the user.
 ///
 /// This operation can be accessed anonymously.
@@ -590,6 +716,7 @@ pub struct SearchProjectsRequest<'a> {
     status: Option<Vec<SearchProjectsRequestStatus>>,
     properties: Option<Vec<StringList>>,
     property_query: Option<String>,
+    nulls_last: Option<bool>,
 }
 
 impl<'a> SearchProjectsRequest<'a> {
@@ -609,6 +736,7 @@ impl<'a> SearchProjectsRequest<'a> {
             status: None,
             properties: None,
             property_query: None,
+            nulls_last: None,
         }
     }
 
@@ -720,7 +848,7 @@ impl<'a> SearchProjectsRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL. Filter results by project status:
+    /// **Experimental.** EXPERIMENTAL. Filter results by project status:
     ///
     ///  *  `live` Search live projects.
     ///  *  `archived` Search archived projects.
@@ -732,7 +860,7 @@ impl<'a> SearchProjectsRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL. A list of project properties to return for the project. This parameter accepts a comma-separated list.
+    /// A list of project properties to return for the project. This parameter accepts a comma-separated list.
     #[must_use]
     pub fn properties(mut self, value: impl IntoIterator<Item = StringList>) -> Self {
         self.properties = Some(value.into_iter().collect());
@@ -740,10 +868,18 @@ impl<'a> SearchProjectsRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL. A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
+    /// A query string used to search properties. The query string cannot be specified using a JSON object. For example, to search for the value of `nested` from `{"something":{"nested":1,"other":2}}` use `[thepropertykey].something.nested=1`. Note that the propertyQuery key is enclosed in square brackets to enable searching where the propertyQuery key includes dot (.) or equals (=) characters. Note that `thepropertykey` is only returned when included in `properties`.
     #[must_use]
     pub fn property_query(mut self, value: impl Into<String>) -> Self {
         self.property_query = Some(value.into());
+
+        self
+    }
+
+    /// **Experimental.** EXPERIMENTAL. When true, projects without an issue update are sorted last when ordering by `lastIssueUpdatedTime`, in either direction. Ignored for other `orderBy` fields. Requires `expand=insight`, otherwise no project has issue update data to sort by.
+    #[must_use]
+    pub fn nulls_last(mut self, value: bool) -> Self {
+        self.nulls_last = Some(value);
 
         self
     }
@@ -806,6 +942,10 @@ impl<'a> SearchProjectsRequest<'a> {
 
         if let Some(value) = &self.property_query {
             config.query.push(("propertyQuery".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+        }
+
+        if let Some(value) = &self.nulls_last {
+            config.query.push(("nullsLast".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         Ok(config)
@@ -1060,6 +1200,84 @@ impl<'a> ArchiveProjectRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<()> {
         self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Deletes a project asynchronously.
+///
+/// This operation is:
+///
+///  *  transactional, that is, if part of the delete fails the project is not deleted.
+///  *  [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct DeleteProjectAsynchronouslyRequest<'a> {
+    client: &'a crate::core::Client,
+    project_id_or_key: String,
+}
+
+impl<'a> DeleteProjectAsynchronouslyRequest<'a> {
+    fn new(client: &'a crate::core::Client, project_id_or_key: impl Into<String>) -> Self {
+        Self { client, project_id_or_key: project_id_or_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/project/{}/delete", crate::core::encode_path_segment(&self.project_id_or_key)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<TaskProgressObject> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Restores a project that has been archived or placed in the Jira recycle bin.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)for Company managed projects.
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) or *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project for Team managed projects.
+#[derive(Clone)]
+pub struct RestoreRequest<'a> {
+    client: &'a crate::core::Client,
+    project_id_or_key: String,
+}
+
+impl<'a> RestoreRequest<'a> {
+    fn new(client: &'a crate::core::Client, project_id_or_key: impl Into<String>) -> Self {
+        Self { client, project_id_or_key: project_id_or_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/project/{}/restore", crate::core::encode_path_segment(&self.project_id_or_key)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Project> {
+        self.client.send(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

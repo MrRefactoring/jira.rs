@@ -15,7 +15,7 @@ crate::open_enum! {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct ImportScheduleRequest {
     /// The date and time when the first import should execute, in ISO 8601 format (e.g., '2024-01-15T02:00:00Z'). Must be in the future.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startTime",
         default,
@@ -23,9 +23,9 @@ pub struct ImportScheduleRequest {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub start_time: Option<chrono::DateTime<chrono::Utc>>,
+    pub start_time: Option<jiff::Timestamp>,
     /// The date and time when the first import should execute, in ISO 8601 format (e.g., '2024-01-15T02:00:00Z'). Must be in the future.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "startTime", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub start_time: String,
     /// The frequency of the scheduled import. ONCE: runs only at startTime. DAILY: runs every day at the specified time. WEEKLY: runs every 7 days. MONTHLY: runs on the same day of each month.

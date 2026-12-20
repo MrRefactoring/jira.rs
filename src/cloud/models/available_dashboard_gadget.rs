@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The details of the available dashboard gadget.
+/// **Experimental.** The details of the available dashboard gadget.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct AvailableDashboardGadget {

@@ -47,7 +47,7 @@ pub struct GetDeploymentGatingStatusByKey {
     #[serde(rename = "environmentId", default, skip_serializing_if = "Option::is_none")]
     pub environment_id: Option<String>,
     /// Time the deployment gating status was updated.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "updatedTimestamp",
         default,
@@ -55,9 +55,9 @@ pub struct GetDeploymentGatingStatusByKey {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub updated_timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    pub updated_timestamp: Option<jiff::Timestamp>,
     /// Time the deployment gating status was updated.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "updatedTimestamp",
         default,

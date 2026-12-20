@@ -22,7 +22,7 @@ impl<'a> IssueFieldsService<'a> {
         BulkDeleteCustomFieldsRequest::new(self.client, ids)
     }
 
-    /// Returns custom field's options defined in a given context composed of projects and issue types.
+    /// **Experimental.** Returns custom field's options defined in a given context composed of projects and issue types.
     pub fn get_custom_field_options(&self, custom_field_id: impl Into<String>) -> GetCustomFieldOptionsRequest<'a> {
         GetCustomFieldOptionsRequest::new(self.client, custom_field_id)
     }
@@ -251,7 +251,7 @@ impl<'a> BulkDeleteCustomFieldsRequest<'a> {
     }
 }
 
-/// Returns custom field's options defined in a given context composed of projects and issue types.
+/// **Experimental.** Returns custom field's options defined in a given context composed of projects and issue types.
 #[derive(Clone)]
 pub struct GetCustomFieldOptionsRequest<'a> {
     client: &'a crate::core::Client,

@@ -79,7 +79,7 @@ async fn registers_a_webhook_replaces_it_and_unregisters_it() {
     let by_event = server()
         .webhooks()
         .get_webhooks()
-        .event("jira:issue_updated")
+        .event(["jira:issue_updated"])
         .limit(50)
         .send()
         .await
@@ -158,7 +158,7 @@ async fn reports_on_a_webhook_that_has_never_been_delivered() {
         .await
         .expect("the instance reports the transitions the webhook has been through");
 
-    assert!(transitions.is_array(), "the transitions are a list: {transitions}");
+    assert!(transitions.iter().all(|entry| !entry.workflow.is_empty() && !entry.transition.is_empty()));
 
     let latest = server()
         .webhooks()
@@ -167,7 +167,7 @@ async fn reports_on_a_webhook_that_has_never_been_delivered() {
         .await
         .expect("the instance answers for a delivery that never happened");
 
-    assert!(latest.is_null(), "there is no most recent delivery of a webhook that has never fired: {latest}");
+    assert!(latest.is_none(), "there is no most recent delivery of a webhook that has never fired: {latest:?}");
 
     tracker.cleanup().await;
 }

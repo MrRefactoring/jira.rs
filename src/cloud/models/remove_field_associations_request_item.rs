@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Request item for removing field associations.
+/// **Experimental.** Request item for removing field associations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RemoveFieldAssociationsRequestItem {

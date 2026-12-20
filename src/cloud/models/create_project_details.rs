@@ -22,7 +22,6 @@ crate::open_enum! {
         ComPyxisGreenhopperJiraGhCrossTeamPlanningTemplate => "com.pyxis.greenhopper.jira:gh-cross-team-planning-template",
         ComAtlassianServicedeskSimplifiedItServiceManagement => "com.atlassian.servicedesk:simplified-it-service-management",
         ComAtlassianServicedeskSimplifiedItServiceManagementBasic => "com.atlassian.servicedesk:simplified-it-service-management-basic",
-        ComAtlassianServicedeskSimplifiedItServiceManagementOperations => "com.atlassian.servicedesk:simplified-it-service-management-operations",
         ComAtlassianServicedeskSimplifiedInternalServiceDesk => "com.atlassian.servicedesk:simplified-internal-service-desk",
         ComAtlassianServicedeskSimplifiedExternalServiceDesk => "com.atlassian.servicedesk:simplified-external-service-desk",
         ComAtlassianServicedeskSimplifiedHrServiceDesk => "com.atlassian.servicedesk:simplified-hr-service-desk",

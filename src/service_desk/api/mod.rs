@@ -9,6 +9,7 @@ mod info;
 mod knowledgebase;
 mod organization;
 mod request;
+mod requesttype;
 mod servicedesk;
 
 pub use assets::*;
@@ -17,4 +18,5 @@ pub use info::*;
 pub use knowledgebase::*;
 pub use organization::*;
 pub use request::*;
+pub use requesttype::*;
 pub use servicedesk::*;

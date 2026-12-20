@@ -18,7 +18,7 @@ pub struct Reindex {
     pub current_progress: Option<i64>,
     #[serde(rename = "currentSubTask", default, skip_serializing_if = "Option::is_none")]
     pub current_sub_task: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "finishTime",
         default,
@@ -26,8 +26,8 @@ pub struct Reindex {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub finish_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub finish_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "finishTime",
         default,
@@ -37,7 +37,7 @@ pub struct Reindex {
     pub finish_time: Option<String>,
     #[serde(rename = "progressUrl", default, skip_serializing_if = "Option::is_none")]
     pub progress_url: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startTime",
         default,
@@ -45,8 +45,8 @@ pub struct Reindex {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub start_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub start_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startTime",
         default,
@@ -54,7 +54,7 @@ pub struct Reindex {
         deserialize_with = "crate::core::deserialize_timestamp"
     )]
     pub start_time: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "submittedTime",
         default,
@@ -62,8 +62,8 @@ pub struct Reindex {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub submitted_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub submitted_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "submittedTime",
         default,

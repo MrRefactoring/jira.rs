@@ -26,6 +26,20 @@ impl<'a> WorkflowSchemesService<'a> {
         CreateWorkflowSchemeRequest::new(self.client, workflow_scheme)
     }
 
+    /// **Experimental.** Switches a workflow scheme for a project.
+    ///
+    /// Workflow schemes can only be assigned to classic projects.
+    ///
+    /// **Calculating required mappings:** If statuses from the current workflow scheme won't exist in the target workflow scheme, you must provide `mappingsByIssueTypeOverride` to specify how issues with those statuses should be migrated. Use [the required workflow scheme mappings API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-schemes/#api-rest-api-3-workflowscheme-update-mappings-post) to determine which statuses and issue types require mappings.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn switch_workflow_scheme_for_project(
+        &self,
+        workflow_scheme_project_switch: WorkflowSchemeProjectSwitch,
+    ) -> SwitchWorkflowSchemeForProjectRequest<'a> {
+        SwitchWorkflowSchemeForProjectRequest::new(self.client, workflow_scheme_project_switch)
+    }
+
     /// Returns a list of workflow schemes by providing workflow scheme IDs or project IDs.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -304,6 +318,52 @@ impl<'a> CreateWorkflowSchemeRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<WorkflowScheme> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Switches a workflow scheme for a project.
+///
+/// Workflow schemes can only be assigned to classic projects.
+///
+/// **Calculating required mappings:** If statuses from the current workflow scheme won't exist in the target workflow scheme, you must provide `mappingsByIssueTypeOverride` to specify how issues with those statuses should be migrated. Use [the required workflow scheme mappings API](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-workflow-schemes/#api-rest-api-3-workflowscheme-update-mappings-post) to determine which statuses and issue types require mappings.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct SwitchWorkflowSchemeForProjectRequest<'a> {
+    client: &'a crate::core::Client,
+    workflow_scheme_project_switch: WorkflowSchemeProjectSwitch,
+}
+
+impl<'a> SwitchWorkflowSchemeForProjectRequest<'a> {
+    fn new(client: &'a crate::core::Client, workflow_scheme_project_switch: WorkflowSchemeProjectSwitch) -> Self {
+        Self { client, workflow_scheme_project_switch }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            "/rest/api/3/workflowscheme/project/switch".to_owned(),
+        );
+
+        let body = match serde_json::to_value(&self.workflow_scheme_project_switch)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<TaskProgressObject> {
         self.client.send(&self.config()?).await
     }
 

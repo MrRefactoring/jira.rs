@@ -6,6 +6,9 @@ use serde::{Deserialize, Serialize};
 /// The details of the workflows to update.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct WorkflowUpdate {
+    /// A description of the changes made by this update, shown against the new version in the workflow's history. It can't contain control characters, and a blank value is treated as not provided.
+    #[serde(rename = "changeSummary", default, skip_serializing_if = "Option::is_none")]
+    pub change_summary: Option<String>,
     /// The mapping of old to new status ID.
     #[serde(rename = "defaultStatusMappings", default, skip_serializing_if = "Option::is_none")]
     pub default_status_mappings: Option<Vec<StatusMigration>>,
@@ -33,6 +36,7 @@ pub struct WorkflowUpdate {
 
 impl crate::core::Extensible for WorkflowUpdate {
     const FIELDS: &'static [&'static str] = &[
+        "changeSummary",
         "defaultStatusMappings",
         "description",
         "id",

@@ -55,11 +55,32 @@ impl<'a> ScreensService<'a> {
         GetScreensRequest::new(self.client)
     }
 
+    /// **Experimental.** Creates a screen with a default field tab.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn create_screen(&self, screen_details: ScreenDetails) -> CreateScreenRequest<'a> {
+        CreateScreenRequest::new(self.client, screen_details)
+    }
+
     /// Adds a field to the default tab of the default screen.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn add_field_to_default_screen(&self, field_id: impl Into<String>) -> AddFieldToDefaultScreenRequest<'a> {
         AddFieldToDefaultScreenRequest::new(self.client, field_id)
+    }
+
+    /// **Experimental.** Updates a screen. Only screens used in classic projects can be updated.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn update_screen(&self, screen_id: i64, update_screen_details: UpdateScreenDetails) -> UpdateScreenRequest<'a> {
+        UpdateScreenRequest::new(self.client, screen_id, update_screen_details)
+    }
+
+    /// **Experimental.** Deletes a screen. A screen cannot be deleted if it is used in a screen scheme, workflow, or workflow draft.
+    ///
+    /// Only screens used in classic projects can be deleted.
+    pub fn delete_screen(&self, screen_id: i64) -> DeleteScreenRequest<'a> {
+        DeleteScreenRequest::new(self.client, screen_id)
     }
 
     /// Returns the fields that can be added to a tab on a screen.
@@ -297,6 +318,45 @@ impl<'a> GetScreensRequest<'a> {
     }
 }
 
+/// **Experimental.** Creates a screen with a default field tab.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct CreateScreenRequest<'a> {
+    client: &'a crate::core::Client,
+    screen_details: ScreenDetails,
+}
+
+impl<'a> CreateScreenRequest<'a> {
+    fn new(client: &'a crate::core::Client, screen_details: ScreenDetails) -> Self {
+        Self { client, screen_details }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/screens".to_owned());
+
+        let body = match serde_json::to_value(&self.screen_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Screen> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// Adds a field to the default tab of the default screen.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -316,6 +376,84 @@ impl<'a> AddFieldToDefaultScreenRequest<'a> {
         let config = crate::core::RequestConfig::new(
             crate::core::Method::POST,
             format!("/rest/api/3/screens/addToDefault/{}", crate::core::encode_path_segment(&self.field_id)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Updates a screen. Only screens used in classic projects can be updated.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct UpdateScreenRequest<'a> {
+    client: &'a crate::core::Client,
+    screen_id: i64,
+    update_screen_details: UpdateScreenDetails,
+}
+
+impl<'a> UpdateScreenRequest<'a> {
+    fn new(client: &'a crate::core::Client, screen_id: i64, update_screen_details: UpdateScreenDetails) -> Self {
+        Self { client, screen_id, update_screen_details }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!("/rest/api/3/screens/{}", self.screen_id),
+        );
+
+        let body = match serde_json::to_value(&self.update_screen_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Screen> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Deletes a screen. A screen cannot be deleted if it is used in a screen scheme, workflow, or workflow draft.
+///
+/// Only screens used in classic projects can be deleted.
+#[derive(Clone)]
+pub struct DeleteScreenRequest<'a> {
+    client: &'a crate::core::Client,
+    screen_id: i64,
+}
+
+impl<'a> DeleteScreenRequest<'a> {
+    fn new(client: &'a crate::core::Client, screen_id: i64) -> Self {
+        Self { client, screen_id }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!("/rest/api/3/screens/{}", self.screen_id),
         );
 
         Ok(config)

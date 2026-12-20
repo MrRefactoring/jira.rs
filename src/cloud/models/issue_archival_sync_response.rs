@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Number of archived/unarchived issues and list of errors that occurred during the action, if any.
+/// **Experimental.** Number of archived/unarchived issues and list of errors that occurred during the action, if any.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IssueArchivalSyncResponse {

@@ -12,12 +12,12 @@ impl<'a> ProjectPropertiesService<'a> {
         Self { client }
     }
 
-    /// Returns the keys of all properties for the project identified by the key or by the id.
+    /// **Experimental.** Returns the keys of all properties for the project identified by the key or by the id.
     pub fn get_project_property_keys(&self, project_id_or_key: impl Into<String>) -> GetProjectPropertyKeysRequest<'a> {
         GetProjectPropertyKeysRequest::new(self.client, project_id_or_key)
     }
 
-    /// Returns the value of the property with a given key from the project identified by the key or by the id.
+    /// **Experimental.** Returns the value of the property with a given key from the project identified by the key or by the id.
     pub fn get_project_property(
         &self,
         project_id_or_key: impl Into<String>,
@@ -26,7 +26,7 @@ impl<'a> ProjectPropertiesService<'a> {
         GetProjectPropertyRequest::new(self.client, project_id_or_key, property_key)
     }
 
-    /// Sets the value of the specified project's property. You can use this resource to store a custom data against the project identified by the key or by the id. The user who stores the data is required to have permissions to administer the project.
+    /// **Experimental.** Sets the value of the specified project's property. You can use this resource to store a custom data against the project identified by the key or by the id. The user who stores the data is required to have permissions to administer the project.
     pub fn set_project_property(
         &self,
         project_id_or_key: impl Into<String>,
@@ -36,7 +36,7 @@ impl<'a> ProjectPropertiesService<'a> {
         SetProjectPropertyRequest::new(self.client, project_id_or_key, property_key, body)
     }
 
-    /// Removes the property from the project identified by the key or by the id.
+    /// **Experimental.** Removes the property from the project identified by the key or by the id.
     pub fn delete_project_property(
         &self,
         project_id_or_key: impl Into<String>,
@@ -46,7 +46,7 @@ impl<'a> ProjectPropertiesService<'a> {
     }
 }
 
-/// Returns the keys of all properties for the project identified by the key or by the id.
+/// **Experimental.** Returns the keys of all properties for the project identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetProjectPropertyKeysRequest<'a> {
     client: &'a crate::core::Client,
@@ -79,7 +79,7 @@ impl<'a> GetProjectPropertyKeysRequest<'a> {
     }
 }
 
-/// Returns the value of the property with a given key from the project identified by the key or by the id.
+/// **Experimental.** Returns the value of the property with a given key from the project identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetProjectPropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -121,7 +121,7 @@ impl<'a> GetProjectPropertyRequest<'a> {
     }
 }
 
-/// Sets the value of the specified project's property. You can use this resource to store a custom data against the project identified by the key or by the id. The user who stores the data is required to have permissions to administer the project.
+/// **Experimental.** Sets the value of the specified project's property. You can use this resource to store a custom data against the project identified by the key or by the id. The user who stores the data is required to have permissions to administer the project.
 #[derive(Clone)]
 pub struct SetProjectPropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -167,7 +167,7 @@ impl<'a> SetProjectPropertyRequest<'a> {
     }
 }
 
-/// Removes the property from the project identified by the key or by the id.
+/// **Experimental.** Removes the property from the project identified by the key or by the id.
 #[derive(Clone)]
 pub struct DeleteProjectPropertyRequest<'a> {
     client: &'a crate::core::Client,

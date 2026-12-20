@@ -10,15 +10,15 @@ pub struct AttachmentJson {
     pub author: Option<UserDetails>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub content: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub created: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

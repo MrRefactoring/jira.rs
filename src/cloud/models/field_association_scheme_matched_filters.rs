@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Matched filters for field association scheme search.
+/// **Experimental.** Matched filters for field association scheme search.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldAssociationSchemeMatchedFilters {

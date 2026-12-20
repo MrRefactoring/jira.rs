@@ -43,6 +43,16 @@ impl<'a> IssueNotificationSchemesService<'a> {
         GetNotificationSchemesRequest::new(self.client)
     }
 
+    /// **Experimental.** Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn create_notification_scheme(
+        &self,
+        create_notification_scheme_details: CreateNotificationSchemeDetails,
+    ) -> CreateNotificationSchemeRequest<'a> {
+        CreateNotificationSchemeRequest::new(self.client, create_notification_scheme_details)
+    }
+
     /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) mapping of project that have notification scheme assigned. You can provide either one or multiple notification scheme IDs or project IDs to filter by. If you don't provide any, this will return a list of all mappings. Note that only company-managed (classic) projects are supported. This is because team-managed projects don't have a concept of a default notification scheme. The mappings are ordered by projectId.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -57,6 +67,17 @@ impl<'a> IssueNotificationSchemesService<'a> {
         GetNotificationSchemeRequest::new(self.client, id)
     }
 
+    /// **Experimental.** Updates a notification scheme.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn update_notification_scheme(
+        &self,
+        id: impl Into<String>,
+        update_notification_scheme_details: UpdateNotificationSchemeDetails,
+    ) -> UpdateNotificationSchemeRequest<'a> {
+        UpdateNotificationSchemeRequest::new(self.client, id, update_notification_scheme_details)
+    }
+
     /// Adds notifications to a notification scheme. You can add up to 1000 notifications per request.
     ///
     /// *Deprecated: The notification type `EmailAddress` is no longer supported in Cloud. Refer to the [changelog](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-1031) for more details.*
@@ -68,6 +89,16 @@ impl<'a> IssueNotificationSchemesService<'a> {
         add_notifications_details: AddNotificationsDetails,
     ) -> AddNotificationsRequest<'a> {
         AddNotificationsRequest::new(self.client, id, add_notifications_details)
+    }
+
+    /// **Experimental.** Deletes a notification scheme.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn delete_notification_scheme(
+        &self,
+        notification_scheme_id: impl Into<String>,
+    ) -> DeleteNotificationSchemeRequest<'a> {
+        DeleteNotificationSchemeRequest::new(self.client, notification_scheme_id)
     }
 
     /// Removes a notification from a notification scheme.
@@ -217,6 +248,49 @@ impl<'a> GetNotificationSchemesRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<Page<NotificationScheme>> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct CreateNotificationSchemeRequest<'a> {
+    client: &'a crate::core::Client,
+    create_notification_scheme_details: CreateNotificationSchemeDetails,
+}
+
+impl<'a> CreateNotificationSchemeRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        create_notification_scheme_details: CreateNotificationSchemeDetails,
+    ) -> Self {
+        Self { client, create_notification_scheme_details }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/notificationscheme".to_owned());
+
+        let body = match serde_json::to_value(&self.create_notification_scheme_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<NotificationSchemeId> {
         self.client.send(&self.config()?).await
     }
 
@@ -394,6 +468,53 @@ impl<'a> GetNotificationSchemeRequest<'a> {
     }
 }
 
+/// **Experimental.** Updates a notification scheme.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct UpdateNotificationSchemeRequest<'a> {
+    client: &'a crate::core::Client,
+    id: String,
+    update_notification_scheme_details: UpdateNotificationSchemeDetails,
+}
+
+impl<'a> UpdateNotificationSchemeRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        id: impl Into<String>,
+        update_notification_scheme_details: UpdateNotificationSchemeDetails,
+    ) -> Self {
+        Self { client, id: id.into(), update_notification_scheme_details }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!("/rest/api/3/notificationscheme/{}", crate::core::encode_path_segment(&self.id)),
+        );
+
+        let body = match serde_json::to_value(&self.update_notification_scheme_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// Adds notifications to a notification scheme. You can add up to 1000 notifications per request.
 ///
 /// *Deprecated: The notification type `EmailAddress` is no longer supported in Cloud. Refer to the [changelog](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-1031) for more details.*
@@ -428,6 +549,44 @@ impl<'a> AddNotificationsRequest<'a> {
         };
 
         config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Deletes a notification scheme.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct DeleteNotificationSchemeRequest<'a> {
+    client: &'a crate::core::Client,
+    notification_scheme_id: String,
+}
+
+impl<'a> DeleteNotificationSchemeRequest<'a> {
+    fn new(client: &'a crate::core::Client, notification_scheme_id: impl Into<String>) -> Self {
+        Self { client, notification_scheme_id: notification_scheme_id.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!(
+                "/rest/api/3/notificationscheme/{}",
+                crate::core::encode_path_segment(&self.notification_scheme_id)
+            ),
+        );
 
         Ok(config)
     }

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The ID of an issue resolution.
+/// **Experimental.** The ID of an issue resolution.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ResolutionId {

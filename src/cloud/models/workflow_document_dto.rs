@@ -7,6 +7,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct WorkflowDocumentDTO {
+    #[serde(rename = "changeSummary", default, skip_serializing_if = "Option::is_none")]
+    pub change_summary: Option<WorkflowChangeSummary>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub created: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

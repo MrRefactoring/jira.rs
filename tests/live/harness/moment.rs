@@ -1,14 +1,14 @@
-#[cfg(feature = "chrono")]
-pub type Moment = chrono::DateTime<chrono::Utc>;
-#[cfg(not(feature = "chrono"))]
+#[cfg(feature = "jiff")]
+pub type Moment = jiff::Timestamp;
+#[cfg(not(feature = "jiff"))]
 pub type Moment = String;
 
-#[cfg(feature = "chrono")]
+#[cfg(feature = "jiff")]
 pub fn rendered(value: &Moment) -> String {
-    value.format("%Y-%m-%dT%H:%M:%S%.3f%z").to_string()
+    value.strftime("%Y-%m-%dT%H:%M:%S%.3f%z").to_string()
 }
 
-#[cfg(not(feature = "chrono"))]
+#[cfg(not(feature = "jiff"))]
 pub fn rendered(value: &Moment) -> String {
     value.clone()
 }

@@ -12,12 +12,12 @@ impl<'a> TerminologyService<'a> {
         Self { client }
     }
 
-    /// Returns a list of all defined names for the default words 'epic' and 'sprint'
+    /// **Experimental.** Returns a list of all defined names for the default words 'epic' and 'sprint'
     pub fn get_all_terminology_entries(&self) -> GetAllTerminologyEntriesRequest<'a> {
         GetAllTerminologyEntriesRequest::new(self.client)
     }
 
-    /// Change epic/sprint names from {originalName} to {newName}. The {newName} will be displayed in Jira instead of {originalName}
+    /// **Experimental.** Change epic/sprint names from {originalName} to {newName}. The {newName} will be displayed in Jira instead of {originalName}
     /// {"originalName"} must be equal to "epic" or "sprint".
     /// There can be only one entry per unique {"originalName"}.
     /// {"newName"} can only consist of alphanumeric characters and spaces e.g. {"newName": "iteration number 2"}.
@@ -28,13 +28,13 @@ impl<'a> TerminologyService<'a> {
         SetTerminologyEntriesRequest::new(self.client, terminology_request)
     }
 
-    /// Returns epic or sprint name as specified in the {originalName} path param
+    /// **Experimental.** Returns epic or sprint name as specified in the {originalName} path param
     pub fn get_terminology_entry(&self, original_name: impl Into<String>) -> GetTerminologyEntryRequest<'a> {
         GetTerminologyEntryRequest::new(self.client, original_name)
     }
 }
 
-/// Returns a list of all defined names for the default words 'epic' and 'sprint'
+/// **Experimental.** Returns a list of all defined names for the default words 'epic' and 'sprint'
 #[derive(Clone)]
 pub struct GetAllTerminologyEntriesRequest<'a> {
     client: &'a crate::core::Client,
@@ -64,7 +64,7 @@ impl<'a> GetAllTerminologyEntriesRequest<'a> {
     }
 }
 
-/// Change epic/sprint names from {originalName} to {newName}. The {newName} will be displayed in Jira instead of {originalName}
+/// **Experimental.** Change epic/sprint names from {originalName} to {newName}. The {newName} will be displayed in Jira instead of {originalName}
 /// {"originalName"} must be equal to "epic" or "sprint".
 /// There can be only one entry per unique {"originalName"}.
 /// {"newName"} can only consist of alphanumeric characters and spaces e.g. {"newName": "iteration number 2"}.
@@ -108,7 +108,7 @@ impl<'a> SetTerminologyEntriesRequest<'a> {
     }
 }
 
-/// Returns epic or sprint name as specified in the {originalName} path param
+/// **Experimental.** Returns epic or sprint name as specified in the {originalName} path param
 #[derive(Clone)]
 pub struct GetTerminologyEntryRequest<'a> {
     client: &'a crate::core::Client,

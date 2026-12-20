@@ -56,6 +56,78 @@
   {
     "surface": "admin",
     "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters",
+    "operation": "listMeters"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}",
+    "operation": "getMeter"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits",
+    "operation": "listAccountMeterLimits"
+  },
+  {
+    "surface": "admin",
+    "method": "PUT",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits",
+    "operation": "setAccountMeterLimits"
+  },
+  {
+    "surface": "admin",
+    "method": "DELETE",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/{accountId}",
+    "operation": "deleteAccountMeterLimit"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/{accountId}",
+    "operation": "getAccountMeterLimit"
+  },
+  {
+    "surface": "admin",
+    "method": "PUT",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/{accountId}",
+    "operation": "setAccountMeterLimit"
+  },
+  {
+    "surface": "admin",
+    "method": "POST",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/search",
+    "operation": "searchAccountMeterLimits"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/summary",
+    "operation": "getMeterSummary"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/usage",
+    "operation": "listAccountMeterUsage"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/usage/{accountId}",
+    "operation": "getAccountMeterUsage"
+  },
+  {
+    "surface": "admin",
+    "method": "POST",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/usage/search",
+    "operation": "searchAccountMeterUsage"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
     "path": "/admin/v1/orgs/{orgId}/policies",
     "operation": "getPolicies"
   },
@@ -106,6 +178,36 @@
     "method": "GET",
     "path": "/admin/v1/orgs/{orgId}/policies/{policyId}/validate",
     "operation": "validatePolicy"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/units",
+    "operation": "getUnits"
+  },
+  {
+    "surface": "admin",
+    "method": "POST",
+    "path": "/admin/v1/orgs/{orgId}/units",
+    "operation": "createUnit"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/units/{unitId}",
+    "operation": "getUnit"
+  },
+  {
+    "surface": "admin",
+    "method": "PATCH",
+    "path": "/admin/v1/orgs/{orgId}/units/{unitId}",
+    "operation": "updateUnit"
+  },
+  {
+    "surface": "admin",
+    "method": "GET",
+    "path": "/admin/v1/orgs/{orgId}/units/jobs/{jobId}",
+    "operation": "getJobStatus"
   },
   {
     "surface": "admin",
@@ -166,6 +268,12 @@
     "method": "GET",
     "path": "/admin/v2/orgs/{orgId}/directories/{directoryId}/groups/{groupId}",
     "operation": "getGroup"
+  },
+  {
+    "surface": "admin",
+    "method": "PUT",
+    "path": "/admin/v2/orgs/{orgId}/directories/{directoryId}/groups/{groupId}",
+    "operation": "updateGroup"
   },
   {
     "surface": "admin",
@@ -1573,6 +1681,24 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/agents/bulk/invoke/batch",
+    "operation": "startBatch"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/agents/bulk/invoke/uniform",
+    "operation": "startUniform"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/agents/sessions/search",
+    "operation": "searchAgentSessions"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/announcementBanner",
     "operation": "getBanner"
@@ -1600,6 +1726,12 @@
     "method": "PUT",
     "path": "/rest/api/3/app/field/{fieldIdOrKey}/value",
     "operation": "updateCustomFieldValue"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/app/field/context/configuration/list",
+    "operation": "getCustomFieldsConfigurations"
   },
   {
     "surface": "cloud",
@@ -1648,6 +1780,18 @@
     "method": "GET",
     "path": "/rest/api/3/attachment/{id}",
     "operation": "getAttachment"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/attachment/{id}/expand/human",
+    "operation": "expandAttachmentForHumans"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/attachment/{id}/expand/raw",
+    "operation": "expandAttachmentForMachines"
   },
   {
     "surface": "cloud",
@@ -1742,6 +1886,12 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/classification-levels",
+    "operation": "getAllUserDataClassificationLevels"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/comment/{commentId}/properties",
     "operation": "getCommentPropertyKeys"
   },
@@ -1808,6 +1958,96 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes",
+    "operation": "getFieldAssociationSchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/config/fieldschemes",
+    "operation": "createFieldAssociationScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/config/fieldschemes/{id}",
+    "operation": "deleteFieldAssociationScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes/{id}",
+    "operation": "getFieldAssociationSchemeById"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/config/fieldschemes/{id}",
+    "operation": "updateFieldAssociationScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/config/fieldschemes/{id}/clone",
+    "operation": "cloneFieldAssociationScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes/{id}/fields",
+    "operation": "searchFieldAssociationSchemeFields"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes/{id}/fields/{fieldId}/parameters",
+    "operation": "getFieldAssociationSchemeItemParameters"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes/{id}/projects",
+    "operation": "searchFieldAssociationSchemeProjects"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/config/fieldschemes/fields",
+    "operation": "removeFieldsAssociatedWithSchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/config/fieldschemes/fields",
+    "operation": "updateFieldsAssociatedWithSchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/config/fieldschemes/fields/parameters",
+    "operation": "removeFieldAssociationSchemeItemParameters"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/config/fieldschemes/fields/parameters",
+    "operation": "updateFieldAssociationSchemeItemParameters"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/config/fieldschemes/projects",
+    "operation": "getProjectsWithFieldSchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/config/fieldschemes/projects",
+    "operation": "associateProjectsToFieldAssociationSchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/configuration",
     "operation": "getConfiguration"
   },
@@ -1855,6 +2095,36 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/dashboard",
+    "operation": "createDashboard"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/dashboard/{dashboardId}/gadget",
+    "operation": "getAllGadgets"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/dashboard/{dashboardId}/gadget",
+    "operation": "addGadget"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/dashboard/{dashboardId}/gadget/{gadgetId}",
+    "operation": "removeGadget"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/dashboard/{dashboardId}/gadget/{gadgetId}",
+    "operation": "updateGadget"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/dashboard/{dashboardId}/items/{itemId}/properties",
     "operation": "getDashboardItemPropertyKeys"
@@ -1879,9 +2149,39 @@
   },
   {
     "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/dashboard/{id}",
+    "operation": "deleteDashboard"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/dashboard/{id}",
     "operation": "getDashboard"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/dashboard/{id}",
+    "operation": "updateDashboard"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/dashboard/{id}/copy",
+    "operation": "copyDashboard"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/dashboard/bulk/edit",
+    "operation": "bulkEditDashboards"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/dashboard/gadgets",
+    "operation": "getAllAvailableDashboardGadgets"
   },
   {
     "surface": "cloud",
@@ -1900,6 +2200,12 @@
     "method": "GET",
     "path": "/rest/api/3/data-policy/project",
     "operation": "getPolicies"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/events",
+    "operation": "getEvents"
   },
   {
     "surface": "cloud",
@@ -1930,6 +2236,12 @@
     "method": "PUT",
     "path": "/rest/api/3/field/{fieldId}",
     "operation": "updateCustomField"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/field/{fieldId}/association/project",
+    "operation": "getFieldProjectAssociations"
   },
   {
     "surface": "cloud",
@@ -2197,6 +2509,12 @@
   },
   {
     "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/filter/{id}/owner",
+    "operation": "changeFilterOwner"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/filter/{id}/permission",
     "operation": "getSharePermissions"
@@ -2276,6 +2594,12 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/group/bulk",
+    "operation": "bulkGetGroups"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/group/member",
     "operation": "getUsersFromGroup"
   },
@@ -2302,6 +2626,18 @@
     "method": "GET",
     "path": "/rest/api/3/groupuserpicker",
     "operation": "findUsersAndGroups"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/instance/license",
+    "operation": "getLicense"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/invalid-jqls-access-log",
+    "operation": "getAuditEntries"
   },
   {
     "surface": "cloud",
@@ -2503,6 +2839,12 @@
   },
   {
     "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/issue/{issueIdOrKey}/worklog",
+    "operation": "bulkDeleteWorklogs"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/issue/{issueIdOrKey}/worklog",
     "operation": "getIssueWorklog"
@@ -2558,6 +2900,24 @@
   {
     "surface": "cloud",
     "method": "POST",
+    "path": "/rest/api/3/issue/{issueIdOrKey}/worklog/move",
+    "operation": "bulkMoveWorklogs"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/issue/archive",
+    "operation": "archiveIssuesAsync"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issue/archive",
+    "operation": "archiveIssues"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
     "path": "/rest/api/3/issue/bulk",
     "operation": "createIssues"
   },
@@ -2578,6 +2938,18 @@
     "method": "GET",
     "path": "/rest/api/3/issue/createmeta/{projectIdOrKey}/issuetypes/{issueTypeId}",
     "operation": "getCreateIssueMetaIssueTypeId"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issue/limit/adf/report",
+    "operation": "getIssueAdfLimitReport"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issue/limit/report",
+    "operation": "getIssueLimitReport"
   },
   {
     "surface": "cloud",
@@ -2608,6 +2980,12 @@
     "method": "POST",
     "path": "/rest/api/3/issue/properties/multi",
     "operation": "bulkSetIssuePropertiesByIssue"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issue/unarchive",
+    "operation": "unarchiveIssues"
   },
   {
     "surface": "cloud",
@@ -2665,9 +3043,21 @@
   },
   {
     "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issues/archive/export",
+    "operation": "exportArchivedIssues"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/issuesecurityschemes",
     "operation": "getIssueSecuritySchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/issuesecurityschemes",
+    "operation": "createIssueSecurityScheme"
   },
   {
     "surface": "cloud",
@@ -2677,9 +3067,87 @@
   },
   {
     "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/{id}",
+    "operation": "updateIssueSecurityScheme"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/issuesecurityschemes/{issueSecuritySchemeId}/members",
     "operation": "getIssueSecurityLevelMembers"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}",
+    "operation": "deleteSecurityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}/level",
+    "operation": "addSecurityLevel"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}",
+    "operation": "removeLevel"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}",
+    "operation": "updateSecurityLevel"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member",
+    "operation": "addSecurityLevelMembers"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/issuesecurityschemes/{schemeId}/level/{levelId}/member/{memberId}",
+    "operation": "removeMemberFromSecurityLevel"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issuesecurityschemes/level",
+    "operation": "getSecurityLevels"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/level/default",
+    "operation": "setDefaultLevels"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issuesecurityschemes/level/member",
+    "operation": "getSecurityLevelMembers"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issuesecurityschemes/project",
+    "operation": "searchProjectsUsingSecuritySchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/issuesecurityschemes/project",
+    "operation": "associateSchemesToProjects"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issuesecurityschemes/search",
+    "operation": "searchSecuritySchemes"
   },
   {
     "surface": "cloud",
@@ -2746,6 +3214,12 @@
     "method": "PUT",
     "path": "/rest/api/3/issuetype/{issueTypeId}/properties/{propertyKey}",
     "operation": "setIssueTypeProperty"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issuetype/project",
+    "operation": "getIssueTypesForProject"
   },
   {
     "surface": "cloud",
@@ -2929,9 +3403,27 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/jql/sanitize",
+    "operation": "sanitiseJqlQueries"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/label",
     "operation": "getAllLabels"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/license/approximateLicenseCount",
+    "operation": "getApproximateLicenseCount"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/license/approximateLicenseCount/product/{applicationKey}",
+    "operation": "getApproximateApplicationLicenseCount"
   },
   {
     "surface": "cloud",
@@ -2977,6 +3469,12 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/notificationscheme",
+    "operation": "createNotificationScheme"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/notificationscheme/{id}",
     "operation": "getNotificationScheme"
@@ -2984,8 +3482,20 @@
   {
     "surface": "cloud",
     "method": "PUT",
+    "path": "/rest/api/3/notificationscheme/{id}",
+    "operation": "updateNotificationScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
     "path": "/rest/api/3/notificationscheme/{id}/notification",
     "operation": "addNotifications"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/notificationscheme/{notificationSchemeId}",
+    "operation": "deleteNotificationScheme"
   },
   {
     "surface": "cloud",
@@ -3073,6 +3583,144 @@
   },
   {
     "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/plans/plan",
+    "operation": "getPlans"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/plans/plan",
+    "operation": "createPlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/plans/plan/{planId}",
+    "operation": "getPlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/plans/plan/{planId}",
+    "operation": "updatePlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/plans/plan/{planId}/archive",
+    "operation": "archivePlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/plans/plan/{planId}/duplicate",
+    "operation": "duplicatePlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/plans/plan/{planId}/team",
+    "operation": "getTeams"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/plans/plan/{planId}/team/atlassian",
+    "operation": "addAtlassianTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}",
+    "operation": "removeAtlassianTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}",
+    "operation": "getAtlassianTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/plans/plan/{planId}/team/atlassian/{atlassianTeamId}",
+    "operation": "updateAtlassianTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/plans/plan/{planId}/team/planonly",
+    "operation": "createPlanOnlyTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/plans/plan/{planId}/team/planonly/{planOnlyTeamId}",
+    "operation": "deletePlanOnlyTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/plans/plan/{planId}/team/planonly/{planOnlyTeamId}",
+    "operation": "getPlanOnlyTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/plans/plan/{planId}/team/planonly/{planOnlyTeamId}",
+    "operation": "updatePlanOnlyTeam"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/plans/plan/{planId}/trash",
+    "operation": "trashPlan"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/policies",
+    "operation": "listPolicies"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/policies/{policyId}/apply",
+    "operation": "addPolicyToProjects"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/policies/{policyId}/remove",
+    "operation": "removePolicyFromProjects"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/policies/project/{projectIdOrKey}",
+    "operation": "getPolicyState"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/policies/project/{projectIdOrKey}/policies",
+    "operation": "setProjectPolicies"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/policies/project/{projectIdOrKey}/rules",
+    "operation": "getProjectRules"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/policies/project/{projectIdOrKey}/validate",
+    "operation": "validatePolicyApplication"
+  },
+  {
+    "surface": "cloud",
     "method": "POST",
     "path": "/rest/api/3/priority",
     "operation": "createPriority"
@@ -3115,6 +3763,54 @@
   },
   {
     "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/priorityscheme",
+    "operation": "getPrioritySchemes"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/priorityscheme",
+    "operation": "createPriorityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/priorityscheme/{schemeId}",
+    "operation": "deletePriorityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/priorityscheme/{schemeId}",
+    "operation": "updatePriorityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/priorityscheme/{schemeId}/priorities",
+    "operation": "getPrioritiesByPriorityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/priorityscheme/{schemeId}/projects",
+    "operation": "getProjectsByPriorityScheme"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/priorityscheme/mappings",
+    "operation": "suggestedPrioritiesForMappings"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/priorityscheme/priorities/available",
+    "operation": "getAvailablePrioritiesByPriorityScheme"
+  },
+  {
+    "surface": "cloud",
     "method": "POST",
     "path": "/rest/api/3/project",
     "operation": "createProject"
@@ -3124,6 +3820,30 @@
     "method": "POST",
     "path": "/rest/api/3/project-template",
     "operation": "createProjectWithCustomTemplate"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/project-template/edit-template",
+    "operation": "editTemplate"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/project-template/live-template",
+    "operation": "liveTemplate"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/project-template/remove-template",
+    "operation": "removeTemplate"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/project-template/save-template",
+    "operation": "saveTemplate"
   },
   {
     "surface": "cloud",
@@ -3194,6 +3914,30 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/project/{projectIdOrKey}/classification-config",
+    "operation": "getProjectClassificationConfig"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/project/{projectIdOrKey}/classification-level/default",
+    "operation": "removeDefaultProjectClassification"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/project/{projectIdOrKey}/classification-level/default",
+    "operation": "getDefaultProjectClassification"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/project/{projectIdOrKey}/classification-level/default",
+    "operation": "updateDefaultProjectClassification"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/project/{projectIdOrKey}/component",
     "operation": "getProjectComponentsPaginated"
   },
@@ -3202,6 +3946,12 @@
     "method": "GET",
     "path": "/rest/api/3/project/{projectIdOrKey}/components",
     "operation": "getProjectComponents"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/project/{projectIdOrKey}/delete",
+    "operation": "deleteProjectAsynchronously"
   },
   {
     "surface": "cloud",
@@ -3238,6 +3988,12 @@
     "method": "PUT",
     "path": "/rest/api/3/project/{projectIdOrKey}/properties/{propertyKey}",
     "operation": "setProjectProperty"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/project/{projectIdOrKey}/restore",
+    "operation": "restore"
   },
   {
     "surface": "cloud",
@@ -3326,6 +4082,12 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/project/recent",
+    "operation": "getRecent"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/project/search",
     "operation": "searchProjects"
   },
@@ -3386,6 +4148,12 @@
   {
     "surface": "cloud",
     "method": "GET",
+    "path": "/rest/api/3/projects/fields",
+    "operation": "getProjectFields"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
     "path": "/rest/api/3/projectvalidate/key",
     "operation": "validateProjectKey"
   },
@@ -3415,9 +4183,45 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/resolution",
+    "operation": "createResolution"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/resolution/{id}",
+    "operation": "deleteResolution"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/resolution/{id}",
     "operation": "getResolution"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/resolution/{id}",
+    "operation": "updateResolution"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/resolution/default",
+    "operation": "setDefaultResolution"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/resolution/move",
+    "operation": "moveResolutions"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/resolution/search",
+    "operation": "searchResolutions"
   },
   {
     "surface": "cloud",
@@ -3478,6 +4282,24 @@
     "method": "GET",
     "path": "/rest/api/3/screens",
     "operation": "getScreens"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/screens",
+    "operation": "createScreen"
+  },
+  {
+    "surface": "cloud",
+    "method": "DELETE",
+    "path": "/rest/api/3/screens/{screenId}",
+    "operation": "deleteScreen"
+  },
+  {
+    "surface": "cloud",
+    "method": "PUT",
+    "path": "/rest/api/3/screens/{screenId}",
+    "operation": "updateScreen"
   },
   {
     "surface": "cloud",
@@ -3544,6 +4366,12 @@
     "method": "POST",
     "path": "/rest/api/3/screens/addToDefault/{fieldId}",
     "operation": "addFieldToDefaultScreen"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/screens/tabs",
+    "operation": "getBulkScreenTabs"
   },
   {
     "surface": "cloud",
@@ -3697,6 +4525,12 @@
   },
   {
     "surface": "cloud",
+    "method": "POST",
+    "path": "/rest/api/3/task/{taskId}/cancel",
+    "operation": "cancelTask"
+  },
+  {
+    "surface": "cloud",
     "method": "GET",
     "path": "/rest/api/3/uiModifications",
     "operation": "getUiModifications"
@@ -3784,6 +4618,18 @@
     "method": "GET",
     "path": "/rest/api/3/user/assignable/search",
     "operation": "findAssignableUsers"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/user/bulk",
+    "operation": "bulkGetUsers"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/user/bulk/migration",
+    "operation": "bulkGetUsersMigration"
   },
   {
     "surface": "cloud",
@@ -3982,6 +4828,12 @@
     "method": "POST",
     "path": "/rest/api/3/webhook",
     "operation": "registerDynamicWebhooks"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/webhook/failed",
+    "operation": "getFailedWebhooks"
   },
   {
     "surface": "cloud",
@@ -4292,6 +5144,12 @@
   {
     "surface": "cloud",
     "method": "POST",
+    "path": "/rest/api/3/workflowscheme/project/switch",
+    "operation": "switchWorkflowSchemeForProject"
+  },
+  {
+    "surface": "cloud",
+    "method": "POST",
     "path": "/rest/api/3/workflowscheme/read",
     "operation": "readWorkflowSchemes"
   },
@@ -4396,6 +5254,12 @@
     "method": "POST",
     "path": "/rest/atlassian-connect/1/migration/workflow/rule/search",
     "operation": "workflowRuleSearch"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/atlassian-connect/1/service-registry",
+    "operation": "services"
   },
   {
     "surface": "cloud",
@@ -4780,6 +5644,12 @@
     "method": "GET",
     "path": "/rest/api/2/avatar/{type}/system",
     "operation": "getAllSystemAvatars"
+  },
+  {
+    "surface": "server",
+    "method": "PUT",
+    "path": "/rest/api/2/cluster/index-snapshot/{nodeId}",
+    "operation": "requestCurrentIndexFromNode"
   },
   {
     "surface": "server",
@@ -7039,6 +7909,120 @@
   },
   {
     "surface": "server",
+    "method": "POST",
+    "path": "/rest/dev-status/1.0/devsummarytable/delete",
+    "operation": "deleteDevelopmentSummary"
+  },
+  {
+    "surface": "server",
+    "method": "POST",
+    "path": "/rest/dev-status/1.0/devsummarytable/migrate",
+    "operation": "startDevelopmentSummaryMigration"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/broken-providers",
+    "operation": "getBrokenProviders"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/bulksummary",
+    "operation": "refreshIssueDevelopmentSummaries"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/detail",
+    "operation": "getIssueDevelopmentStatusDetail"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/stale-issues",
+    "operation": "getStaleIssueIds"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/summary",
+    "operation": "getIssueDevelopmentStatusSummary"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/issue/targets",
+    "operation": "getIssueDevelopmentTargets"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/labs-opt-in",
+    "operation": "getLabsOptIn"
+  },
+  {
+    "surface": "server",
+    "method": "PUT",
+    "path": "/rest/dev-status/1.0/labs-opt-in",
+    "operation": "updateLabsOptIn"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/provider/auth-status",
+    "operation": "getProviderAuthenticationStatus"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/build/config/apps",
+    "operation": "getBuildTriggerApps"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/build/config/apps/{appLinkId}/environments",
+    "operation": "getBuildTriggerEnvironments"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/diagnostics/branchcreated",
+    "operation": "getBranchCreatedTriggerDiagnostics"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/diagnostics/commit",
+    "operation": "getCommitTriggerDiagnostics"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/diagnostics/pullrequestreopened",
+    "operation": "getPullRequestReopenedTriggerDiagnostics"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/diagnostics/pullrequests",
+    "operation": "getPullRequestTriggerDiagnostics"
+  },
+  {
+    "surface": "server",
+    "method": "GET",
+    "path": "/rest/dev-status/1.0/trigger/diagnostics/review",
+    "operation": "getReviewTriggerDiagnostics"
+  },
+  {
+    "surface": "server",
+    "method": "POST",
+    "path": "/rest/dev-status/1.0/webhooks/update-summary",
+    "operation": "updateDevelopmentSummaryFromWebhook"
+  },
+  {
+    "surface": "server",
     "method": "GET",
     "path": "/rest/jira-webhook/1.0/webhooks",
     "operation": "getWebhooks"
@@ -7285,6 +8269,12 @@
   },
   {
     "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/request/{issueIdOrKey}/comment/{commentId}/attachment",
+    "operation": "getCommentAttachments"
+  },
+  {
+    "surface": "serviceDesk",
     "method": "DELETE",
     "path": "/rest/servicedeskapi/request/{issueIdOrKey}/notification",
     "operation": "unsubscribe"
@@ -7351,9 +8341,33 @@
   },
   {
     "surface": "serviceDesk",
+    "method": "DELETE",
+    "path": "/rest/servicedeskapi/request/{requestIdOrKey}/feedback",
+    "operation": "deleteFeedback"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/request/{requestIdOrKey}/feedback",
+    "operation": "getFeedback"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "POST",
+    "path": "/rest/servicedeskapi/request/{requestIdOrKey}/feedback",
+    "operation": "postFeedback"
+  },
+  {
+    "surface": "serviceDesk",
     "method": "POST",
     "path": "/rest/servicedeskapi/request/validate",
     "operation": "validateCustomerRequest"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/requesttype",
+    "operation": "getAllRequestTypes"
   },
   {
     "surface": "serviceDesk",
@@ -7375,9 +8389,27 @@
   },
   {
     "surface": "serviceDesk",
+    "method": "DELETE",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/customer",
+    "operation": "removeCustomers"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/customer",
+    "operation": "getCustomers"
+  },
+  {
+    "surface": "serviceDesk",
     "method": "POST",
     "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/customer",
     "operation": "addCustomers"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "POST",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/customer/invite",
+    "operation": "inviteCustomer"
   },
   {
     "surface": "serviceDesk",
@@ -7435,6 +8467,18 @@
   },
   {
     "surface": "serviceDesk",
+    "method": "POST",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype",
+    "operation": "createRequestType"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "DELETE",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}",
+    "operation": "deleteRequestType"
+  },
+  {
+    "surface": "serviceDesk",
     "method": "GET",
     "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}",
     "operation": "getRequestTypeById"
@@ -7444,6 +8488,36 @@
     "method": "GET",
     "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/field",
     "operation": "getRequestTypeFields"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/property",
+    "operation": "getRequestTypePropertyKeys"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "DELETE",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/property/{propertyKey}",
+    "operation": "deleteRequestTypeProperty"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "GET",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/property/{propertyKey}",
+    "operation": "getRequestTypeProperty"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "PUT",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/property/{propertyKey}",
+    "operation": "setRequestTypeProperty"
+  },
+  {
+    "surface": "serviceDesk",
+    "method": "POST",
+    "path": "/rest/servicedeskapi/servicedesk/{serviceDeskId}/requesttype/permissions/check",
+    "operation": "checkRequestTypePermissions"
   },
   {
     "surface": "serviceDesk",

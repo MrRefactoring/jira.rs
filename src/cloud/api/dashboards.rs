@@ -85,6 +85,32 @@ impl<'a> DashboardsService<'a> {
         GetAllDashboardsRequest::new(self.client)
     }
 
+    /// **Experimental.** Creates a dashboard.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn create_dashboard(&self, dashboard_details: DashboardDetails) -> CreateDashboardRequest<'a> {
+        CreateDashboardRequest::new(self.client, dashboard_details)
+    }
+
+    /// **Experimental.** Bulk edit dashboards. Maximum number of dashboards to be edited at the same time is 100.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+    ///
+    /// The dashboards to be updated must be owned by the user, or the user must be an administrator.
+    pub fn bulk_edit_dashboards(
+        &self,
+        bulk_edit_shareable_entity_request: BulkEditShareableEntityRequest,
+    ) -> BulkEditDashboardsRequest<'a> {
+        BulkEditDashboardsRequest::new(self.client, bulk_edit_shareable_entity_request)
+    }
+
+    /// **Experimental.** Gets a list of all available gadgets that can be added to all dashboards.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn get_all_available_dashboard_gadgets(&self) -> GetAllAvailableDashboardGadgetsRequest<'a> {
+        GetAllAvailableDashboardGadgetsRequest::new(self.client)
+    }
+
     /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of dashboards. This operation is similar to [Get dashboards](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-dashboard/#api-rest-api-3-dashboard-get) except that the results can be refined to include dashboards that have specific attributes. For example, dashboards with a particular name. When multiple attributes are specified only filters matching all attributes are returned.
     ///
     /// This operation can be accessed anonymously.
@@ -98,6 +124,54 @@ impl<'a> DashboardsService<'a> {
     ///  *  Dashboards shared with the public.
     pub fn get_dashboards_paginated(&self) -> GetDashboardsPaginatedRequest<'a> {
         GetDashboardsPaginatedRequest::new(self.client)
+    }
+
+    /// **Experimental.** Returns a list of dashboard gadgets on a dashboard.
+    ///
+    /// This operation returns:
+    ///
+    ///  *  Gadgets from a list of IDs, when `id` is set.
+    ///  *  Gadgets with a module key, when `moduleKey` is set.
+    ///  *  Gadgets from a list of URIs, when `uri` is set.
+    ///  *  All gadgets, when no other parameters are set.
+    ///
+    /// This operation can be accessed anonymously.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn get_all_gadgets(&self, dashboard_id: i64) -> GetAllGadgetsRequest<'a> {
+        GetAllGadgetsRequest::new(self.client, dashboard_id)
+    }
+
+    /// **Experimental.** Adds a gadget to a dashboard.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn add_gadget(
+        &self,
+        dashboard_id: i64,
+        dashboard_gadget_settings: DashboardGadgetSettings,
+    ) -> AddGadgetRequest<'a> {
+        AddGadgetRequest::new(self.client, dashboard_id, dashboard_gadget_settings)
+    }
+
+    /// **Experimental.** Changes the title, position, and color of the gadget on a dashboard.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn update_gadget(
+        &self,
+        dashboard_id: i64,
+        gadget_id: i64,
+        dashboard_gadget_update_request: DashboardGadgetUpdateRequest,
+    ) -> UpdateGadgetRequest<'a> {
+        UpdateGadgetRequest::new(self.client, dashboard_id, gadget_id, dashboard_gadget_update_request)
+    }
+
+    /// **Experimental.** Removes a dashboard gadget from a dashboard.
+    ///
+    /// When a gadget is removed from a dashboard, other gadgets in the same column are moved up to fill the emptied position.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+    pub fn remove_gadget(&self, dashboard_id: i64, gadget_id: i64) -> RemoveGadgetRequest<'a> {
+        RemoveGadgetRequest::new(self.client, dashboard_id, gadget_id)
     }
 
     /// Returns the keys of all properties for a dashboard item.
@@ -179,6 +253,41 @@ impl<'a> DashboardsService<'a> {
     /// However, to get a dashboard, the dashboard must be shared with the user or the user must own it. Note, users with the *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) are considered owners of the System dashboard. The System dashboard is considered to be shared with all other users.
     pub fn get_dashboard(&self, id: impl Into<String>) -> GetDashboardRequest<'a> {
         GetDashboardRequest::new(self.client, id)
+    }
+
+    /// **Experimental.** Updates a dashboard, replacing all the dashboard details with those provided.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+    ///
+    /// The dashboard to be updated must be owned by the user.
+    pub fn update_dashboard(
+        &self,
+        id: impl Into<String>,
+        dashboard_details: DashboardDetails,
+    ) -> UpdateDashboardRequest<'a> {
+        UpdateDashboardRequest::new(self.client, id, dashboard_details)
+    }
+
+    /// **Experimental.** Deletes a dashboard.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+    ///
+    /// The dashboard to be deleted must be owned by the user.
+    pub fn delete_dashboard(&self, id: impl Into<String>) -> DeleteDashboardRequest<'a> {
+        DeleteDashboardRequest::new(self.client, id)
+    }
+
+    /// **Experimental.** Copies a dashboard. Any values provided in the `dashboard` parameter replace those in the copied dashboard.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+    ///
+    /// The dashboard to be copied must be owned by or shared with the user.
+    pub fn copy_dashboard(
+        &self,
+        id: impl Into<String>,
+        dashboard_details: DashboardDetails,
+    ) -> CopyDashboardRequest<'a> {
+        CopyDashboardRequest::new(self.client, id, dashboard_details)
     }
 }
 
@@ -267,6 +376,137 @@ impl<'a> GetAllDashboardsRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<PageOfDashboards> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Creates a dashboard.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct CreateDashboardRequest<'a> {
+    client: &'a crate::core::Client,
+    extend_admin_permissions: Option<bool>,
+    dashboard_details: DashboardDetails,
+}
+
+impl<'a> CreateDashboardRequest<'a> {
+    fn new(client: &'a crate::core::Client, dashboard_details: DashboardDetails) -> Self {
+        Self { client, dashboard_details, extend_admin_permissions: None }
+    }
+
+    /// Whether admin level permissions are used. It should only be true if the user has *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    #[must_use]
+    pub fn extend_admin_permissions(mut self, value: bool) -> Self {
+        self.extend_admin_permissions = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/dashboard".to_owned());
+
+        if let Some(value) = &self.extend_admin_permissions {
+            config
+                .query
+                .push(("extendAdminPermissions".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        let body = match serde_json::to_value(&self.dashboard_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Dashboard> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Bulk edit dashboards. Maximum number of dashboards to be edited at the same time is 100.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+///
+/// The dashboards to be updated must be owned by the user, or the user must be an administrator.
+#[derive(Clone)]
+pub struct BulkEditDashboardsRequest<'a> {
+    client: &'a crate::core::Client,
+    bulk_edit_shareable_entity_request: BulkEditShareableEntityRequest,
+}
+
+impl<'a> BulkEditDashboardsRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        bulk_edit_shareable_entity_request: BulkEditShareableEntityRequest,
+    ) -> Self {
+        Self { client, bulk_edit_shareable_entity_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::PUT, "/rest/api/3/dashboard/bulk/edit".to_owned());
+
+        let body = match serde_json::to_value(&self.bulk_edit_shareable_entity_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<BulkEditShareableEntityResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Gets a list of all available gadgets that can be added to all dashboards.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct GetAllAvailableDashboardGadgetsRequest<'a> {
+    client: &'a crate::core::Client,
+}
+
+impl<'a> GetAllAvailableDashboardGadgetsRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/dashboard/gadgets".to_owned());
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<AvailableDashboardGadgetsResponse> {
         self.client.send(&self.config()?).await
     }
 
@@ -491,6 +731,223 @@ impl<'a> GetDashboardsPaginatedRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<Page<Dashboard>> {
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns a list of dashboard gadgets on a dashboard.
+///
+/// This operation returns:
+///
+///  *  Gadgets from a list of IDs, when `id` is set.
+///  *  Gadgets with a module key, when `moduleKey` is set.
+///  *  Gadgets from a list of URIs, when `uri` is set.
+///  *  All gadgets, when no other parameters are set.
+///
+/// This operation can be accessed anonymously.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct GetAllGadgetsRequest<'a> {
+    client: &'a crate::core::Client,
+    dashboard_id: i64,
+    module_key: Option<Vec<String>>,
+    uri: Option<Vec<String>>,
+    gadget_id: Option<Vec<i64>>,
+}
+
+impl<'a> GetAllGadgetsRequest<'a> {
+    fn new(client: &'a crate::core::Client, dashboard_id: i64) -> Self {
+        Self { client, dashboard_id, module_key: None, uri: None, gadget_id: None }
+    }
+
+    /// The list of gadgets module keys. To include multiple module keys, separate module keys with ampersand: `moduleKey=key:one&moduleKey=key:two`.
+    #[must_use]
+    pub fn module_key(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.module_key = Some(value.into_iter().map(Into::into).collect());
+
+        self
+    }
+
+    /// The list of gadgets URIs. To include multiple URIs, separate URIs with ampersand: `uri=/rest/example/uri/1&uri=/rest/example/uri/2`.
+    #[must_use]
+    pub fn uri(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.uri = Some(value.into_iter().map(Into::into).collect());
+
+        self
+    }
+
+    /// The list of gadgets IDs. To include multiple IDs, separate IDs with ampersand: `gadgetId=10000&gadgetId=10001`.
+    #[must_use]
+    pub fn gadget_id(mut self, value: impl IntoIterator<Item = i64>) -> Self {
+        self.gadget_id = Some(value.into_iter().collect());
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!("/rest/api/3/dashboard/{}/gadget", self.dashboard_id),
+        );
+
+        if let Some(value) = &self.module_key {
+            config.query.push(("moduleKey".to_owned(), crate::core::QueryValue::List(value.clone())));
+        }
+
+        if let Some(value) = &self.uri {
+            config.query.push(("uri".to_owned(), crate::core::QueryValue::List(value.clone())));
+        }
+
+        if let Some(value) = &self.gadget_id {
+            config.query.push(("gadgetId".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<DashboardGadgetResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Adds a gadget to a dashboard.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct AddGadgetRequest<'a> {
+    client: &'a crate::core::Client,
+    dashboard_id: i64,
+    dashboard_gadget_settings: DashboardGadgetSettings,
+}
+
+impl<'a> AddGadgetRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        dashboard_id: i64,
+        dashboard_gadget_settings: DashboardGadgetSettings,
+    ) -> Self {
+        Self { client, dashboard_id, dashboard_gadget_settings }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/dashboard/{}/gadget", self.dashboard_id),
+        );
+
+        let body = match serde_json::to_value(&self.dashboard_gadget_settings)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<DashboardGadget> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Changes the title, position, and color of the gadget on a dashboard.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct UpdateGadgetRequest<'a> {
+    client: &'a crate::core::Client,
+    dashboard_id: i64,
+    gadget_id: i64,
+    dashboard_gadget_update_request: DashboardGadgetUpdateRequest,
+}
+
+impl<'a> UpdateGadgetRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        dashboard_id: i64,
+        gadget_id: i64,
+        dashboard_gadget_update_request: DashboardGadgetUpdateRequest,
+    ) -> Self {
+        Self { client, dashboard_id, gadget_id, dashboard_gadget_update_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!("/rest/api/3/dashboard/{}/gadget/{}", self.dashboard_id, self.gadget_id),
+        );
+
+        let body = match serde_json::to_value(&self.dashboard_gadget_update_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Removes a dashboard gadget from a dashboard.
+///
+/// When a gadget is removed from a dashboard, other gadgets in the same column are moved up to fill the emptied position.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
+#[derive(Clone)]
+pub struct RemoveGadgetRequest<'a> {
+    client: &'a crate::core::Client,
+    dashboard_id: i64,
+    gadget_id: i64,
+}
+
+impl<'a> RemoveGadgetRequest<'a> {
+    fn new(client: &'a crate::core::Client, dashboard_id: i64, gadget_id: i64) -> Self {
+        Self { client, dashboard_id, gadget_id }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!("/rest/api/3/dashboard/{}/gadget/{}", self.dashboard_id, self.gadget_id),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.
@@ -736,6 +1193,163 @@ impl<'a> GetDashboardRequest<'a> {
             crate::core::Method::GET,
             format!("/rest/api/3/dashboard/{}", crate::core::encode_path_segment(&self.id)),
         );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Dashboard> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Updates a dashboard, replacing all the dashboard details with those provided.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+///
+/// The dashboard to be updated must be owned by the user.
+#[derive(Clone)]
+pub struct UpdateDashboardRequest<'a> {
+    client: &'a crate::core::Client,
+    id: String,
+    extend_admin_permissions: Option<bool>,
+    dashboard_details: DashboardDetails,
+}
+
+impl<'a> UpdateDashboardRequest<'a> {
+    fn new(client: &'a crate::core::Client, id: impl Into<String>, dashboard_details: DashboardDetails) -> Self {
+        Self { client, id: id.into(), dashboard_details, extend_admin_permissions: None }
+    }
+
+    /// Whether admin level permissions are used. It should only be true if the user has *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    #[must_use]
+    pub fn extend_admin_permissions(mut self, value: bool) -> Self {
+        self.extend_admin_permissions = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!("/rest/api/3/dashboard/{}", crate::core::encode_path_segment(&self.id)),
+        );
+
+        if let Some(value) = &self.extend_admin_permissions {
+            config
+                .query
+                .push(("extendAdminPermissions".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        let body = match serde_json::to_value(&self.dashboard_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Dashboard> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Deletes a dashboard.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+///
+/// The dashboard to be deleted must be owned by the user.
+#[derive(Clone)]
+pub struct DeleteDashboardRequest<'a> {
+    client: &'a crate::core::Client,
+    id: String,
+}
+
+impl<'a> DeleteDashboardRequest<'a> {
+    fn new(client: &'a crate::core::Client, id: impl Into<String>) -> Self {
+        Self { client, id: id.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!("/rest/api/3/dashboard/{}", crate::core::encode_path_segment(&self.id)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Copies a dashboard. Any values provided in the `dashboard` parameter replace those in the copied dashboard.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
+///
+/// The dashboard to be copied must be owned by or shared with the user.
+#[derive(Clone)]
+pub struct CopyDashboardRequest<'a> {
+    client: &'a crate::core::Client,
+    id: String,
+    extend_admin_permissions: Option<bool>,
+    dashboard_details: DashboardDetails,
+}
+
+impl<'a> CopyDashboardRequest<'a> {
+    fn new(client: &'a crate::core::Client, id: impl Into<String>, dashboard_details: DashboardDetails) -> Self {
+        Self { client, id: id.into(), dashboard_details, extend_admin_permissions: None }
+    }
+
+    /// Whether admin level permissions are used. It should only be true if the user has *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    #[must_use]
+    pub fn extend_admin_permissions(mut self, value: bool) -> Self {
+        self.extend_admin_permissions = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/dashboard/{}/copy", crate::core::encode_path_segment(&self.id)),
+        );
+
+        if let Some(value) = &self.extend_admin_permissions {
+            config
+                .query
+                .push(("extendAdminPermissions".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        let body = match serde_json::to_value(&self.dashboard_details)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
 
         Ok(config)
     }

@@ -57,10 +57,13 @@ impl<'a> EventsService<'a> {
         PollEventsRequest::new(self.client, org_id)
     }
 
+    /// **This API is deprecated. Requests to it fail starting December 21, 2026.** Use the [Get events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-get) or the [Poll events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-stream-get) instead; both return the same event fields. See [Migrate from the single-event lookup](https://developer.atlassian.com/cloud/admin/organization/event-by-id-deprecation/) for guidance.
+    ///
     /// Returns information about a single event by ID.
     ///
     /// #### Scopes
     /// **[Authorization scopes](https://developer.atlassian.com/cloud/admin/scopes/) required:** `read:events:admin`
+    #[deprecated(note = "Requests start failing on December 21, 2026. Use `getEvents` or `pollEvents`.")]
     pub fn get_event_by_id(&self, org_id: impl Into<String>, event_id: impl Into<String>) -> GetEventByIdRequest<'a> {
         GetEventByIdRequest::new(self.client, org_id, event_id)
     }
@@ -387,6 +390,8 @@ impl<'a> PollEventsRequest<'a> {
     }
 }
 
+/// **This API is deprecated. Requests to it fail starting December 21, 2026.** Use the [Get events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-get) or the [Poll events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-stream-get) instead; both return the same event fields. See [Migrate from the single-event lookup](https://developer.atlassian.com/cloud/admin/organization/event-by-id-deprecation/) for guidance.
+///
 /// Returns information about a single event by ID.
 ///
 /// #### Scopes

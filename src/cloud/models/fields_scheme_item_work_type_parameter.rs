@@ -10,7 +10,7 @@ crate::open_enum! {
     }
 }
 
-/// The list of work type-specific parameter overrides, may be empty if only default parameters are being updated
+/// **Experimental.** The list of work type-specific parameter overrides, may be empty if only default parameters are being updated
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldsSchemeItemWorkTypeParameter {

@@ -153,6 +153,10 @@ async fn turns_the_monitoring_switches() {
 #[tokio::test]
 #[ignore = "live: needs `cargo xtask jira-dc up`"]
 async fn asks_the_cluster_about_itself() {
+    touch(server().development_status().start_development_summary_migration().send().await);
+    #[allow(deprecated)]
+    let snapshot = server().cluster().request_current_index_from_node("no-such-node").send().await;
+    touch(snapshot);
     let nodes = touch(server().cluster().get_all_nodes().send().await);
 
     assert!(

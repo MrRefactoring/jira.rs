@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Project search results for field association scheme.
+/// **Experimental.** Project search results for field association scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldAssociationSchemeProjectSearchResult {

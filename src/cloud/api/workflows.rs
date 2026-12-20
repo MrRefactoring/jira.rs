@@ -45,7 +45,7 @@ impl<'a> WorkflowsService<'a> {
 
     /// Returns a workflow and related statuses for a specified workflow id and version number.
     ///
-    /// **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+    /// **Note:** Stored workflow data expires after 365 days.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
     ///
@@ -60,7 +60,7 @@ impl<'a> WorkflowsService<'a> {
 
     /// Returns a list of workflow history entries for a specified workflow id.
     ///
-    /// **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+    /// **Note:** Stored workflow data expires after 365 days.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
     ///
@@ -715,7 +715,8 @@ impl<'a> WorkflowsService<'a> {
         ValidateCreateWorkflowsRequest::new(self.client, workflow_create_validate_request)
     }
 
-    /// Get the user's default workflow editor. This can be either the new editor or the legacy editor.
+    /// Get the user's default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
+    #[deprecated(note = "The legacy workflow editor has been removed. This always returns NEW.")]
     pub fn get_default_editor(&self) -> GetDefaultEditorRequest<'a> {
         GetDefaultEditorRequest::new(self.client)
     }
@@ -768,7 +769,7 @@ impl<'a> WorkflowsService<'a> {
 
 /// Returns a workflow and related statuses for a specified workflow id and version number.
 ///
-/// **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+/// **Note:** Stored workflow data expires after 365 days.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
 ///
@@ -813,7 +814,7 @@ impl<'a> ReadWorkflowFromHistoryRequest<'a> {
 
 /// Returns a list of workflow history entries for a specified workflow id.
 ///
-/// **Note:** Stored workflow data expires after 60 days. Additionally, no data from before the 30th of October 2025 is available.
+/// **Note:** Stored workflow data expires after 365 days.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
 ///
@@ -1946,7 +1947,7 @@ impl<'a> ValidateCreateWorkflowsRequest<'a> {
     }
 }
 
-/// Get the user's default workflow editor. This can be either the new editor or the legacy editor.
+/// Get the user's default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
 #[derive(Clone)]
 pub struct GetDefaultEditorRequest<'a> {
     client: &'a crate::core::Client,

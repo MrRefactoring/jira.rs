@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Session-start outcomes, not completion of the agent's work.
+/// **Experimental.** Session-start outcomes, not completion of the agent's work.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BulkAgentSessionsResponse {

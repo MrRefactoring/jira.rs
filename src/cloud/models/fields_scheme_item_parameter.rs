@@ -10,7 +10,7 @@ crate::open_enum! {
     }
 }
 
-/// The default parameters to apply to the field across all work types in the specified schemes, may be null if only work type-specific updates are needed
+/// **Experimental.** The default parameters to apply to the field across all work types in the specified schemes, may be null if only work type-specific updates are needed
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldsSchemeItemParameter {

@@ -32,16 +32,16 @@ pub struct User {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub access_billable: Option<bool>,
     /// Last active date for a user
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_active: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_active: Option<jiff::Timestamp>,
     /// Last active date for a user
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub last_active: Option<String>,
     /// Products which the User is using

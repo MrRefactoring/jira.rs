@@ -51,6 +51,15 @@ impl<'a> ServicedeskService<'a> {
         AttachTemporaryFileRequest::new(self.client, service_desk_id, body)
     }
 
+    /// **Experimental.** This method returns a list of the customers on a service desk.
+    ///
+    /// The returned list of customers can be filtered using the `query` parameter. The parameter is matched against customers' `displayName`, `name`, or `email`. For example, searching for "John", "Jo", "Smi", or "Smith" will match a user with display name "John Smith".
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view this Service Desk's customers.
+    pub fn get_customers(&self, service_desk_id: impl Into<String>) -> GetCustomersRequest<'a> {
+        GetCustomersRequest::new(self.client, service_desk_id)
+    }
+
     /// Adds one or more customers to a service desk. If any of the passed customers are associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator
@@ -60,6 +69,28 @@ impl<'a> ServicedeskService<'a> {
         service_desk_customer: ServiceDeskCustomer,
     ) -> AddCustomersRequest<'a> {
         AddCustomersRequest::new(self.client, service_desk_id, service_desk_customer)
+    }
+
+    /// **Experimental.** This method removes one or more customers from a service desk. The service desk must have closed access. If any of the passed customers are not associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Services desk administrator
+    pub fn remove_customers(
+        &self,
+        service_desk_id: impl Into<String>,
+        service_desk_customer: ServiceDeskCustomer,
+    ) -> RemoveCustomersRequest<'a> {
+        RemoveCustomersRequest::new(self.client, service_desk_id, service_desk_customer)
+    }
+
+    /// **Experimental.** This method invites a customer to a specified service desk by sending them an email invitation, creating a new customer account if one does not already exist. The display name does not need to be unique. The record's identifiers, `name` and `key`, are automatically generated from the request details.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira Administrator Global permission & Service desk administrator
+    pub fn invite_customer(
+        &self,
+        service_desk_id: impl Into<String>,
+        service_desk_customer_invite: ServiceDeskCustomerInvite,
+    ) -> InviteCustomerRequest<'a> {
+        InviteCustomerRequest::new(self.client, service_desk_id, service_desk_customer_invite)
     }
 
     /// Adds one or more customers to a service desk on behalf of jsd-nutmeg.
@@ -125,6 +156,51 @@ impl<'a> ServicedeskService<'a> {
         GetRequestTypesRequest::new(self.client, service_desk_id)
     }
 
+    /// **Experimental.** This method enables a customer request type to be added to a service desk based on an issue type. Note that not all customer request type fields can be specified in the request and these fields are given the following default values:
+    ///
+    ///  *  Request type icon is given the headset icon.
+    ///  *  Request type groups is left empty, which means this customer request type will not be visible on the [customer portal](https://confluence.atlassian.com/servicedeskcloud/configuring-the-customer-portal-732528918.html).
+    ///  *  Request type status mapping is left empty, so the request type has no custom status mapping but inherits the status map from the issue type upon which it is based.
+    ///  *  Request type field mapping is set to show the required fields as specified by the issue type used to create the customer request type.
+    ///
+    ///
+    /// These fields can be updated by a service desk administrator using the **Request types** option in **Project settings**.
+    /// Request Types are created in next-gen projects by creating Issue Types. Please use the Jira Cloud Platform Create issue type endpoint instead.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk's administrator
+    pub fn create_request_type(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_create: RequestTypeCreate,
+    ) -> CreateRequestTypeRequest<'a> {
+        CreateRequestTypeRequest::new(self.client, service_desk_id, request_type_create)
+    }
+
+    /// **Experimental.** Returns:
+    ///
+    ///  *  a list of request type IDs where the given user has permission to administer.
+    ///  *  a list of request type IDs where the given user has permission to submit the request.
+    ///
+    /// If no account ID is provided, the operation returns details for the logged in user.
+    ///
+    /// Note that:
+    ///
+    ///  *  invalid request type IDs are ignored.
+    ///  *  a maximum of 50 request types can be checked.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required:**
+    ///
+    ///  *  *Administer Jira* or *Project Administrator* to check the permissions for other users.
+    ///
+    /// However, Connect apps can make a call from the app server to the product to obtain permission details for any user, without admin permission. This Connect app ability doesn't apply to calls made using AP.request() in a browser.
+    pub fn check_request_type_permissions(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_permission_check_request: RequestTypePermissionCheckRequest,
+    ) -> CheckRequestTypePermissionsRequest<'a> {
+        CheckRequestTypePermissionsRequest::new(self.client, service_desk_id, request_type_permission_check_request)
+    }
+
     /// This method returns a customer request type from a service desk.
     ///
     /// This operation can be accessed anonymously.
@@ -136,6 +212,18 @@ impl<'a> ServicedeskService<'a> {
         request_type_id: impl Into<String>,
     ) -> GetRequestTypeByIdRequest<'a> {
         GetRequestTypeByIdRequest::new(self.client, service_desk_id, request_type_id)
+    }
+
+    /// **Experimental.** This method deletes a customer request type from a service desk, and removes it from all customer requests.
+    /// This only supports classic projects.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator.
+    pub fn delete_request_type(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+    ) -> DeleteRequestTypeRequest<'a> {
+        DeleteRequestTypeRequest::new(self.client, service_desk_id, request_type_id)
     }
 
     /// This method returns the fields for a service desk's customer request type.
@@ -152,6 +240,61 @@ impl<'a> ServicedeskService<'a> {
         request_type_id: i64,
     ) -> GetRequestTypeFieldsRequest<'a> {
         GetRequestTypeFieldsRequest::new(self.client, service_desk_id, request_type_id)
+    }
+
+    /// **Experimental.** Returns the keys of all properties for a request type.
+    ///
+    /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore the keys of all properties for a request type are also available by calling the Jira Cloud Platform [Get issue type property keys](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-get) endpoint.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: The user must have permission to view the request type.
+    pub fn get_request_type_property_keys(
+        &self,
+        request_type_id: i64,
+        service_desk_id: impl Into<String>,
+    ) -> GetRequestTypePropertyKeysRequest<'a> {
+        GetRequestTypePropertyKeysRequest::new(self.client, request_type_id, service_desk_id)
+    }
+
+    /// **Experimental.** Returns the value of the property from a request type.
+    ///
+    /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore also available by calling the Jira Cloud Platform [Get issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-get) endpoint.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must have permission to view the request type.
+    pub fn get_request_type_property(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> GetRequestTypePropertyRequest<'a> {
+        GetRequestTypePropertyRequest::new(self.client, service_desk_id, request_type_id, property_key)
+    }
+
+    /// **Experimental.** Sets the value of a request type property. Use this resource to store custom data against a request type.
+    ///
+    /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be set by calling the Jira Cloud Platform [Set issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-put) endpoint.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira project administrator with a Jira Service Management agent license.
+    pub fn set_request_type_property(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> SetRequestTypePropertyRequest<'a> {
+        SetRequestTypePropertyRequest::new(self.client, service_desk_id, request_type_id, property_key)
+    }
+
+    /// **Experimental.** Removes a property from a request type.
+    ///
+    /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be deleted by calling the Jira Cloud Platform [Delete issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-delete) endpoint.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira project administrator with a Jira Service Management agent license.
+    pub fn delete_request_type_property(
+        &self,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> DeleteRequestTypePropertyRequest<'a> {
+        DeleteRequestTypePropertyRequest::new(self.client, service_desk_id, request_type_id, property_key)
     }
 
     /// This method returns a service desk's customer request type groups. Jira Service Management administrators can arrange the customer request type groups in an arbitrary order for display on the customer portal; the groups are returned in this order.
@@ -337,6 +480,110 @@ impl<'a> AttachTemporaryFileRequest<'a> {
     }
 }
 
+/// **Experimental.** This method returns a list of the customers on a service desk.
+///
+/// The returned list of customers can be filtered using the `query` parameter. The parameter is matched against customers' `displayName`, `name`, or `email`. For example, searching for "John", "Jo", "Smi", or "Smith" will match a user with display name "John Smith".
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view this Service Desk's customers.
+#[derive(Clone)]
+pub struct GetCustomersRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    query: Option<String>,
+    start: Option<i64>,
+    limit: Option<i64>,
+}
+
+impl<'a> GetCustomersRequest<'a> {
+    fn new(client: &'a crate::core::Client, service_desk_id: impl Into<String>) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), query: None, start: None, limit: None }
+    }
+
+    /// The string used to filter the customer list.
+    #[must_use]
+    pub fn query(mut self, value: impl Into<String>) -> Self {
+        self.query = Some(value.into());
+
+        self
+    }
+
+    /// The starting index of the returned objects. Base index: 0. See the [Pagination](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#pagination) section for more details.
+    #[must_use]
+    pub fn start(mut self, value: i64) -> Self {
+        self.start = Some(value);
+
+        self
+    }
+
+    /// The maximum number of users to return per page. Default: 50. See the [Pagination](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#pagination) section for more details.
+    #[must_use]
+    pub fn limit(mut self, value: i64) -> Self {
+        self.limit = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/customer",
+                crate::core::encode_path_segment(&self.service_desk_id)
+            ),
+        );
+
+        if let Some(value) = &self.query {
+            config.query.push(("query".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+        }
+
+        if let Some(value) = &self.start {
+            config.query.push(("start".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.limit {
+            config.query.push(("limit".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
+        let first = self.start.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(
+                items,
+                page.start.unwrap_or(position),
+                page.is_last_page.unwrap_or(false),
+                None,
+                None,
+            ))
+        })
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Page<User>> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// Adds one or more customers to a service desk. If any of the passed customers are associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator
@@ -367,6 +614,130 @@ impl<'a> AddCustomersRequest<'a> {
         );
 
         let body = match serde_json::to_value(&self.service_desk_customer)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** This method removes one or more customers from a service desk. The service desk must have closed access. If any of the passed customers are not associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Services desk administrator
+#[derive(Clone)]
+pub struct RemoveCustomersRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    service_desk_customer: ServiceDeskCustomer,
+}
+
+impl<'a> RemoveCustomersRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        service_desk_customer: ServiceDeskCustomer,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), service_desk_customer }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/customer",
+                crate::core::encode_path_segment(&self.service_desk_id)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        let body = match serde_json::to_value(&self.service_desk_customer)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** This method invites a customer to a specified service desk by sending them an email invitation, creating a new customer account if one does not already exist. The display name does not need to be unique. The record's identifiers, `name` and `key`, are automatically generated from the request details.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira Administrator Global permission & Service desk administrator
+#[derive(Clone)]
+pub struct InviteCustomerRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    strict_conflict_status_code: Option<bool>,
+    service_desk_customer_invite: ServiceDeskCustomerInvite,
+}
+
+impl<'a> InviteCustomerRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        service_desk_customer_invite: ServiceDeskCustomerInvite,
+    ) -> Self {
+        Self {
+            client,
+            service_desk_id: service_desk_id.into(),
+            service_desk_customer_invite,
+            strict_conflict_status_code: None,
+        }
+    }
+
+    /// Optional boolean flag to return 409 Conflict status code when a customer with the same email already exists.
+    #[must_use]
+    pub fn strict_conflict_status_code(mut self, value: bool) -> Self {
+        self.strict_conflict_status_code = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/customer/invite",
+                crate::core::encode_path_segment(&self.service_desk_id)
+            ),
+        );
+
+        if let Some(value) = &self.strict_conflict_status_code {
+            config
+                .query
+                .push(("strictConflictStatusCode".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        let body = match serde_json::to_value(&self.service_desk_customer_invite)? {
             serde_json::Value::Object(object) => object,
             _ => serde_json::Map::new(),
         };
@@ -991,6 +1362,133 @@ impl<'a> GetRequestTypesRequest<'a> {
     }
 }
 
+/// **Experimental.** This method enables a customer request type to be added to a service desk based on an issue type. Note that not all customer request type fields can be specified in the request and these fields are given the following default values:
+///
+///  *  Request type icon is given the headset icon.
+///  *  Request type groups is left empty, which means this customer request type will not be visible on the [customer portal](https://confluence.atlassian.com/servicedeskcloud/configuring-the-customer-portal-732528918.html).
+///  *  Request type status mapping is left empty, so the request type has no custom status mapping but inherits the status map from the issue type upon which it is based.
+///  *  Request type field mapping is set to show the required fields as specified by the issue type used to create the customer request type.
+///
+///
+/// These fields can be updated by a service desk administrator using the **Request types** option in **Project settings**.
+/// Request Types are created in next-gen projects by creating Issue Types. Please use the Jira Cloud Platform Create issue type endpoint instead.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk's administrator
+#[derive(Clone)]
+pub struct CreateRequestTypeRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_create: RequestTypeCreate,
+}
+
+impl<'a> CreateRequestTypeRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        request_type_create: RequestTypeCreate,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_create }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype",
+                crate::core::encode_path_segment(&self.service_desk_id)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        let body = match serde_json::to_value(&self.request_type_create)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<RequestType> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns:
+///
+///  *  a list of request type IDs where the given user has permission to administer.
+///  *  a list of request type IDs where the given user has permission to submit the request.
+///
+/// If no account ID is provided, the operation returns details for the logged in user.
+///
+/// Note that:
+///
+///  *  invalid request type IDs are ignored.
+///  *  a maximum of 50 request types can be checked.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required:**
+///
+///  *  *Administer Jira* or *Project Administrator* to check the permissions for other users.
+///
+/// However, Connect apps can make a call from the app server to the product to obtain permission details for any user, without admin permission. This Connect app ability doesn't apply to calls made using AP.request() in a browser.
+#[derive(Clone)]
+pub struct CheckRequestTypePermissionsRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_permission_check_request: RequestTypePermissionCheckRequest,
+}
+
+impl<'a> CheckRequestTypePermissionsRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        request_type_permission_check_request: RequestTypePermissionCheckRequest,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_permission_check_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/permissions/check",
+                crate::core::encode_path_segment(&self.service_desk_id)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        let body = match serde_json::to_value(&self.request_type_permission_check_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<RequestTypePermissionCheckResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// This method returns a customer request type from a service desk.
 ///
 /// This operation can be accessed anonymously.
@@ -1049,6 +1547,49 @@ impl<'a> GetRequestTypeByIdRequest<'a> {
     }
 }
 
+/// **Experimental.** This method deletes a customer request type from a service desk, and removes it from all customer requests.
+/// This only supports classic projects.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator.
+#[derive(Clone)]
+pub struct DeleteRequestTypeRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_id: i64,
+}
+
+impl<'a> DeleteRequestTypeRequest<'a> {
+    fn new(client: &'a crate::core::Client, service_desk_id: impl Into<String>, request_type_id: i64) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_id }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/{}",
+                crate::core::encode_path_segment(&self.service_desk_id),
+                self.request_type_id
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// This method returns the fields for a service desk's customer request type.
 ///
 /// Also, the following information about the user's permissions for the request type is returned:
@@ -1099,6 +1640,203 @@ impl<'a> GetRequestTypeFieldsRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<CustomerRequestCreateMeta> {
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns the keys of all properties for a request type.
+///
+/// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore the keys of all properties for a request type are also available by calling the Jira Cloud Platform [Get issue type property keys](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-get) endpoint.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: The user must have permission to view the request type.
+#[derive(Clone)]
+pub struct GetRequestTypePropertyKeysRequest<'a> {
+    client: &'a crate::core::Client,
+    request_type_id: i64,
+    service_desk_id: String,
+}
+
+impl<'a> GetRequestTypePropertyKeysRequest<'a> {
+    fn new(client: &'a crate::core::Client, request_type_id: i64, service_desk_id: impl Into<String>) -> Self {
+        Self { client, request_type_id, service_desk_id: service_desk_id.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/{}/property",
+                crate::core::encode_path_segment(&self.service_desk_id),
+                self.request_type_id
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<PropertyKeys> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns the value of the property from a request type.
+///
+/// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore also available by calling the Jira Cloud Platform [Get issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-get) endpoint.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must have permission to view the request type.
+#[derive(Clone)]
+pub struct GetRequestTypePropertyRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_id: i64,
+    property_key: String,
+}
+
+impl<'a> GetRequestTypePropertyRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_id, property_key: property_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/{}/property/{}",
+                crate::core::encode_path_segment(&self.service_desk_id),
+                self.request_type_id,
+                crate::core::encode_path_segment(&self.property_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<EntityProperty> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Sets the value of a request type property. Use this resource to store custom data against a request type.
+///
+/// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be set by calling the Jira Cloud Platform [Set issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-put) endpoint.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira project administrator with a Jira Service Management agent license.
+#[derive(Clone)]
+pub struct SetRequestTypePropertyRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_id: i64,
+    property_key: String,
+}
+
+impl<'a> SetRequestTypePropertyRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_id, property_key: property_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/{}/property/{}",
+                crate::core::encode_path_segment(&self.service_desk_id),
+                self.request_type_id,
+                crate::core::encode_path_segment(&self.property_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Removes a property from a request type.
+///
+/// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be deleted by calling the Jira Cloud Platform [Delete issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-delete) endpoint.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira project administrator with a Jira Service Management agent license.
+#[derive(Clone)]
+pub struct DeleteRequestTypePropertyRequest<'a> {
+    client: &'a crate::core::Client,
+    service_desk_id: String,
+    request_type_id: i64,
+    property_key: String,
+}
+
+impl<'a> DeleteRequestTypePropertyRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        service_desk_id: impl Into<String>,
+        request_type_id: i64,
+        property_key: impl Into<String>,
+    ) -> Self {
+        Self { client, service_desk_id: service_desk_id.into(), request_type_id, property_key: property_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!(
+                "/rest/servicedeskapi/servicedesk/{}/requesttype/{}/property/{}",
+                crate::core::encode_path_segment(&self.service_desk_id),
+                self.request_type_id,
+                crate::core::encode_path_segment(&self.property_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

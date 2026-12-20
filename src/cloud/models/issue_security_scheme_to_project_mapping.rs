@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Details about an project using security scheme mapping.
+/// **Experimental.** Details about an project using security scheme mapping.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IssueSecuritySchemeToProjectMapping {

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Represents an association between a field and its operations.
+/// **Experimental.** Represents an association between a field and its operations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateFieldAssociationsRequestItem {

@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Response object for getting a field association scheme by ID.
+/// **Experimental.** Response object for getting a field association scheme by ID.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetFieldAssociationSchemeByIdResponse {

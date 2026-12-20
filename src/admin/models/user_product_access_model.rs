@@ -12,16 +12,16 @@ pub struct UserProductAccessModel {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub added_to_org: Option<String>,
     /// Date and timestamp the user was added to the organization in ISO 8601 format (UTC), with the format yyyy-MM-dd'T'HH:mm:ss'Z'.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub added_to_org_timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    pub added_to_org_timestamp: Option<jiff::Timestamp>,
     /// Date and timestamp the user was added to the organization in ISO 8601 format (UTC), with the format yyyy-MM-dd'T'HH:mm:ss'Z'.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub added_to_org_timestamp: Option<String>,
 }

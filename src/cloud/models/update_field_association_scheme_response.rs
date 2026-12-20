@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Response object after successfully updating an existing field association scheme.
+/// **Experimental.** Response object after successfully updating an existing field association scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateFieldAssociationSchemeResponse {

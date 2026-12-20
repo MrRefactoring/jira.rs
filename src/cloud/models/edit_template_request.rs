@@ -3,9 +3,8 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Request to edit a custom template
+/// **Experimental.** Request to edit a custom template
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct EditTemplateRequest {
     /// The description of the template
     #[serde(rename = "templateDescription", default, skip_serializing_if = "Option::is_none")]

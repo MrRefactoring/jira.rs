@@ -8,15 +8,15 @@ use serde::{Deserialize, Serialize};
 pub struct ChangeHistory {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub author: Option<UserJson>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub created: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
     #[serde(rename = "historyMetadata", default, skip_serializing_if = "Option::is_none")]

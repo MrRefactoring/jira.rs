@@ -4,6 +4,24 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
+pub struct FeatureModelV2AttributesAllowancesConfig {
+    #[serde(rename = "usageKey", default, skip_serializing_if = "Option::is_none")]
+    pub usage_key: Option<String>,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct FeatureModelV2AttributesAllowances {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub r#type: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub config: Option<FeatureModelV2AttributesAllowancesConfig>,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct FeatureModelV2AttributesParent {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub limit: Option<f64>,
@@ -28,6 +46,8 @@ pub struct FeatureModelV2AttributesSelf {
 pub struct FeatureModelV2Attributes {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fields: Option<std::collections::HashMap<String, serde_json::Value>>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub allowances: Option<Vec<FeatureModelV2AttributesAllowances>>,
     #[serde(rename = "allInclusive", default, skip_serializing_if = "Option::is_none")]
     pub all_inclusive: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

@@ -25,7 +25,7 @@ impl<'a> ProjectVersionsService<'a> {
         GetProjectVersionsRequest::new(self.client, project_id_or_key)
     }
 
-    /// Retrieve paginated collection of versions matching given query optionally filtered by given project IDs.
+    /// **Experimental.** Retrieve paginated collection of versions matching given query optionally filtered by given project IDs.
     pub fn get_paginated_versions(&self) -> GetPaginatedVersionsRequest<'a> {
         GetPaginatedVersionsRequest::new(self.client)
     }
@@ -304,7 +304,7 @@ impl<'a> GetProjectVersionsRequest<'a> {
     }
 }
 
-/// Retrieve paginated collection of versions matching given query optionally filtered by given project IDs.
+/// **Experimental.** Retrieve paginated collection of versions matching given query optionally filtered by given project IDs.
 #[derive(Clone)]
 pub struct GetPaginatedVersionsRequest<'a> {
     client: &'a crate::core::Client,

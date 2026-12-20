@@ -17,7 +17,7 @@ crate::open_enum! {
     }
 }
 
-/// Details of a gadget.
+/// **Experimental.** Details of a gadget.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct DashboardGadget {

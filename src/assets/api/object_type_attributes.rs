@@ -72,7 +72,7 @@ impl<'a> CreateObjectTypeAttributeRequest<'a> {
     }
 
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<ObjectTypeAttribute> {
+    pub async fn send(self) -> crate::core::Result<ObjectTypeAttributeWithSiteInfo> {
         self.client.send(&self.config()?).await
     }
 
@@ -123,7 +123,7 @@ impl<'a> UpdateObjectTypeAttributeRequest<'a> {
     }
 
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<ObjectTypeAttribute> {
+    pub async fn send(self) -> crate::core::Result<ObjectTypeAttributeWithSiteInfo> {
         self.client.send(&self.config()?).await
     }
 

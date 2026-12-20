@@ -17,7 +17,7 @@ pub struct EntityVersion {
     pub has_version: Option<bool>,
     #[serde(rename = "parentIssueId", default, skip_serializing_if = "Option::is_none")]
     pub parent_issue_id: Option<i64>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "updateTime",
         default,
@@ -25,8 +25,8 @@ pub struct EntityVersion {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub update_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub update_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "updateTime",
         default,

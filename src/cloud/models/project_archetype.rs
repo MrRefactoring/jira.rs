@@ -31,6 +31,7 @@ crate::open_enum! {
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ProjectArchetype {

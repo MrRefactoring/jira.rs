@@ -2,8 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct RequestTypeCreate {
     /// Description of the request type on the service desk.
     #[serde(default, skip_serializing_if = "Option::is_none")]

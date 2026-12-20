@@ -3,6 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct PolicySummaryResponse {
@@ -10,6 +11,8 @@ pub struct PolicySummaryResponse {
     pub is_last: Option<bool>,
     #[serde(rename = "maxResults", default, skip_serializing_if = "Option::is_none")]
     pub max_results: Option<i64>,
+    #[serde(rename = "nextPageCursor", default, skip_serializing_if = "Option::is_none")]
+    pub next_page_cursor: Option<String>,
     #[serde(rename = "startAt", default, skip_serializing_if = "Option::is_none")]
     pub start_at: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

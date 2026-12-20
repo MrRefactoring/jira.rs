@@ -30,6 +30,28 @@ crate::open_enum! {
 }
 
 crate::open_enum! {
+    /// Defines how to update the issue's time estimate, the options are:
+    ///
+    ///  *  `leave` Leaves the estimate unchanged.
+    ///  *  `auto` Reduces the estimate by the aggregate value of `timeSpent` across all worklogs being deleted.
+    pub enum BulkDeleteWorklogsRequestAdjustEstimate {
+        Leave => "leave",
+        Auto => "auto",
+    }
+}
+
+crate::open_enum! {
+    /// Defines how to update the issues' time estimate, the options are:
+    ///
+    ///  *  `leave` Leaves the estimate unchanged.
+    ///  *  `auto` Reduces the estimate by the aggregate value of `timeSpent` across all worklogs being moved in the source issue, and increases it in the destination issue.
+    pub enum BulkMoveWorklogsRequestAdjustEstimate {
+        Leave => "leave",
+        Auto => "auto",
+    }
+}
+
+crate::open_enum! {
     pub enum GetWorklogRequestExpandValue {
         Properties => "properties",
     }
@@ -123,6 +145,53 @@ impl<'a> IssueWorklogsService<'a> {
         worklog_input: WorklogInput,
     ) -> AddWorklogRequest<'a> {
         AddWorklogRequest::new(self.client, issue_id_or_key, worklog_input)
+    }
+
+    /// **Experimental.** Deletes a list of worklogs from an issue. This is an experimental API with limitations:
+    ///
+    ///  *  You can't delete more than 5000 worklogs at once.
+    ///  *  No notifications will be sent for deleted worklogs.
+    ///
+    /// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the issue.
+    ///  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
+    ///  *  *Delete all worklogs*[ project permission](https://confluence.atlassian.com/x/yodKLg) to delete any worklog.
+    ///  *  If any worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to.
+    pub fn bulk_delete_worklogs(
+        &self,
+        issue_id_or_key: impl Into<String>,
+        worklog_ids_request: WorklogIdsRequest,
+    ) -> BulkDeleteWorklogsRequest<'a> {
+        BulkDeleteWorklogsRequest::new(self.client, issue_id_or_key, worklog_ids_request)
+    }
+
+    /// **Experimental.** Moves a list of worklogs from one issue to another. This is an experimental API with several limitations:
+    ///
+    ///  *  You can't move more than 5000 worklogs at once.
+    ///  *  You can't move worklogs containing an attachment.
+    ///  *  You can't move worklogs restricted by project roles.
+    ///  *  No notifications will be sent for moved worklogs.
+    ///  *  No webhooks or events will be sent for moved worklogs.
+    ///  *  No issue history will be recorded for moved worklogs.
+    ///
+    /// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the projects containing the source and destination issues.
+    ///  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
+    ///  *  *Delete all worklogs* [project permission](https://confluence.atlassian.com/x/yodKLg)
+    ///  *  *Work on issues* [project permission](https://confluence.atlassian.com/x/yodKLg) to log work on an issue, that is to create a worklog entry, if time tracking is enabled. This permission is required as a prerequisite for applying the other time-tracking permissions
+    ///  *  If the worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to.
+    pub fn bulk_move_worklogs(
+        &self,
+        issue_id_or_key: impl Into<String>,
+        body: WorklogsMoveRequest,
+    ) -> BulkMoveWorklogsRequest<'a> {
+        BulkMoveWorklogsRequest::new(self.client, issue_id_or_key, body)
     }
 
     /// Returns a worklog.
@@ -520,6 +589,186 @@ impl<'a> AddWorklogRequest<'a> {
         }
 
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Deletes a list of worklogs from an issue. This is an experimental API with limitations:
+///
+///  *  You can't delete more than 5000 worklogs at once.
+///  *  No notifications will be sent for deleted worklogs.
+///
+/// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the project containing the issue.
+///  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
+///  *  *Delete all worklogs*[ project permission](https://confluence.atlassian.com/x/yodKLg) to delete any worklog.
+///  *  If any worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to.
+#[derive(Clone)]
+pub struct BulkDeleteWorklogsRequest<'a> {
+    client: &'a crate::core::Client,
+    issue_id_or_key: String,
+    adjust_estimate: Option<BulkDeleteWorklogsRequestAdjustEstimate>,
+    override_editable_flag: Option<bool>,
+    worklog_ids_request: WorklogIdsRequest,
+}
+
+impl<'a> BulkDeleteWorklogsRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        issue_id_or_key: impl Into<String>,
+        worklog_ids_request: WorklogIdsRequest,
+    ) -> Self {
+        Self {
+            client,
+            issue_id_or_key: issue_id_or_key.into(),
+            worklog_ids_request,
+            adjust_estimate: None,
+            override_editable_flag: None,
+        }
+    }
+
+    /// Defines how to update the issue's time estimate, the options are:
+    ///
+    ///  *  `leave` Leaves the estimate unchanged.
+    ///  *  `auto` Reduces the estimate by the aggregate value of `timeSpent` across all worklogs being deleted.
+    #[must_use]
+    pub fn adjust_estimate(mut self, value: impl Into<BulkDeleteWorklogsRequestAdjustEstimate>) -> Self {
+        self.adjust_estimate = Some(value.into());
+
+        self
+    }
+
+    /// Whether the work log entries should be removed to the issue even if the issue is not editable, because jira.issue.editable set to false or missing. For example, the issue is closed. Connect and Forge app users with admin permission can use this flag.
+    #[must_use]
+    pub fn override_editable_flag(mut self, value: bool) -> Self {
+        self.override_editable_flag = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!("/rest/api/3/issue/{}/worklog", crate::core::encode_path_segment(&self.issue_id_or_key)),
+        );
+
+        if let Some(value) = &self.adjust_estimate {
+            config.query.push(("adjustEstimate".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        if let Some(value) = &self.override_editable_flag {
+            config.query.push(("overrideEditableFlag".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        let body = match serde_json::to_value(&self.worklog_ids_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Moves a list of worklogs from one issue to another. This is an experimental API with several limitations:
+///
+///  *  You can't move more than 5000 worklogs at once.
+///  *  You can't move worklogs containing an attachment.
+///  *  You can't move worklogs restricted by project roles.
+///  *  No notifications will be sent for moved worklogs.
+///  *  No webhooks or events will be sent for moved worklogs.
+///  *  No issue history will be recorded for moved worklogs.
+///
+/// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) for the projects containing the source and destination issues.
+///  *  If [issue-level security](https://confluence.atlassian.com/x/J4lKLg) is configured, issue-level security permission to view the issue.
+///  *  *Delete all worklogs* [project permission](https://confluence.atlassian.com/x/yodKLg)
+///  *  *Work on issues* [project permission](https://confluence.atlassian.com/x/yodKLg) to log work on an issue, that is to create a worklog entry, if time tracking is enabled. This permission is required as a prerequisite for applying the other time-tracking permissions
+///  *  If the worklog has visibility restrictions, belongs to the group or has the role visibility is restricted to.
+#[derive(Clone)]
+pub struct BulkMoveWorklogsRequest<'a> {
+    client: &'a crate::core::Client,
+    issue_id_or_key: String,
+    adjust_estimate: Option<BulkMoveWorklogsRequestAdjustEstimate>,
+    override_editable_flag: Option<bool>,
+    body: WorklogsMoveRequest,
+}
+
+impl<'a> BulkMoveWorklogsRequest<'a> {
+    fn new(client: &'a crate::core::Client, issue_id_or_key: impl Into<String>, body: WorklogsMoveRequest) -> Self {
+        Self {
+            client,
+            issue_id_or_key: issue_id_or_key.into(),
+            body,
+            adjust_estimate: None,
+            override_editable_flag: None,
+        }
+    }
+
+    /// Defines how to update the issues' time estimate, the options are:
+    ///
+    ///  *  `leave` Leaves the estimate unchanged.
+    ///  *  `auto` Reduces the estimate by the aggregate value of `timeSpent` across all worklogs being moved in the source issue, and increases it in the destination issue.
+    #[must_use]
+    pub fn adjust_estimate(mut self, value: impl Into<BulkMoveWorklogsRequestAdjustEstimate>) -> Self {
+        self.adjust_estimate = Some(value.into());
+
+        self
+    }
+
+    /// Whether the work log entry should be moved to and from the issues even if the issues are not editable, because jira.issue.editable set to false or missing. For example, the issue is closed. Connect and Forge app users with admin permission can use this flag.
+    #[must_use]
+    pub fn override_editable_flag(mut self, value: bool) -> Self {
+        self.override_editable_flag = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/issue/{}/worklog/move", crate::core::encode_path_segment(&self.issue_id_or_key)),
+        );
+
+        if let Some(value) = &self.adjust_estimate {
+            config.query.push(("adjustEstimate".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        if let Some(value) = &self.override_editable_flag {
+            config.query.push(("overrideEditableFlag".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        config.body = Some(crate::core::Body::Json(serde_json::to_value(&self.body)?));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

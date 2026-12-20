@@ -33,6 +33,15 @@ impl<'a> IssueTypesService<'a> {
         CreateIssueTypeRequest::new(self.client, issue_type_create)
     }
 
+    /// Returns issue types for a project.
+    ///
+    /// This operation can be accessed anonymously.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) in the relevant project or *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_issue_types_for_project(&self, project_id: i64) -> GetIssueTypesForProjectRequest<'a> {
+        GetIssueTypesForProjectRequest::new(self.client, project_id)
+    }
+
     /// Returns an issue type.
     ///
     /// This operation can be accessed anonymously.
@@ -164,6 +173,60 @@ impl<'a> CreateIssueTypeRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<IssueTypeDetails> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// Returns issue types for a project.
+///
+/// This operation can be accessed anonymously.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) in the relevant project or *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetIssueTypesForProjectRequest<'a> {
+    client: &'a crate::core::Client,
+    project_id: i64,
+    level: Option<i64>,
+}
+
+impl<'a> GetIssueTypesForProjectRequest<'a> {
+    fn new(client: &'a crate::core::Client, project_id: i64) -> Self {
+        Self { client, project_id, level: None }
+    }
+
+    /// The level of the issue type to filter by. Use:
+    ///
+    ///  *  `-1` for Subtask.
+    ///  *  `0` for Base.
+    ///  *  `1` for Epic.
+    #[must_use]
+    pub fn level(mut self, value: i64) -> Self {
+        self.level = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/issuetype/project".to_owned());
+
+        config.query.push(("projectId".to_owned(), crate::core::QueryValue::Scalar(self.project_id.to_string())));
+
+        if let Some(value) = &self.level {
+            config.query.push(("level".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Vec<IssueTypeDetails>> {
         self.client.send(&self.config()?).await
     }
 

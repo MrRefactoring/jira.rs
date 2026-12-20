@@ -18,7 +18,7 @@ mod auth;
 mod avatar;
 mod body;
 mod client;
-#[cfg(feature = "chrono")]
+#[cfg(feature = "jiff")]
 mod datetime;
 mod error;
 mod extensible;
@@ -32,17 +32,17 @@ mod product;
 mod query;
 mod retry;
 mod tenant_context;
-core_gate! { optional_dates { #[cfg(not(feature = "chrono"))] mod timestamp; } }
+core_gate! { optional_dates { #[cfg(not(feature = "jiff"))] mod timestamp; } }
 core_gate! { untagged_variants { pub(crate) mod untagged; } }
 
 pub use auth::{Auth, BoxFuture, OAuth2Config, OAuth2ServerConfig, TokenProvider, TokenRefreshHook};
 pub use body::Body;
 pub use client::{AuthRefresher, Client, ClientBuilder, RequestBuilder, RequestConfig};
-#[cfg(feature = "chrono")]
+#[cfg(feature = "jiff")]
 pub use datetime::parse as parse_datetime;
-core_gate! { optional_dates { #[cfg(feature = "chrono")] pub(crate) use datetime::deserialize_datetime; } }
-core_gate! { jira_datetime_serialization { #[cfg(feature = "chrono")] pub(crate) use datetime::serialize_datetime; } }
-core_gate! { rfc3339_datetime_serialization { #[cfg(feature = "chrono")] pub(crate) use datetime::serialize_datetime_rfc3339; } }
+core_gate! { optional_dates { #[cfg(feature = "jiff")] pub(crate) use datetime::deserialize_datetime; } }
+core_gate! { jira_datetime_serialization { #[cfg(feature = "jiff")] pub(crate) use datetime::serialize_datetime; } }
+core_gate! { rfc3339_datetime_serialization { #[cfg(feature = "jiff")] pub(crate) use datetime::serialize_datetime_rfc3339; } }
 pub use error::{
     ApiErrorDetails, ApiErrorKind, Error, OAuthErrorDetails, Result, SchemaMismatchIssue, SchemaMismatchReport,
 };
@@ -57,7 +57,7 @@ pub use product::{USER_AGENT, VERSION};
 pub use query::QueryValue;
 pub use retry::{RetryConfig, RetryOptions, with_retry};
 pub use tenant_context::{TenantContext, get_tenant_context};
-core_gate! { required_dates { #[cfg(not(feature = "chrono"))] pub(crate) use timestamp::deserialize_required_timestamp; } }
-core_gate! { optional_dates { #[cfg(not(feature = "chrono"))] pub(crate) use timestamp::deserialize_timestamp; } }
+core_gate! { required_dates { #[cfg(not(feature = "jiff"))] pub(crate) use timestamp::deserialize_required_timestamp; } }
+core_gate! { optional_dates { #[cfg(not(feature = "jiff"))] pub(crate) use timestamp::deserialize_timestamp; } }
 
 pub use reqwest::Method;

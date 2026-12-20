@@ -56,6 +56,11 @@ impl ServiceDeskClient {
         RequestService::new(&self.client)
     }
 
+    /// The Requesttype operations.
+    pub fn requesttype(&self) -> RequesttypeService<'_> {
+        RequesttypeService::new(&self.client)
+    }
+
     /// The Servicedesk operations.
     pub fn servicedesk(&self) -> ServicedeskService<'_> {
         ServicedeskService::new(&self.client)

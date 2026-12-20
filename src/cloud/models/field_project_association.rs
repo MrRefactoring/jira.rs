@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// List of project associations.
+/// **Experimental.** List of project associations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldProjectAssociation {

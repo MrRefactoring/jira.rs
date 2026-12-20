@@ -47,12 +47,12 @@ impl<'a> WebhooksService<'a> {
         GetWebhookStatisticsSummaryRequest::new(self.client, webhook_id)
     }
 
-    /// Returns the transitions a webhook has been through. Requires administrator permission. The shape of an entry is not described here: an instance that has never delivered a webhook answers with an empty list, and guessing what a populated one holds would be worse than leaving it to the caller.
+    /// Returns the workflow transitions linked to this webhook. Requires administrator permission.
     pub fn get_webhook_transitions(&self, webhook_id: i64) -> GetWebhookTransitionsRequest<'a> {
         GetWebhookTransitionsRequest::new(self.client, webhook_id)
     }
 
-    /// Returns the most recent delivery of a webhook. Requires administrator permission. Until the webhook has been delivered once Jira answers 204 and this resolves to `undefined`; the 204 is deliberately not declared, because declaring it is what makes the whole call type as `void` and hides the body that does arrive.
+    /// Returns the most recent matching delivery, or undefined if none exists. Requires administrator permission.
     pub fn get_latest_webhook_invocation(&self, webhook_id: i64) -> GetLatestWebhookInvocationRequest<'a> {
         GetLatestWebhookInvocationRequest::new(self.client, webhook_id)
     }
@@ -62,7 +62,7 @@ impl<'a> WebhooksService<'a> {
 #[derive(Clone)]
 pub struct GetWebhooksRequest<'a> {
     client: &'a crate::core::Client,
-    event: Option<String>,
+    event: Option<Vec<String>>,
     statistics: Option<bool>,
     start: Option<i64>,
     limit: Option<i64>,
@@ -73,10 +73,10 @@ impl<'a> GetWebhooksRequest<'a> {
         Self { client, event: None, statistics: None, start: None, limit: None }
     }
 
-    /// Only webhooks delivering this event.
+    /// Filter by one or more events.
     #[must_use]
-    pub fn event(mut self, value: impl Into<String>) -> Self {
-        self.event = Some(value.into());
+    pub fn event(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.event = Some(value.into_iter().map(Into::into).collect());
 
         self
     }
@@ -109,7 +109,7 @@ impl<'a> GetWebhooksRequest<'a> {
             crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/jira-webhook/1.0/webhooks".to_owned());
 
         if let Some(value) = &self.event {
-            config.query.push(("event".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("event".to_owned(), crate::core::QueryValue::Scalar(value.join(","))));
         }
 
         if let Some(value) = &self.statistics {
@@ -198,19 +198,31 @@ impl<'a> CreateWebhookRequest<'a> {
 pub struct GetWebhookRequest<'a> {
     client: &'a crate::core::Client,
     webhook_id: i64,
+    statistics: Option<bool>,
 }
 
 impl<'a> GetWebhookRequest<'a> {
     fn new(client: &'a crate::core::Client, webhook_id: i64) -> Self {
-        Self { client, webhook_id }
+        Self { client, webhook_id, statistics: None }
+    }
+
+    #[must_use]
+    pub fn statistics(mut self, value: bool) -> Self {
+        self.statistics = Some(value);
+
+        self
     }
 
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
-        let config = crate::core::RequestConfig::new(
+        let mut config = crate::core::RequestConfig::new(
             crate::core::Method::GET,
             format!("/rest/jira-webhook/1.0/webhooks/{}", self.webhook_id),
         );
+
+        if let Some(value) = &self.statistics {
+            config.query.push(("statistics".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
 
         Ok(config)
     }
@@ -305,19 +317,31 @@ impl<'a> DeleteWebhookRequest<'a> {
 pub struct GetWebhookStatisticsRequest<'a> {
     client: &'a crate::core::Client,
     webhook_id: i64,
+    event: Option<String>,
 }
 
 impl<'a> GetWebhookStatisticsRequest<'a> {
     fn new(client: &'a crate::core::Client, webhook_id: i64) -> Self {
-        Self { client, webhook_id }
+        Self { client, webhook_id, event: None }
+    }
+
+    #[must_use]
+    pub fn event(mut self, value: impl Into<String>) -> Self {
+        self.event = Some(value.into());
+
+        self
     }
 
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
-        let config = crate::core::RequestConfig::new(
+        let mut config = crate::core::RequestConfig::new(
             crate::core::Method::GET,
             format!("/rest/jira-webhook/1.0/webhooks/{}/statistics", self.webhook_id),
         );
+
+        if let Some(value) = &self.event {
+            config.query.push(("event".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+        }
 
         Ok(config)
     }
@@ -366,30 +390,42 @@ impl<'a> GetWebhookStatisticsSummaryRequest<'a> {
     }
 }
 
-/// Returns the transitions a webhook has been through. Requires administrator permission. The shape of an entry is not described here: an instance that has never delivered a webhook answers with an empty list, and guessing what a populated one holds would be worse than leaving it to the caller.
+/// Returns the workflow transitions linked to this webhook. Requires administrator permission.
 #[derive(Clone)]
 pub struct GetWebhookTransitionsRequest<'a> {
     client: &'a crate::core::Client,
     webhook_id: i64,
+    statistics: Option<bool>,
 }
 
 impl<'a> GetWebhookTransitionsRequest<'a> {
     fn new(client: &'a crate::core::Client, webhook_id: i64) -> Self {
-        Self { client, webhook_id }
+        Self { client, webhook_id, statistics: None }
+    }
+
+    #[must_use]
+    pub fn statistics(mut self, value: bool) -> Self {
+        self.statistics = Some(value);
+
+        self
     }
 
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
-        let config = crate::core::RequestConfig::new(
+        let mut config = crate::core::RequestConfig::new(
             crate::core::Method::GET,
             format!("/rest/jira-webhook/1.0/webhooks/{}/transitions", self.webhook_id),
         );
+
+        if let Some(value) = &self.statistics {
+            config.query.push(("statistics".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
 
         Ok(config)
     }
 
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<serde_json::Value> {
+    pub async fn send(self) -> crate::core::Result<Vec<WebhookTransition>> {
         self.client.send(&self.config()?).await
     }
 
@@ -399,30 +435,54 @@ impl<'a> GetWebhookTransitionsRequest<'a> {
     }
 }
 
-/// Returns the most recent delivery of a webhook. Requires administrator permission. Until the webhook has been delivered once Jira answers 204 and this resolves to `undefined`; the 204 is deliberately not declared, because declaring it is what makes the whole call type as `void` and hides the body that does arrive.
+/// Returns the most recent matching delivery, or undefined if none exists. Requires administrator permission.
 #[derive(Clone)]
 pub struct GetLatestWebhookInvocationRequest<'a> {
     client: &'a crate::core::Client,
     webhook_id: i64,
+    event: Option<String>,
+    outcome: Option<Vec<String>>,
 }
 
 impl<'a> GetLatestWebhookInvocationRequest<'a> {
     fn new(client: &'a crate::core::Client, webhook_id: i64) -> Self {
-        Self { client, webhook_id }
+        Self { client, webhook_id, event: None, outcome: None }
+    }
+
+    #[must_use]
+    pub fn event(mut self, value: impl Into<String>) -> Self {
+        self.event = Some(value.into());
+
+        self
+    }
+
+    #[must_use]
+    pub fn outcome(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.outcome = Some(value.into_iter().map(Into::into).collect());
+
+        self
     }
 
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
-        let config = crate::core::RequestConfig::new(
+        let mut config = crate::core::RequestConfig::new(
             crate::core::Method::GET,
             format!("/rest/jira-webhook/1.0/webhooks/{}/latest", self.webhook_id),
         );
+
+        if let Some(value) = &self.event {
+            config.query.push(("event".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+        }
+
+        if let Some(value) = &self.outcome {
+            config.query.push(("outcome".to_owned(), crate::core::QueryValue::Scalar(value.join(","))));
+        }
 
         Ok(config)
     }
 
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<serde_json::Value> {
+    pub async fn send(self) -> crate::core::Result<Option<WebhookInvocation>> {
         self.client.send(&self.config()?).await
     }
 

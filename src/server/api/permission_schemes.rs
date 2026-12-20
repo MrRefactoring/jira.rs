@@ -22,7 +22,7 @@ impl<'a> PermissionSchemesService<'a> {
         CreatePermissionSchemeRequest::new(self.client, body)
     }
 
-    /// Returns the attribute for a permission scheme specified by permission scheme id and attribute key.
+    /// **Experimental.** Returns the attribute for a permission scheme specified by permission scheme id and attribute key.
     pub fn get_scheme_attribute(
         &self,
         permission_scheme_id: i64,
@@ -31,7 +31,7 @@ impl<'a> PermissionSchemesService<'a> {
         GetSchemeAttributeRequest::new(self.client, permission_scheme_id, attribute_key)
     }
 
-    /// Updates or inserts the attribute for a permission scheme specified by permission scheme id. The attribute consists of the key and the value. The value will be converted to Boolean using Boolean#valueOf.
+    /// **Experimental.** Updates or inserts the attribute for a permission scheme specified by permission scheme id. The attribute consists of the key and the value. The value will be converted to Boolean using Boolean#valueOf.
     pub fn set_scheme_attribute(
         &self,
         permission_scheme_id: i64,
@@ -181,7 +181,7 @@ impl<'a> CreatePermissionSchemeRequest<'a> {
     }
 }
 
-/// Returns the attribute for a permission scheme specified by permission scheme id and attribute key.
+/// **Experimental.** Returns the attribute for a permission scheme specified by permission scheme id and attribute key.
 #[derive(Clone)]
 pub struct GetSchemeAttributeRequest<'a> {
     client: &'a crate::core::Client,
@@ -219,7 +219,7 @@ impl<'a> GetSchemeAttributeRequest<'a> {
     }
 }
 
-/// Updates or inserts the attribute for a permission scheme specified by permission scheme id. The attribute consists of the key and the value. The value will be converted to Boolean using Boolean#valueOf.
+/// **Experimental.** Updates or inserts the attribute for a permission scheme specified by permission scheme id. The attribute consists of the key and the value. The value will be converted to Boolean using Boolean#valueOf.
 #[derive(Clone)]
 pub struct SetSchemeAttributeRequest<'a> {
     client: &'a crate::core::Client,

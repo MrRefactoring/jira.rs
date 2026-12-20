@@ -312,6 +312,8 @@ async fn keeps_a_version_moves_it_and_merges_it_away() {
 
     let version = create_version(&mut tracker, &project.key, "v1").await;
     let id = version.id.clone().expect("a created version carries an id");
+    touch(server().development_status().get_stale_issue_ids(&id).max_results(1).send().await);
+    touch(server().development_status().get_broken_providers(&id).send().await);
 
     server()
         .project_versions()

@@ -10,11 +10,12 @@ pub enum CustomFieldContextDefaultValueTextAreaType {
 
 /// The default text for a text area custom field.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CustomFieldContextDefaultValueTextArea {
     /// The ID of the context.
     #[serde(rename = "contextId")]
     pub context_id: String,
-    /// The default text. The maximum length is 32767 characters.
+    /// The default text. The maximum length is the instance's text field character limit.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub text: Option<String>,
     pub r#type: CustomFieldContextDefaultValueTextAreaType,

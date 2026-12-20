@@ -35,7 +35,7 @@ pub struct ProgressOut {
     pub result_message: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub actor: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startDate",
         default,
@@ -43,8 +43,8 @@ pub struct ProgressOut {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub start_date: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub start_date: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startDate",
         default,
@@ -52,7 +52,7 @@ pub struct ProgressOut {
         deserialize_with = "crate::core::deserialize_timestamp"
     )]
     pub start_date: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "finishedDate",
         default,
@@ -60,8 +60,8 @@ pub struct ProgressOut {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub finished_date: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub finished_date: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "finishedDate",
         default,
@@ -69,7 +69,7 @@ pub struct ProgressOut {
         deserialize_with = "crate::core::deserialize_timestamp"
     )]
     pub finished_date: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "estimatedFinishDate",
         default,
@@ -77,8 +77,8 @@ pub struct ProgressOut {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub estimated_finish_date: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub estimated_finish_date: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "estimatedFinishDate",
         default,

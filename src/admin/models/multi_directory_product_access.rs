@@ -13,7 +13,7 @@ pub struct MultiDirectoryProductAccess {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub id: Option<String>,
     /// ISO-8601 timestamp of the user's last activity in the given product and site.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastActiveTimestamp",
         default,
@@ -21,9 +21,9 @@ pub struct MultiDirectoryProductAccess {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_active_timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_active_timestamp: Option<jiff::Timestamp>,
     /// ISO-8601 timestamp of the user's last activity in the given product and site.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastActiveTimestamp",
         default,

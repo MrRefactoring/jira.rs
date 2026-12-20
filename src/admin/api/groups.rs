@@ -135,6 +135,23 @@ impl<'a> GroupsService<'a> {
         GetGroupRequest::new(self.client, org_id, directory_id, group_id)
     }
 
+    /// Update the name or description of a group in a directory. Only the fields you include in the request are changed. Leave a field out of the request to keep its current value.
+    ///
+    /// You can’t rename a group that:
+    ///   - is synced from an identity provider or otherwise owned by an external directory. Manage this group in your identity provider instead.
+    ///   - is restricted from being modified or deleted, such as `site-admins`, `org-admins`, `system-administrators`, `atlassian-addons`, and `atlassian-addons-admin`. You also can’t rename a group to one of these names.
+    ///   - is referenced in a Jira configuration that doesn’t support group renames, such as a permission scheme, notification scheme, project role, workflow, or saved filter.
+    ///
+    /// You can’t update the description of a read-only group or the `system-administrators` group.
+    pub fn update_group(
+        &self,
+        org_id: impl Into<String>,
+        directory_id: impl Into<String>,
+        group_id: impl Into<String>,
+    ) -> UpdateGroupRequest<'a> {
+        UpdateGroupRequest::new(self.client, org_id, directory_id, group_id)
+    }
+
     /// Delete a group from a directory if you don’t need this group anymore. This removes any app access and permissions granted by this group from all members. A member can still access an app if they’re in another group that grants access to the same app.
     pub fn delete_group(
         &self,
@@ -725,6 +742,95 @@ impl<'a> GetGroupRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<MultiDirectoryGroupDetails> {
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// Update the name or description of a group in a directory. Only the fields you include in the request are changed. Leave a field out of the request to keep its current value.
+///
+/// You can’t rename a group that:
+///   - is synced from an identity provider or otherwise owned by an external directory. Manage this group in your identity provider instead.
+///   - is restricted from being modified or deleted, such as `site-admins`, `org-admins`, `system-administrators`, `atlassian-addons`, and `atlassian-addons-admin`. You also can’t rename a group to one of these names.
+///   - is referenced in a Jira configuration that doesn’t support group renames, such as a permission scheme, notification scheme, project role, workflow, or saved filter.
+///
+/// You can’t update the description of a read-only group or the `system-administrators` group.
+#[derive(Clone)]
+pub struct UpdateGroupRequest<'a> {
+    client: &'a crate::core::Client,
+    org_id: String,
+    directory_id: String,
+    group_id: String,
+    name: Option<String>,
+    description: Option<String>,
+}
+
+impl<'a> UpdateGroupRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        org_id: impl Into<String>,
+        directory_id: impl Into<String>,
+        group_id: impl Into<String>,
+    ) -> Self {
+        Self {
+            client,
+            org_id: org_id.into(),
+            directory_id: directory_id.into(),
+            group_id: group_id.into(),
+            name: None,
+            description: None,
+        }
+    }
+
+    /// The new name of the group. Must not be blank. Leave out to keep the current name.
+    #[must_use]
+    pub fn name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+
+        self
+    }
+
+    /// The new description of the group. Leave out to keep the current description.
+    #[must_use]
+    pub fn description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!(
+                "/admin/v2/orgs/{}/directories/{}/groups/{}",
+                crate::core::encode_path_segment(&self.org_id),
+                crate::core::encode_path_segment(&self.directory_id),
+                crate::core::encode_path_segment(&self.group_id)
+            ),
+        );
+
+        let mut body = serde_json::Map::new();
+
+        if let Some(value) = &self.name {
+            body.insert("name".to_owned(), serde_json::to_value(value)?);
+        }
+
+        if let Some(value) = &self.description {
+            body.insert("description".to_owned(), serde_json::to_value(value)?);
+        }
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

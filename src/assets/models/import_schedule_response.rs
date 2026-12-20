@@ -22,7 +22,7 @@ pub struct ImportScheduleResponse {
     #[serde(rename = "importSourceId", default, skip_serializing_if = "Option::is_none")]
     pub import_source_id: Option<String>,
     /// The start time of the schedule in ISO 8601 format
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startTime",
         default,
@@ -30,9 +30,9 @@ pub struct ImportScheduleResponse {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub start_time: Option<chrono::DateTime<chrono::Utc>>,
+    pub start_time: Option<jiff::Timestamp>,
     /// The start time of the schedule in ISO 8601 format
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startTime",
         default,
@@ -44,29 +44,29 @@ pub struct ImportScheduleResponse {
     #[serde(rename = "runInterval", default, skip_serializing_if = "Option::is_none")]
     pub run_interval: Option<ImportScheduleResponseRunInterval>,
     /// Timestamp when the schedule was created
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
+    pub created: Option<jiff::Timestamp>,
     /// Timestamp when the schedule was created
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
     /// Timestamp when the schedule was last updated
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub updated: Option<jiff::Timestamp>,
     /// Timestamp when the schedule was last updated
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub updated: Option<String>,
     /// The collection (object schema) ID associated with this import

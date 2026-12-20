@@ -17,12 +17,12 @@ impl<'a> SprintService<'a> {
         CreateSprintRequest::new(self.client, name)
     }
 
-    /// Sets the Synced flag to false for all sprints in the provided list.
+    /// **Experimental.** Sets the Synced flag to false for all sprints in the provided list.
     pub fn unmap_sprints(&self, unmap_sprints: UnmapSprints) -> UnmapSprintsRequest<'a> {
         UnmapSprintsRequest::new(self.client, unmap_sprints)
     }
 
-    /// Sets the Synced flag to false for all sprints on this Jira instance. This operation is intended for cleanup only. It is highly destructive and not reversible. Use with caution.
+    /// **Experimental.** Sets the Synced flag to false for all sprints on this Jira instance. This operation is intended for cleanup only. It is highly destructive and not reversible. Use with caution.
     pub fn unmap_all_sprints(&self) -> UnmapAllSprintsRequest<'a> {
         UnmapAllSprintsRequest::new(self.client)
     }
@@ -271,7 +271,7 @@ impl<'a> CreateSprintRequest<'a> {
     }
 }
 
-/// Sets the Synced flag to false for all sprints in the provided list.
+/// **Experimental.** Sets the Synced flag to false for all sprints in the provided list.
 #[derive(Clone)]
 pub struct UnmapSprintsRequest<'a> {
     client: &'a crate::core::Client,
@@ -309,7 +309,7 @@ impl<'a> UnmapSprintsRequest<'a> {
     }
 }
 
-/// Sets the Synced flag to false for all sprints on this Jira instance. This operation is intended for cleanup only. It is highly destructive and not reversible. Use with caution.
+/// **Experimental.** Sets the Synced flag to false for all sprints on this Jira instance. This operation is intended for cleanup only. It is highly destructive and not reversible. Use with caution.
 #[derive(Clone)]
 pub struct UnmapAllSprintsRequest<'a> {
     client: &'a crate::core::Client,

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Details about a failed webhook.
+/// **Experimental.** Details about a failed webhook.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FailedWebhook {

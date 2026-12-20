@@ -27,6 +27,16 @@ impl<'a> TasksService<'a> {
     pub fn get_task(&self, task_id: impl Into<String>) -> GetTaskRequest<'a> {
         GetTaskRequest::new(self.client, task_id)
     }
+
+    /// **Experimental.** Cancels a task.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** either of:
+    ///
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    ///  *  Creator of the task.
+    pub fn cancel_task(&self, task_id: impl Into<String>) -> CancelTaskRequest<'a> {
+        CancelTaskRequest::new(self.client, task_id)
+    }
 }
 
 /// Returns the status of a [long-running asynchronous task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async).
@@ -65,6 +75,44 @@ impl<'a> GetTaskRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<TaskProgressObject> {
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Cancels a task.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** either of:
+///
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+///  *  Creator of the task.
+#[derive(Clone)]
+pub struct CancelTaskRequest<'a> {
+    client: &'a crate::core::Client,
+    task_id: String,
+}
+
+impl<'a> CancelTaskRequest<'a> {
+    fn new(client: &'a crate::core::Client, task_id: impl Into<String>) -> Self {
+        Self { client, task_id: task_id.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!("/rest/api/3/task/{}/cancel", crate::core::encode_path_segment(&self.task_id)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

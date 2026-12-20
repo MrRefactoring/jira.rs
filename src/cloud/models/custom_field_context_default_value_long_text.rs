@@ -10,6 +10,7 @@ pub enum CustomFieldContextDefaultValueLongTextType {
 
 /// The default text for a plain text paragraph custom field.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CustomFieldContextDefaultValueLongText {
     /// The ID of the context.
     #[serde(rename = "contextId")]

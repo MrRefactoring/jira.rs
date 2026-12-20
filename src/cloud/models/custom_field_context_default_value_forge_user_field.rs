@@ -11,6 +11,7 @@ pub enum CustomFieldContextDefaultValueForgeUserFieldType {
 
 /// Defaults for a Forge user custom field.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub struct CustomFieldContextDefaultValueForgeUserField {
     /// The ID of the default user.
     #[serde(rename = "accountId")]
@@ -19,6 +20,6 @@ pub struct CustomFieldContextDefaultValueForgeUserField {
     #[serde(rename = "contextId")]
     pub context_id: String,
     pub r#type: CustomFieldContextDefaultValueForgeUserFieldType,
-    #[serde(rename = "userFilter")]
-    pub user_filter: UserFilter,
+    #[serde(rename = "userFilter", default, skip_serializing_if = "Option::is_none")]
+    pub user_filter: Option<UserFilter>,
 }

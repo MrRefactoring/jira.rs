@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The ID of the issue security scheme.
+/// **Experimental.** The ID of the issue security scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SecuritySchemeId {

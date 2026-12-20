@@ -3,6 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ExternalPlatformIndexReplaySummary {

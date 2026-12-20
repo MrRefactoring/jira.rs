@@ -14,7 +14,7 @@ crate::open_enum! {
     }
 }
 
-/// The start outcome for one invocation.
+/// **Experimental.** The start outcome for one invocation.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BulkAgentSessionOutcome {

@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct Password {
     #[serde(rename = "currentPassword", default, skip_serializing_if = "Option::is_none")]

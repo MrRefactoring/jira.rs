@@ -13,7 +13,7 @@ crate::open_enum! {
     }
 }
 
-/// Details of a request to bulk edit shareable entity.
+/// **Experimental.** Details of a request to bulk edit shareable entity.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BulkEditShareableEntityResponse {

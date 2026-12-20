@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Request bean for updating field scheme parameters across multiple schemes and work types.
+/// **Experimental.** Request bean for updating field scheme parameters across multiple schemes and work types.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateFieldSchemeParametersRequest {

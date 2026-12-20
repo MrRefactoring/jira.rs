@@ -41,6 +41,19 @@ impl<'a> WebhooksService<'a> {
         DeleteWebhookByIdRequest::new(self.client, container_for_webhook_i_ds)
     }
 
+    /// **Experimental.** Returns webhooks that have recently failed to be delivered to the requesting app after the maximum number of retries.
+    ///
+    /// After 72 hours the failure may no longer be returned by this operation.
+    ///
+    /// The oldest failure is returned first.
+    ///
+    /// This method uses a cursor-based pagination. To request the next page use the failure time of the last webhook on the list as the `failedAfter` value or use the URL provided in `next`.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only [Connect apps](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) can use this operation.
+    pub fn get_failed_webhooks(&self) -> GetFailedWebhooksRequest<'a> {
+        GetFailedWebhooksRequest::new(self.client)
+    }
+
     /// Extends the life of webhook. Webhooks registered through the REST API expire after 30 days. Call this operation to keep them alive.
     ///
     /// Unrecognized webhook IDs (those that are not found or belong to other apps) are ignored.
@@ -199,6 +212,70 @@ impl<'a> DeleteWebhookByIdRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<()> {
         self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns webhooks that have recently failed to be delivered to the requesting app after the maximum number of retries.
+///
+/// After 72 hours the failure may no longer be returned by this operation.
+///
+/// The oldest failure is returned first.
+///
+/// This method uses a cursor-based pagination. To request the next page use the failure time of the last webhook on the list as the `failedAfter` value or use the URL provided in `next`.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only [Connect apps](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) can use this operation.
+#[derive(Clone)]
+pub struct GetFailedWebhooksRequest<'a> {
+    client: &'a crate::core::Client,
+    max_results: Option<i64>,
+    after: Option<i64>,
+}
+
+impl<'a> GetFailedWebhooksRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client, max_results: None, after: None }
+    }
+
+    /// The maximum number of webhooks to return per page. If obeying the maxResults directive would result in records with the same failure time being split across pages, the directive is ignored and all records with the same failure time included on the page.
+    #[must_use]
+    pub fn max_results(mut self, value: i64) -> Self {
+        self.max_results = Some(value);
+
+        self
+    }
+
+    /// The time after which any webhook failure must have occurred for the record to be returned, expressed as milliseconds since the UNIX epoch.
+    #[must_use]
+    pub fn after(mut self, value: i64) -> Self {
+        self.after = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/webhook/failed".to_owned());
+
+        if let Some(value) = &self.max_results {
+            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.after {
+            config.query.push(("after".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<FailedWebhooks> {
+        self.client.send(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

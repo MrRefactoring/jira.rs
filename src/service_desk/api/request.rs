@@ -189,6 +189,19 @@ impl<'a> RequestService<'a> {
         GetRequestCommentByIdRequest::new(self.client, issue_id_or_key, comment_id)
     }
 
+    /// **Experimental.** This method returns the attachments referenced in a comment.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
+    ///
+    /// **Response limitations**: Customers can only view public comments, and retrieve their attachments, on requests where they are the reporter or a participant whereas agents can see both internal and public comments.
+    pub fn get_comment_attachments(
+        &self,
+        issue_id_or_key: impl Into<String>,
+        comment_id: i64,
+    ) -> GetCommentAttachmentsRequest<'a> {
+        GetCommentAttachmentsRequest::new(self.client, issue_id_or_key, comment_id)
+    }
+
     /// This method returns the notification subscription status of the user making the request. Use this method to determine if the user is subscribed to a customer request's notifications.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
@@ -292,6 +305,31 @@ impl<'a> RequestService<'a> {
     ) -> PerformCustomerTransitionRequest<'a> {
         PerformCustomerTransitionRequest::new(self.client, issue_id_or_key, customer_transition_execution)
     }
+
+    /// **Experimental.** This method retrieves a feedback of a request using it's `requestKey` or `requestId`
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User has view request permissions.
+    pub fn get_feedback(&self, request_id_or_key: impl Into<String>) -> GetFeedbackRequest<'a> {
+        GetFeedbackRequest::new(self.client, request_id_or_key)
+    }
+
+    /// **Experimental.** This method adds a feedback on an request using it's `requestKey` or `requestId`
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must be the reporter or an Atlassian Connect app.
+    pub fn post_feedback(
+        &self,
+        request_id_or_key: impl Into<String>,
+        csat_feedback_full: CSATFeedbackFull,
+    ) -> PostFeedbackRequest<'a> {
+        PostFeedbackRequest::new(self.client, request_id_or_key, csat_feedback_full)
+    }
+
+    /// **Experimental.** This method deletes the feedback of request using it's `requestKey` or `requestId`
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must be the reporter or an Atlassian Connect app.
+    pub fn delete_feedback(&self, request_id_or_key: impl Into<String>) -> DeleteFeedbackRequest<'a> {
+        DeleteFeedbackRequest::new(self.client, request_id_or_key)
+    }
 }
 
 /// This method returns all customer requests for the user executing the query.
@@ -310,6 +348,7 @@ pub struct GetCustomerRequestsRequest<'a> {
     approval_status: Option<String>,
     organization_id: Option<i64>,
     service_desk_id: Option<i64>,
+    service_desk_ids: Option<Vec<String>>,
     request_type_id: Option<i64>,
     expand: Option<Vec<String>>,
     start: Option<i64>,
@@ -326,6 +365,7 @@ impl<'a> GetCustomerRequestsRequest<'a> {
             approval_status: None,
             organization_id: None,
             service_desk_id: None,
+            service_desk_ids: None,
             request_type_id: None,
             expand: None,
             start: None,
@@ -402,7 +442,15 @@ impl<'a> GetCustomerRequestsRequest<'a> {
         self
     }
 
-    /// Filters customer requests by request type. Note that the `serviceDeskId` must be specified for the service desk in which the request type belongs.
+    /// Filters customer requests by up to 100 service desks, as a comma-separated list of IDs. For example, `serviceDeskIds=1,2,3`. You can also repeat the parameter. For example, `serviceDeskIds=1&serviceDeskIds=2`. Service desks that don't exist, or that the user doesn't have permission to access, are left out of the results. If none of the service desks can be accessed, a 404 is returned. Can't be used with `serviceDeskId`.
+    #[must_use]
+    pub fn service_desk_ids(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.service_desk_ids = Some(value.into_iter().map(Into::into).collect());
+
+        self
+    }
+
+    /// Filters customer requests by request type. Note that the service desk in which the request type belongs must be specified, either in `serviceDeskId` or as the only ID in `serviceDeskIds`.
     #[must_use]
     pub fn request_type_id(mut self, value: i64) -> Self {
         self.request_type_id = Some(value);
@@ -472,6 +520,10 @@ impl<'a> GetCustomerRequestsRequest<'a> {
 
         if let Some(value) = &self.service_desk_id {
             config.query.push(("serviceDeskId".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.service_desk_ids {
+            config.query.push(("serviceDeskIds".to_owned(), crate::core::QueryValue::List(value.clone())));
         }
 
         if let Some(value) = &self.request_type_id {
@@ -1338,6 +1390,99 @@ impl<'a> GetRequestCommentByIdRequest<'a> {
     }
 }
 
+/// **Experimental.** This method returns the attachments referenced in a comment.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
+///
+/// **Response limitations**: Customers can only view public comments, and retrieve their attachments, on requests where they are the reporter or a participant whereas agents can see both internal and public comments.
+#[derive(Clone)]
+pub struct GetCommentAttachmentsRequest<'a> {
+    client: &'a crate::core::Client,
+    issue_id_or_key: String,
+    comment_id: i64,
+    start: Option<i64>,
+    limit: Option<i64>,
+}
+
+impl<'a> GetCommentAttachmentsRequest<'a> {
+    fn new(client: &'a crate::core::Client, issue_id_or_key: impl Into<String>, comment_id: i64) -> Self {
+        Self { client, issue_id_or_key: issue_id_or_key.into(), comment_id, start: None, limit: None }
+    }
+
+    /// The starting index of the returned comments. Base index: 0. See the [Pagination](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#pagination) section for more details.
+    #[must_use]
+    pub fn start(mut self, value: i64) -> Self {
+        self.start = Some(value);
+
+        self
+    }
+
+    /// The maximum number of comments to return per page. Default: 50. See the [Pagination](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#pagination) section for more details.
+    #[must_use]
+    pub fn limit(mut self, value: i64) -> Self {
+        self.limit = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!(
+                "/rest/servicedeskapi/request/{}/comment/{}/attachment",
+                crate::core::encode_path_segment(&self.issue_id_or_key),
+                self.comment_id
+            ),
+        );
+
+        if let Some(value) = &self.start {
+            config.query.push(("start".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.limit {
+            config.query.push(("limit".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<Attachment>> {
+        let first = self.start.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(
+                items,
+                page.start.unwrap_or(position),
+                page.is_last_page.unwrap_or(false),
+                None,
+                None,
+            ))
+        })
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Page<Attachment>> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// This method returns the notification subscription status of the user making the request. Use this method to determine if the user is subscribed to a customer request's notifications.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
@@ -1977,6 +2122,138 @@ impl<'a> PerformCustomerTransitionRequest<'a> {
         };
 
         config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** This method retrieves a feedback of a request using it's `requestKey` or `requestId`
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User has view request permissions.
+#[derive(Clone)]
+pub struct GetFeedbackRequest<'a> {
+    client: &'a crate::core::Client,
+    request_id_or_key: String,
+}
+
+impl<'a> GetFeedbackRequest<'a> {
+    fn new(client: &'a crate::core::Client, request_id_or_key: impl Into<String>) -> Self {
+        Self { client, request_id_or_key: request_id_or_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::GET,
+            format!(
+                "/rest/servicedeskapi/request/{}/feedback",
+                crate::core::encode_path_segment(&self.request_id_or_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<CSATFeedbackFull> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** This method adds a feedback on an request using it's `requestKey` or `requestId`
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must be the reporter or an Atlassian Connect app.
+#[derive(Clone)]
+pub struct PostFeedbackRequest<'a> {
+    client: &'a crate::core::Client,
+    request_id_or_key: String,
+    csat_feedback_full: CSATFeedbackFull,
+}
+
+impl<'a> PostFeedbackRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        request_id_or_key: impl Into<String>,
+        csat_feedback_full: CSATFeedbackFull,
+    ) -> Self {
+        Self { client, request_id_or_key: request_id_or_key.into(), csat_feedback_full }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!(
+                "/rest/servicedeskapi/request/{}/feedback",
+                crate::core::encode_path_segment(&self.request_id_or_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
+
+        let body = match serde_json::to_value(&self.csat_feedback_full)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<CSATFeedbackFull> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** This method deletes the feedback of request using it's `requestKey` or `requestId`
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must be the reporter or an Atlassian Connect app.
+#[derive(Clone)]
+pub struct DeleteFeedbackRequest<'a> {
+    client: &'a crate::core::Client,
+    request_id_or_key: String,
+}
+
+impl<'a> DeleteFeedbackRequest<'a> {
+    fn new(client: &'a crate::core::Client, request_id_or_key: impl Into<String>) -> Self {
+        Self { client, request_id_or_key: request_id_or_key.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::DELETE,
+            format!(
+                "/rest/servicedeskapi/request/{}/feedback",
+                crate::core::encode_path_segment(&self.request_id_or_key)
+            ),
+        );
+
+        config.headers.push(("X-ExperimentalApi".to_owned(), "opt-in".to_owned()));
 
         Ok(config)
     }

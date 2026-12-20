@@ -11,7 +11,7 @@ crate::open_enum! {
     }
 }
 
-/// Details about a licensed Jira application.
+/// **Experimental.** Details about a licensed Jira application.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct LicensedApplication {

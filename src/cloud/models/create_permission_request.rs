@@ -11,8 +11,8 @@ crate::open_enum! {
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct CreatePermissionRequest {
     pub holder: CreatePermissionHolderRequest,
     /// The permission type. This must be "View" or "Edit".

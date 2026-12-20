@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Response object for getting field association parameters.
+/// **Experimental.** Response object for getting field association parameters.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetFieldAssociationParametersResponse {

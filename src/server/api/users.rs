@@ -26,17 +26,17 @@ impl<'a> UsersService<'a> {
         GetUserRequest::new(self.client)
     }
 
-    /// Create user. By default created user will not be notified with email. If password field is not set then password will be randomly generated.
+    /// **Experimental.** Create user. By default created user will not be notified with email. If password field is not set then password will be randomly generated.
     pub fn create_user(&self, new_user_details: UserWrite) -> CreateUserRequest<'a> {
         CreateUserRequest::new(self.client, new_user_details)
     }
 
-    /// Modify user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed.
+    /// **Experimental.** Modify user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed.
     pub fn update_user(&self, body: UserWrite) -> UpdateUserRequest<'a> {
         UpdateUserRequest::new(self.client, body)
     }
 
-    /// Removes user and its references (like project roles associations, watches, history). Note: user references will not be removed if multiple User Directories are used and there is a user with the same name existing in another directory (shadowing user).
+    /// **Experimental.** Removes user and its references (like project roles associations, watches, history). Note: user references will not be removed if multiple User Directories are used and there is a user with the same name existing in another directory (shadowing user).
     pub fn remove_user(&self) -> RemoveUserRequest<'a> {
         RemoveUserRequest::new(self.client)
     }
@@ -82,12 +82,12 @@ impl<'a> UsersService<'a> {
         UnlockAnonymizationRequest::new(self.client)
     }
 
-    /// Add user to given application. Admin permission will be required to perform this operation.
+    /// **Experimental.** Add user to given application. Admin permission will be required to perform this operation.
     pub fn add_user_to_application(&self) -> AddUserToApplicationRequest<'a> {
         AddUserToApplicationRequest::new(self.client)
     }
 
-    /// Remove user from given application. Admin permission will be required to perform this operation.
+    /// **Experimental.** Remove user from given application. Admin permission will be required to perform this operation.
     pub fn remove_user_from_application(&self) -> RemoveUserFromApplicationRequest<'a> {
         RemoveUserFromApplicationRequest::new(self.client)
     }
@@ -146,7 +146,7 @@ impl<'a> UsersService<'a> {
         ResetUserColumnsRequest::new(self.client)
     }
 
-    /// Returns a list of users that match the search string. This resource cannot be accessed anonymously.
+    /// **Experimental.** Returns a list of users that match the search string. This resource cannot be accessed anonymously.
     /// Duplicated means that the user has an account in more than one directory
     /// and either more than one account is active or the only active account does not belong to the directory
     /// with the highest priority.
@@ -158,7 +158,7 @@ impl<'a> UsersService<'a> {
         GetDuplicatedUsersCountRequest::new(self.client)
     }
 
-    /// Returns duplicated users mapped to their directories with an indication if their accounts are active or not.
+    /// **Experimental.** Returns duplicated users mapped to their directories with an indication if their accounts are active or not.
     /// Duplicated means that the user has an account in more than one directory and either more than one account is active
     /// or the only active account does not belong to the directory with the highest priority.
     /// The data returned by this endpoint is cached for 10 minutes and the cache is flushed when any User Directory
@@ -184,7 +184,7 @@ impl<'a> UsersService<'a> {
         GetUserListRequest::new(self.client)
     }
 
-    /// Modify user password.
+    /// **Experimental.** Modify user password.
     pub fn change_user_password(&self, password: Password) -> ChangeUserPasswordRequest<'a> {
         ChangeUserPasswordRequest::new(self.client, password)
     }
@@ -263,7 +263,7 @@ impl<'a> GetUserRequest<'a> {
     }
 }
 
-/// Create user. By default created user will not be notified with email. If password field is not set then password will be randomly generated.
+/// **Experimental.** Create user. By default created user will not be notified with email. If password field is not set then password will be randomly generated.
 #[derive(Clone)]
 pub struct CreateUserRequest<'a> {
     client: &'a crate::core::Client,
@@ -295,7 +295,7 @@ impl<'a> CreateUserRequest<'a> {
     }
 }
 
-/// Modify user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed.
+/// **Experimental.** Modify user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed.
 #[derive(Clone)]
 pub struct UpdateUserRequest<'a> {
     client: &'a crate::core::Client,
@@ -353,7 +353,7 @@ impl<'a> UpdateUserRequest<'a> {
     }
 }
 
-/// Removes user and its references (like project roles associations, watches, history). Note: user references will not be removed if multiple User Directories are used and there is a user with the same name existing in another directory (shadowing user).
+/// **Experimental.** Removes user and its references (like project roles associations, watches, history). Note: user references will not be removed if multiple User Directories are used and there is a user with the same name existing in another directory (shadowing user).
 #[derive(Clone)]
 pub struct RemoveUserRequest<'a> {
     client: &'a crate::core::Client,
@@ -735,7 +735,7 @@ impl<'a> UnlockAnonymizationRequest<'a> {
     }
 }
 
-/// Add user to given application. Admin permission will be required to perform this operation.
+/// **Experimental.** Add user to given application. Admin permission will be required to perform this operation.
 #[derive(Clone)]
 pub struct AddUserToApplicationRequest<'a> {
     client: &'a crate::core::Client,
@@ -791,7 +791,7 @@ impl<'a> AddUserToApplicationRequest<'a> {
     }
 }
 
-/// Remove user from given application. Admin permission will be required to perform this operation.
+/// **Experimental.** Remove user from given application. Admin permission will be required to perform this operation.
 #[derive(Clone)]
 pub struct RemoveUserFromApplicationRequest<'a> {
     client: &'a crate::core::Client,
@@ -1229,7 +1229,7 @@ impl<'a> ResetUserColumnsRequest<'a> {
     }
 }
 
-/// Returns a list of users that match the search string. This resource cannot be accessed anonymously.
+/// **Experimental.** Returns a list of users that match the search string. This resource cannot be accessed anonymously.
 /// Duplicated means that the user has an account in more than one directory
 /// and either more than one account is active or the only active account does not belong to the directory
 /// with the highest priority.
@@ -1279,7 +1279,7 @@ impl<'a> GetDuplicatedUsersCountRequest<'a> {
     }
 }
 
-/// Returns duplicated users mapped to their directories with an indication if their accounts are active or not.
+/// **Experimental.** Returns duplicated users mapped to their directories with an indication if their accounts are active or not.
 /// Duplicated means that the user has an account in more than one directory and either more than one account is active
 /// or the only active account does not belong to the directory with the highest priority.
 /// The data returned by this endpoint is cached for 10 minutes and the cache is flushed when any User Directory
@@ -1422,7 +1422,7 @@ impl<'a> GetUserListRequest<'a> {
     }
 }
 
-/// Modify user password.
+/// **Experimental.** Modify user password.
 #[derive(Clone)]
 pub struct ChangeUserPasswordRequest<'a> {
     client: &'a crate::core::Client,

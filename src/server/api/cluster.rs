@@ -12,6 +12,15 @@ impl<'a> ClusterService<'a> {
         Self { client }
     }
 
+    /// Request current index from node (the request is processed asynchronously).
+    #[deprecated(note = "Deprecated since Jira 10.4 and marked for removal by Atlassian.")]
+    pub fn request_current_index_from_node(
+        &self,
+        node_id: impl Into<String>,
+    ) -> RequestCurrentIndexFromNodeRequest<'a> {
+        RequestCurrentIndexFromNodeRequest::new(self.client, node_id)
+    }
+
     /// Delete the node from the cluster if state of node is OFFLINE.
     pub fn delete_node(&self, node_id: impl Into<String>) -> DeleteNodeRequest<'a> {
         DeleteNodeRequest::new(self.client, node_id)
@@ -50,6 +59,39 @@ impl<'a> ClusterService<'a> {
     /// Returns the current state of the cluster upgrade.
     pub fn get_state(&self) -> GetStateRequest<'a> {
         GetStateRequest::new(self.client)
+    }
+}
+
+/// Request current index from node (the request is processed asynchronously).
+#[derive(Clone)]
+pub struct RequestCurrentIndexFromNodeRequest<'a> {
+    client: &'a crate::core::Client,
+    node_id: String,
+}
+
+impl<'a> RequestCurrentIndexFromNodeRequest<'a> {
+    fn new(client: &'a crate::core::Client, node_id: impl Into<String>) -> Self {
+        Self { client, node_id: node_id.into() }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(
+            crate::core::Method::PUT,
+            format!("/rest/api/2/cluster/index-snapshot/{}", crate::core::encode_path_segment(&self.node_id)),
+        );
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
     }
 }
 

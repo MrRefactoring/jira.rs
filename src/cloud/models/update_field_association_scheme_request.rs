@@ -2,9 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Request object for updating an existing field association scheme.
+/// **Experimental.** Request object for updating an existing field association scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct UpdateFieldAssociationSchemeRequest {
     /// The description value to update
     #[serde(default, skip_serializing_if = "Option::is_none")]

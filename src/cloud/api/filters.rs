@@ -216,9 +216,7 @@ impl<'a> FiltersService<'a> {
 
     /// Sets the columns for a filter. Only navigable fields can be set as columns. Use [Get fields](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-fields/#api-rest-api-3-field-get) to get the list fields in Jira. A navigable field has `navigable` set to `true`.
     ///
-    /// The parameters for this resource are expressed as HTML form data. For example, in curl:
-    ///
-    /// `curl -X PUT -d columns=summary -d columns=description https://your-domain.atlassian.net/rest/api/3/filter/10000/columns`
+    /// Send the columns as a JSON request body, for example `{"columns": ["summary", "description"]}`. To remove all columns from the filter, send an empty `columns` array or omit `columns` from the request body.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however, columns are only set for:
     ///
@@ -263,6 +261,13 @@ impl<'a> FiltersService<'a> {
     pub fn delete_favourite_for_filter(&self, id: i64) -> DeleteFavouriteForFilterRequest<'a> {
         DeleteFavouriteForFilterRequest::new(self.client, id)
     }
+
+    /// **Experimental.** Changes the owner of the filter.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira. However, the user must own the filter or have the *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn change_filter_owner(&self, id: i64, change_filter_owner: ChangeFilterOwner) -> ChangeFilterOwnerRequest<'a> {
+        ChangeFilterOwnerRequest::new(self.client, id, change_filter_owner)
+    }
 }
 
 /// Creates a filter. The filter is shared according to the [default share scope](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-filters/#api-rest-api-3-filter-post). The filter is not selected as a favorite.
@@ -292,7 +297,7 @@ impl<'a> CreateFilterRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be created. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    /// **Experimental.** EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be created. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     #[must_use]
     pub fn override_share_permissions(mut self, value: bool) -> Self {
         self.override_share_permissions = Some(value);
@@ -621,7 +626,7 @@ impl<'a> GetFiltersPaginatedRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    /// **Experimental.** EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     #[must_use]
     pub fn override_share_permissions(mut self, value: bool) -> Self {
         self.override_share_permissions = Some(value);
@@ -763,7 +768,7 @@ impl<'a> GetFilterRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    /// **Experimental.** EXPERIMENTAL: Whether share permissions are overridden to enable filters with any share permissions to be returned. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     #[must_use]
     pub fn override_share_permissions(mut self, value: bool) -> Self {
         self.override_share_permissions = Some(value);
@@ -831,7 +836,7 @@ impl<'a> UpdateFilterRequest<'a> {
         self
     }
 
-    /// EXPERIMENTAL: Whether share permissions are overridden to enable the addition of any share permissions to filters. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    /// **Experimental.** EXPERIMENTAL: Whether share permissions are overridden to enable the addition of any share permissions to filters. Available to users with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     #[must_use]
     pub fn override_share_permissions(mut self, value: bool) -> Self {
         self.override_share_permissions = Some(value);
@@ -951,9 +956,7 @@ impl<'a> GetColumnsRequest<'a> {
 
 /// Sets the columns for a filter. Only navigable fields can be set as columns. Use [Get fields](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-fields/#api-rest-api-3-field-get) to get the list fields in Jira. A navigable field has `navigable` set to `true`.
 ///
-/// The parameters for this resource are expressed as HTML form data. For example, in curl:
-///
-/// `curl -X PUT -d columns=summary -d columns=description https://your-domain.atlassian.net/rest/api/3/filter/10000/columns`
+/// Send the columns as a JSON request body, for example `{"columns": ["summary", "description"]}`. To remove all columns from the filter, send an empty `columns` array or omit `columns` from the request body.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however, columns are only set for:
 ///
@@ -1155,6 +1158,47 @@ impl<'a> DeleteFavouriteForFilterRequest<'a> {
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<Filter> {
         self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Changes the owner of the filter.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira. However, the user must own the filter or have the *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct ChangeFilterOwnerRequest<'a> {
+    client: &'a crate::core::Client,
+    id: i64,
+    change_filter_owner: ChangeFilterOwner,
+}
+
+impl<'a> ChangeFilterOwnerRequest<'a> {
+    fn new(client: &'a crate::core::Client, id: i64, change_filter_owner: ChangeFilterOwner) -> Self {
+        Self { client, id, change_filter_owner }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::PUT, format!("/rest/api/3/filter/{}/owner", self.id));
+
+        let body = match serde_json::to_value(&self.change_filter_owner)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

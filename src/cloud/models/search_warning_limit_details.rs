@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Experimental. Structured details about a JQL clause exceeding its argument limit.
+/// **Experimental.** Experimental. Structured details about a JQL clause exceeding its argument limit.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SearchWarningLimitDetails {

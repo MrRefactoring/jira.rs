@@ -12,12 +12,12 @@ impl<'a> IssuePropertiesService<'a> {
         Self { client }
     }
 
-    /// Returns the keys of all properties for the issue identified by the key or by the id.
+    /// **Experimental.** Returns the keys of all properties for the issue identified by the key or by the id.
     pub fn get_issue_property_keys(&self, issue_id_or_key: impl Into<String>) -> GetIssuePropertyKeysRequest<'a> {
         GetIssuePropertyKeysRequest::new(self.client, issue_id_or_key)
     }
 
-    /// Returns the value of the property with a given key from the issue identified by the key or by the id.
+    /// **Experimental.** Returns the value of the property with a given key from the issue identified by the key or by the id.
     pub fn get_issue_property(
         &self,
         issue_id_or_key: impl Into<String>,
@@ -26,7 +26,7 @@ impl<'a> IssuePropertiesService<'a> {
         GetIssuePropertyRequest::new(self.client, issue_id_or_key, property_key)
     }
 
-    /// Sets the value of the specified issue's property.
+    /// **Experimental.** Sets the value of the specified issue's property.
     pub fn set_issue_property(
         &self,
         issue_id_or_key: impl Into<String>,
@@ -36,7 +36,7 @@ impl<'a> IssuePropertiesService<'a> {
         SetIssuePropertyRequest::new(self.client, issue_id_or_key, property_key, body)
     }
 
-    /// Removes the property from the issue identified by the key or by the id.
+    /// **Experimental.** Removes the property from the issue identified by the key or by the id.
     pub fn delete_issue_property(
         &self,
         issue_id_or_key: impl Into<String>,
@@ -46,7 +46,7 @@ impl<'a> IssuePropertiesService<'a> {
     }
 }
 
-/// Returns the keys of all properties for the issue identified by the key or by the id.
+/// **Experimental.** Returns the keys of all properties for the issue identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetIssuePropertyKeysRequest<'a> {
     client: &'a crate::core::Client,
@@ -79,7 +79,7 @@ impl<'a> GetIssuePropertyKeysRequest<'a> {
     }
 }
 
-/// Returns the value of the property with a given key from the issue identified by the key or by the id.
+/// **Experimental.** Returns the value of the property with a given key from the issue identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetIssuePropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -121,7 +121,7 @@ impl<'a> GetIssuePropertyRequest<'a> {
     }
 }
 
-/// Sets the value of the specified issue's property.
+/// **Experimental.** Sets the value of the specified issue's property.
 #[derive(Clone)]
 pub struct SetIssuePropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -167,7 +167,7 @@ impl<'a> SetIssuePropertyRequest<'a> {
     }
 }
 
-/// Removes the property from the issue identified by the key or by the id.
+/// **Experimental.** Removes the property from the issue identified by the key or by the id.
 #[derive(Clone)]
 pub struct DeleteIssuePropertyRequest<'a> {
     client: &'a crate::core::Client,

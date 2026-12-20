@@ -744,3 +744,42 @@ fn remote_link(url: &str, title: &str) -> RemoteIssueLinkRequest {
         ..RemoteIssueLinkRequest::default()
     }
 }
+
+#[tokio::test]
+#[ignore = "live: needs a disposable Jira Software instance"]
+async fn development_status_without_linked_providers() {
+    if !software_licensed().await {
+        return;
+    }
+    let mut tracker = ResourceTracker::new();
+    let project = scrum_project(&mut tracker, "development status").await;
+    let issue = create_task(&mut tracker, &project.key, "development").await;
+    let id = issue.id.expect("created issue ID");
+    let api = server().development_status();
+    let summary = api.get_issue_development_status_summary(&id).send().await.unwrap();
+    assert_eq!(summary.errors, Some(vec![]));
+    let detail = api.get_issue_development_status_detail(&id, "stash", "pullrequest").send().await.unwrap();
+    assert!(detail.detail.is_empty());
+    touch(api.get_issue_development_targets("createBranch", &id).send().await);
+    touch(api.refresh_issue_development_summaries([&id]).send().await);
+    touch(api.get_provider_authentication_status(["stash"]).send().await);
+    assert!(api.get_build_trigger_apps().send().await.unwrap().is_empty());
+    touch(api.get_build_trigger_environments("00000000-0000-0000-0000-000000000000").send().await);
+    touch(api.get_pull_request_trigger_diagnostics().send().await);
+    touch(api.get_pull_request_reopened_trigger_diagnostics().send().await);
+    touch(api.get_branch_created_trigger_diagnostics().send().await);
+    touch(api.get_commit_trigger_diagnostics().send().await);
+    touch(api.get_review_trigger_diagnostics().send().await);
+    let labs = api.get_labs_opt_in().send().await.unwrap();
+    touch(api.update_labs_opt_in(labs).send().await);
+    let callback = jira::server::DevelopmentStatusUpdateRequest {
+        issue_keys: Some(vec![issue.key.unwrap()]),
+        source_id: Some("test".into()),
+        source_url: Some("https://git.example".into()),
+        ..Default::default()
+    };
+    let error = api.update_development_summary_from_webhook(callback).send().await.unwrap_err();
+    assert_eq!(error.status(), Some(401));
+    touch(api.delete_development_summary(&id, "test").send().await);
+    tracker.cleanup().await;
+}

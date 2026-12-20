@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Metadata for an item in an attachment archive.
+/// **Experimental.** Metadata for an item in an attachment archive.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct AttachmentArchiveItemReadable {
