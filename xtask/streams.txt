@@ -4,6 +4,8 @@ cloud issue_comments get_comments_by_ids — Fetches the supplied finite list of
 cloud issue_priorities get_priority — Fetches one priority by ID; only its optional expanded schemes are paginated.
 cloud issues get_change_logs_by_ids — Fetches the supplied finite list of changelog IDs; this request exposes no paging control for its page-shaped answer.
 cloud issues get_issue — Fetches one issue by key; only its optional expanded changelog is paginated.
+cloud screen_tabs get_bulk_screen_tabs — The experimental API specifies no response schema. Use send_raw() to read the response.
+cloud webhooks get_failed_webhooks — The next URL polls for failures after a timestamp and can point to an empty page. Callers choose when to poll again.
 server issue get_issue — Fetches one issue by key; only its optional expanded changelog is paginated.
 server issues get_issue — Fetches one issue by key; only its optional expanded changelog is paginated.
 service_desk request add_request_participants — Adds participants once and returns the resulting participant page; it has no paging control.

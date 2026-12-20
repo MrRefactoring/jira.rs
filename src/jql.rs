@@ -46,6 +46,12 @@
 
 use std::fmt::{self, Display, Formatter};
 
+/// Named fields with methods for supported comparisons.
+pub mod fields;
+/// Built-in Jira functions for Cloud and Data Center.
+pub mod functions;
+mod macros;
+
 /// The name of a field a clause is about.
 ///
 /// A plain word, and a custom field written exactly `cf[10001]`, reach JQL as they were written. Every other name is
@@ -121,6 +127,21 @@ pub fn raw(fragment: impl Into<String>) -> Value {
 }
 
 impl Field {
+    /// Returns the field name before JQL quoting.
+    pub fn name(&self) -> &str {
+        &self.0
+    }
+
+    /// Tests membership in the result of a JQL function.
+    pub fn in_function(self, function: Value) -> Clause {
+        self.compare("IN", function)
+    }
+
+    /// Excludes values that a JQL function returns.
+    pub fn not_in_function(self, function: Value) -> Clause {
+        self.compare("NOT IN", function)
+    }
+
     /// `field = value`.
     #[must_use]
     pub fn eq(self, value: impl Into<Value>) -> Clause {

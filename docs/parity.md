@@ -6,17 +6,17 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 
 | Status | Operations |
 |---|---:|
-| identical | 171 |
+| identical | 169 |
 | values named on one side | 27 |
-| parameters differ | 25 |
-| platform parameters | 71 |
-| type differs | 51 |
+| parameters differ | 28 |
+| platform parameters | 76 |
+| type differs | 55 |
 | stream on one side | 4 |
-| Paired operations | 297 |
-| Data Center only | 147 |
-| Cloud only | 276 |
-| All Data Center operations | 444 |
-| All Cloud operations | 573 |
+| Paired operations | 302 |
+| Data Center only | 162 |
+| Cloud only | 397 |
+| All Data Center operations | 464 |
+| All Cloud operations | 699 |
 
 ## Paired operations
 
@@ -325,11 +325,12 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 
 | Method | Data Center endpoint | Cloud endpoint | Status | Note |
 |---|---|---|---|---|
+| `archive_issues` | `POST /rest/api/2/issue/archive` | `PUT /rest/api/3/issue/archive` | parameters differ, platform parameters, type differs | 1 Cloud positional parameters / 0 Data Center; Data Center only: `body`, `notify_users`; `IssueArchivalSyncResponse` / `serde_json::Value` |
 | `assign_issue` | `PUT /rest/api/2/issue/{…}/assignee` | `PUT /rest/api/3/issue/{…}/assignee` | parameters differ | `account_id: Option<String>` / `user: User` |
-| `create_issue` | `POST /rest/api/2/issue` | `POST /rest/api/3/issue` | identical | — |
+| `create_issue` | `POST /rest/api/2/issue` | `POST /rest/api/3/issue` | platform parameters | Cloud only: `prefer_field_associated_errors` |
 | `create_issues` | `POST /rest/api/2/issue/bulk` | `POST /rest/api/3/issue/bulk` | identical | — |
 | `delete_issue` | `DELETE /rest/api/2/issue/{…}` | `DELETE /rest/api/3/issue/{…}` | identical | — |
-| `do_transition` | `POST /rest/api/2/issue/{…}/transitions` | `POST /rest/api/3/issue/{…}/transitions` | identical | — |
+| `do_transition` | `POST /rest/api/2/issue/{…}/transitions` | `POST /rest/api/3/issue/{…}/transitions` | platform parameters | Cloud only: `prefer_field_associated_errors` |
 | `edit_issue` | `PUT /rest/api/2/issue/{…}` | `PUT /rest/api/3/issue/{…}` | platform parameters | Cloud only: `expand`, `override_editable_flag`, `override_screen_security`, `return_issue` |
 | `get_create_issue_meta_issue_type_id` | `GET /rest/api/2/issue/createmeta/{…}/issuetypes/{…}` | `GET /rest/api/3/issue/createmeta/{…}/issuetypes/{…}` | type differs | `PageOfCreateMetaIssueTypeWithField` / `Page<FieldMeta>` |
 | `get_create_issue_meta_issue_types` | `GET /rest/api/2/issue/createmeta/{…}/issuetypes` | `GET /rest/api/3/issue/createmeta/{…}/issuetypes` | type differs | `PageOfCreateMetaIssueTypes` / `Page<CreateMetaIssueType>` |
@@ -352,7 +353,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | Method | Data Center endpoint | Cloud endpoint | Status | Note |
 |---|---|---|---|---|
 | `get_auto_complete` | `GET /rest/api/2/jql/autocompletedata` | `GET /rest/api/3/jql/autocompletedata` | identical | — |
-| `get_field_auto_complete_for_query_string` | `GET /rest/api/2/jql/autocompletedata/suggestions` | `GET /rest/api/3/jql/autocompletedata/suggestions` | identical | — |
+| `get_field_auto_complete_for_query_string` | `GET /rest/api/2/jql/autocompletedata/suggestions` | `GET /rest/api/3/jql/autocompletedata/suggestions` | platform parameters | Cloud only: `max_results` |
 
 ### `myself()`
 
@@ -383,6 +384,15 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 |---|---|---|---|---|
 | `get_all_permissions` | `GET /rest/api/2/permissions` | `GET /rest/api/3/permissions` | identical | — |
 | `get_my_permissions` | `GET /rest/api/2/mypermissions` | `GET /rest/api/3/mypermissions` | platform parameters | Cloud only: `comment_id`, `permissions`, `project_configuration_uuid`, `project_uuid` |
+
+### `priority_schemes()`
+
+| Method | Data Center endpoint | Cloud endpoint | Status | Note |
+|---|---|---|---|---|
+| `create_priority_scheme` | `POST /rest/api/2/priorityschemes` | `POST /rest/api/3/priorityscheme` | parameters differ, type differs | `create_priority_scheme_details: CreatePrioritySchemeDetails` / `priority_scheme_update: PrioritySchemeUpdate`; `PrioritySchemeId` / `PriorityScheme` |
+| `delete_priority_scheme` | `DELETE /rest/api/2/priorityschemes/{…}` | `DELETE /rest/api/3/priorityscheme/{…}` | identical | — |
+| `get_priority_schemes` | `GET /rest/api/2/priorityschemes` | `GET /rest/api/3/priorityscheme` | platform parameters, type differs | Cloud only: `expand`, `only_default`, `order_by`, `priority_id`, `scheme_id`, `scheme_name`; `Page<PrioritySchemeWithPaginatedPrioritiesAndProjects>` / `PrioritySchemeList` |
+| `update_priority_scheme` | `PUT /rest/api/2/priorityschemes/{…}` | `PUT /rest/api/3/priorityscheme/{…}` | parameters differ, type differs | `update_priority_scheme_request: UpdatePrioritySchemeRequest` / `priority_scheme_update: PrioritySchemeUpdate`; `UpdatePrioritySchemeResponse` / `PriorityScheme` |
 
 ### `project_avatars()`
 
@@ -494,7 +504,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `get_all_statuses` | `GET /rest/api/2/project/{…}/statuses` | `GET /rest/api/3/project/{…}/statuses` | identical | — |
 | `get_notification_scheme_for_project` | `GET /rest/api/2/project/{…}/notificationscheme` | `GET /rest/api/3/project/{…}/notificationscheme` | identical | — |
 | `get_project` | `GET /rest/api/2/project/{…}` | `GET /rest/api/3/project/{…}` | values named on one side, platform parameters | `expand`: `impl IntoIterator<Item = impl Into<GetProjectRequestExpandValue>>` / `impl IntoIterator<Item = impl Into<String>>`; Cloud only: `properties` |
-| `search_projects` | `GET /rest/api/2/project` | `GET /rest/api/3/project/search` | values named on one side, platform parameters, type differs | `expand`: `impl IntoIterator<Item = impl Into<SearchProjectsRequestExpandValue>>` / `impl IntoIterator<Item = impl Into<String>>`; Cloud only: `action`, `category_id`, `id`, `keys`, `max_results`, `order_by`, `properties`, `property_query`, `query`, `start_at`, `status`, `type_key`; Data Center only: `browse_archive`, `include_archived`, `recent`; `Page<Project>` / `Vec<Project>` |
+| `search_projects` | `GET /rest/api/2/project` | `GET /rest/api/3/project/search` | values named on one side, platform parameters, type differs | `expand`: `impl IntoIterator<Item = impl Into<SearchProjectsRequestExpandValue>>` / `impl IntoIterator<Item = impl Into<String>>`; Cloud only: `action`, `category_id`, `id`, `keys`, `max_results`, `nulls_last`, `order_by`, `properties`, `property_query`, `query`, `start_at`, `status`, `type_key`; Data Center only: `browse_archive`, `include_archived`, `recent`; `Page<Project>` / `Vec<Project>` |
 | `update_project` | `PUT /rest/api/2/project/{…}` | `PUT /rest/api/3/project/{…}` | values named on one side | `expand`: `impl IntoIterator<Item = impl Into<UpdateProjectRequestExpandValue>>` / `impl IntoIterator<Item = impl Into<String>>` |
 
 ### `screen_tab_fields()`
@@ -644,7 +654,27 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `cluster().delete_node` | `DELETE /rest/api/2/cluster/node/{…}` |
 | `cluster().get_all_nodes` | `GET /rest/api/2/cluster/nodes` |
 | `cluster().get_state` | `GET /rest/api/2/cluster/zdu/state` |
+| `cluster().request_current_index_from_node` | `PUT /rest/api/2/cluster/index-snapshot/{…}` |
 | `cluster().set_ready_to_upgrade` | `POST /rest/api/2/cluster/zdu/start` |
+| `development_status().delete_development_summary` | `POST /rest/dev-status/1.0/devsummarytable/delete` |
+| `development_status().get_branch_created_trigger_diagnostics` | `GET /rest/dev-status/1.0/trigger/diagnostics/branchcreated` |
+| `development_status().get_broken_providers` | `GET /rest/dev-status/1.0/issue/broken-providers` |
+| `development_status().get_build_trigger_apps` | `GET /rest/dev-status/1.0/trigger/build/config/apps` |
+| `development_status().get_build_trigger_environments` | `GET /rest/dev-status/1.0/trigger/build/config/apps/{…}/environments` |
+| `development_status().get_commit_trigger_diagnostics` | `GET /rest/dev-status/1.0/trigger/diagnostics/commit` |
+| `development_status().get_issue_development_status_detail` | `GET /rest/dev-status/1.0/issue/detail` |
+| `development_status().get_issue_development_status_summary` | `GET /rest/dev-status/1.0/issue/summary` |
+| `development_status().get_issue_development_targets` | `GET /rest/dev-status/1.0/issue/targets` |
+| `development_status().get_labs_opt_in` | `GET /rest/dev-status/1.0/labs-opt-in` |
+| `development_status().get_provider_authentication_status` | `GET /rest/dev-status/1.0/provider/auth-status` |
+| `development_status().get_pull_request_reopened_trigger_diagnostics` | `GET /rest/dev-status/1.0/trigger/diagnostics/pullrequestreopened` |
+| `development_status().get_pull_request_trigger_diagnostics` | `GET /rest/dev-status/1.0/trigger/diagnostics/pullrequests` |
+| `development_status().get_review_trigger_diagnostics` | `GET /rest/dev-status/1.0/trigger/diagnostics/review` |
+| `development_status().get_stale_issue_ids` | `GET /rest/dev-status/1.0/issue/stale-issues` |
+| `development_status().refresh_issue_development_summaries` | `GET /rest/dev-status/1.0/issue/bulksummary` |
+| `development_status().start_development_summary_migration` | `POST /rest/dev-status/1.0/devsummarytable/migrate` |
+| `development_status().update_development_summary_from_webhook` | `POST /rest/dev-status/1.0/webhooks/update-summary` |
+| `development_status().update_labs_opt_in` | `PUT /rest/dev-status/1.0/labs-opt-in` |
 | `email_templates().apply_email_templates` | `POST /rest/api/2/email-templates/apply` |
 | `email_templates().download_email_templates` | `GET /rest/api/2/email-templates` |
 | `email_templates().get_email_types` | `GET /rest/api/2/email-templates/types` |
@@ -683,7 +713,6 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `issue_types().get_paginated_issue_types` | `GET /rest/api/2/issuetype/page` |
 | `issue_types().store_temporary_issue_type_avatar_using_multi_part` | `POST /rest/api/2/issuetype/{…}/avatar/temporary` |
 | `issues().archive_issue` | `PUT /rest/api/2/issue/{…}/archive` |
-| `issues().archive_issues` | `POST /rest/api/2/issue/archive` |
 | `issues().can_move_sub_task` | `GET /rest/api/2/issue/{…}/subtask/move` |
 | `issues().create_reciprocal_remote_issue_link` | `POST /rest/api/2/issue/remotelink/reciprocal` |
 | `issues().get_pinned_comments` | `GET /rest/api/2/issue/{…}/pinned-comments` |
@@ -708,11 +737,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `password().policy_check_update_user` | `POST /rest/api/2/password/policy/updateUser` |
 | `permission_schemes().get_scheme_attribute` | `GET /rest/api/2/permissionscheme/{…}/attribute/{…}` |
 | `permission_schemes().set_scheme_attribute` | `PUT /rest/api/2/permissionscheme/{…}/attribute/{…}` |
-| `priority_schemes().create_priority_scheme` | `POST /rest/api/2/priorityschemes` |
-| `priority_schemes().delete_priority_scheme` | `DELETE /rest/api/2/priorityschemes/{…}` |
 | `priority_schemes().get_priority_scheme` | `GET /rest/api/2/priorityschemes/{…}` |
-| `priority_schemes().get_priority_schemes` | `GET /rest/api/2/priorityschemes` |
-| `priority_schemes().update_priority_scheme` | `PUT /rest/api/2/priorityschemes/{…}` |
 | `project_components().get_paginated_components` | `GET /rest/api/2/component/page` |
 | `project_versions().create_or_update_remote_version_link` | `POST /rest/api/2/version/{…}/remotelink` |
 | `project_versions().create_or_update_remote_version_link_by_global_id` | `POST /rest/api/2/version/{…}/remotelink/{…}` |
@@ -783,6 +808,9 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 
 | Accessor and method | Endpoint |
 |---|---|
+| `agents().search_agent_sessions` | `POST /rest/api/3/agents/sessions/search` |
+| `agents().start_batch` | `POST /rest/api/3/agents/bulk/invoke/batch` |
+| `agents().start_uniform` | `POST /rest/api/3/agents/bulk/invoke/uniform` |
 | `announcement_banner().get_banner` | `GET /rest/api/3/announcementBanner` |
 | `announcement_banner().set_banner` | `PUT /rest/api/3/announcementBanner` |
 | `api().get_worklogs_by_issue_id_and_worklog_id` | `POST /rest/internal/api/latest/worklog/bulk` |
@@ -819,7 +847,18 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `builds().delete_builds_by_property` | `DELETE /rest/builds/0.1/bulkByProperties` |
 | `builds().get_build_by_key` | `GET /rest/builds/0.1/pipelines/{…}/builds/{…}` |
 | `builds().submit_builds` | `POST /rest/builds/0.1/bulk` |
+| `classification_levels().get_all_user_data_classification_levels` | `GET /rest/api/3/classification-levels` |
+| `dashboards().add_gadget` | `POST /rest/api/3/dashboard/{…}/gadget` |
+| `dashboards().bulk_edit_dashboards` | `PUT /rest/api/3/dashboard/bulk/edit` |
+| `dashboards().copy_dashboard` | `POST /rest/api/3/dashboard/{…}/copy` |
+| `dashboards().create_dashboard` | `POST /rest/api/3/dashboard` |
+| `dashboards().delete_dashboard` | `DELETE /rest/api/3/dashboard/{…}` |
+| `dashboards().get_all_available_dashboard_gadgets` | `GET /rest/api/3/dashboard/gadgets` |
+| `dashboards().get_all_gadgets` | `GET /rest/api/3/dashboard/{…}/gadget` |
 | `dashboards().get_dashboards_paginated` | `GET /rest/api/3/dashboard/search` |
+| `dashboards().remove_gadget` | `DELETE /rest/api/3/dashboard/{…}/gadget/{…}` |
+| `dashboards().update_dashboard` | `PUT /rest/api/3/dashboard/{…}` |
+| `dashboards().update_gadget` | `PUT /rest/api/3/dashboard/{…}/gadget/{…}` |
 | `deployments().delete_deployment_by_key` | `DELETE /rest/deployments/0.1/pipelines/{…}/environments/{…}/deployments/{…}` |
 | `deployments().delete_deployments_by_property` | `DELETE /rest/deployments/0.1/bulkByProperties` |
 | `deployments().get_deployment_by_key` | `GET /rest/deployments/0.1/pipelines/{…}/environments/{…}/deployments/{…}` |
@@ -842,10 +881,29 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `feature_flags().delete_feature_flags_by_property` | `DELETE /rest/featureflags/0.1/bulkByProperties` |
 | `feature_flags().get_feature_flag_by_id` | `GET /rest/featureflags/0.1/flag/{…}` |
 | `feature_flags().submit_feature_flags` | `POST /rest/featureflags/0.1/bulk` |
+| `field_schemes().associate_projects_to_field_association_schemes` | `PUT /rest/api/3/config/fieldschemes/projects` |
+| `field_schemes().clone_field_association_scheme` | `POST /rest/api/3/config/fieldschemes/{…}/clone` |
+| `field_schemes().create_field_association_scheme` | `POST /rest/api/3/config/fieldschemes` |
+| `field_schemes().delete_field_association_scheme` | `DELETE /rest/api/3/config/fieldschemes/{…}` |
+| `field_schemes().get_field_association_scheme_by_id` | `GET /rest/api/3/config/fieldschemes/{…}` |
+| `field_schemes().get_field_association_scheme_item_parameters` | `GET /rest/api/3/config/fieldschemes/{…}/fields/{…}/parameters` |
+| `field_schemes().get_field_association_schemes` | `GET /rest/api/3/config/fieldschemes` |
+| `field_schemes().get_projects_with_field_schemes` | `GET /rest/api/3/config/fieldschemes/projects` |
+| `field_schemes().remove_field_association_scheme_item_parameters` | `DELETE /rest/api/3/config/fieldschemes/fields/parameters` |
+| `field_schemes().remove_fields_associated_with_schemes` | `DELETE /rest/api/3/config/fieldschemes/fields` |
+| `field_schemes().search_field_association_scheme_fields` | `GET /rest/api/3/config/fieldschemes/{…}/fields` |
+| `field_schemes().search_field_association_scheme_projects` | `GET /rest/api/3/config/fieldschemes/{…}/projects` |
+| `field_schemes().update_field_association_scheme` | `PUT /rest/api/3/config/fieldschemes/{…}` |
+| `field_schemes().update_field_association_scheme_item_parameters` | `PUT /rest/api/3/config/fieldschemes/fields/parameters` |
+| `field_schemes().update_fields_associated_with_schemes` | `PUT /rest/api/3/config/fieldschemes/fields` |
+| `filters().change_filter_owner` | `PUT /rest/api/3/filter/{…}/owner` |
 | `filters().delete_favourite_for_filter` | `DELETE /rest/api/3/filter/{…}/favourite` |
 | `filters().get_filters_paginated` | `GET /rest/api/3/filter/search` |
 | `filters().get_my_filters` | `GET /rest/api/3/filter/my` |
 | `filters().set_favourite_for_filter` | `PUT /rest/api/3/filter/{…}/favourite` |
+| `groups().bulk_get_groups` | `GET /rest/api/3/group/bulk` |
+| `issue_attachments().expand_attachment_for_humans` | `GET /rest/api/3/attachment/{…}/expand/human` |
+| `issue_attachments().expand_attachment_for_machines` | `GET /rest/api/3/attachment/{…}/expand/raw` |
 | `issue_attachments().get_attachment_content` | `GET /rest/api/3/attachment/content/{…}` |
 | `issue_attachments().get_attachment_thumbnail` | `GET /rest/api/3/attachment/thumbnail/{…}` |
 | `issue_bulk_operations().get_available_transitions` | `GET /rest/api/3/bulk/issues/transition` |
@@ -861,6 +919,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `issue_custom_field_associations().create_associations` | `PUT /rest/api/3/field/association` |
 | `issue_custom_field_associations().remove_associations` | `DELETE /rest/api/3/field/association` |
 | `issue_custom_field_configuration_apps().get_custom_field_configuration` | `GET /rest/api/3/app/field/{…}/context/configuration` |
+| `issue_custom_field_configuration_apps().get_custom_fields_configurations` | `POST /rest/api/3/app/field/context/configuration/list` |
 | `issue_custom_field_configuration_apps().update_custom_field_configuration` | `PUT /rest/api/3/app/field/{…}/context/configuration` |
 | `issue_custom_field_contexts().add_issue_types_to_context` | `PUT /rest/api/3/field/{…}/context/{…}/issuetype` |
 | `issue_custom_field_contexts().assign_projects_to_custom_field_context` | `PUT /rest/api/3/field/{…}/context/{…}/project` |
@@ -892,14 +951,19 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `issue_custom_field_values_apps().update_custom_field_value` | `PUT /rest/api/3/app/field/{…}/value` |
 | `issue_custom_field_values_apps().update_multiple_custom_field_values` | `POST /rest/api/3/app/field/value` |
 | `issue_fields().delete_custom_field` | `DELETE /rest/api/3/field/{…}` |
+| `issue_fields().get_field_project_associations` | `GET /rest/api/3/field/{…}/association/project` |
 | `issue_fields().get_fields_paginated` | `GET /rest/api/3/field/search` |
+| `issue_fields().get_project_fields` | `GET /rest/api/3/projects/fields` |
 | `issue_fields().get_trashed_fields_paginated` | `GET /rest/api/3/field/search/trashed` |
 | `issue_fields().restore_custom_field` | `POST /rest/api/3/field/{…}/restore` |
 | `issue_fields().trash_custom_field` | `POST /rest/api/3/field/{…}/trash` |
 | `issue_fields().update_custom_field` | `PUT /rest/api/3/field/{…}` |
 | `issue_notification_schemes().add_notifications` | `PUT /rest/api/3/notificationscheme/{…}/notification` |
+| `issue_notification_schemes().create_notification_scheme` | `POST /rest/api/3/notificationscheme` |
+| `issue_notification_schemes().delete_notification_scheme` | `DELETE /rest/api/3/notificationscheme/{…}` |
 | `issue_notification_schemes().get_notification_scheme_to_project_mappings` | `GET /rest/api/3/notificationscheme/project` |
 | `issue_notification_schemes().remove_notification_from_notification_scheme` | `DELETE /rest/api/3/notificationscheme/{…}/notification/{…}` |
+| `issue_notification_schemes().update_notification_scheme` | `PUT /rest/api/3/notificationscheme/{…}` |
 | `issue_panels().bulk_pin_unpin_projects_async` | `POST /rest/api/3/forge/panel/action/bulk/async` |
 | `issue_panels().get_bulk_pin_status` | `POST /rest/api/3/forge/panel/action/bulk/status` |
 | `issue_priorities().create_priority` | `POST /rest/api/3/priority` |
@@ -914,9 +978,29 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `issue_properties().bulk_set_issues_properties_list` | `POST /rest/api/3/issue/properties` |
 | `issue_redaction().get_redaction_status` | `GET /rest/api/3/redact/status/{…}` |
 | `issue_redaction().redact` | `POST /rest/api/3/redact` |
+| `issue_resolutions().create_resolution` | `POST /rest/api/3/resolution` |
+| `issue_resolutions().delete_resolution` | `DELETE /rest/api/3/resolution/{…}` |
+| `issue_resolutions().move_resolutions` | `PUT /rest/api/3/resolution/move` |
+| `issue_resolutions().search_resolutions` | `GET /rest/api/3/resolution/search` |
+| `issue_resolutions().set_default_resolution` | `PUT /rest/api/3/resolution/default` |
+| `issue_resolutions().update_resolution` | `PUT /rest/api/3/resolution/{…}` |
 | `issue_search().count_issues` | `POST /rest/api/3/search/approximate-count` |
 | `issue_search().match_issues` | `POST /rest/api/3/jql/match` |
 | `issue_security_level().get_issue_security_level_members` | `GET /rest/api/3/issuesecurityschemes/{…}/members` |
+| `issue_security_schemes().add_security_level` | `PUT /rest/api/3/issuesecurityschemes/{…}/level` |
+| `issue_security_schemes().add_security_level_members` | `PUT /rest/api/3/issuesecurityschemes/{…}/level/{…}/member` |
+| `issue_security_schemes().associate_schemes_to_projects` | `PUT /rest/api/3/issuesecurityschemes/project` |
+| `issue_security_schemes().create_issue_security_scheme` | `POST /rest/api/3/issuesecurityschemes` |
+| `issue_security_schemes().delete_security_scheme` | `DELETE /rest/api/3/issuesecurityschemes/{…}` |
+| `issue_security_schemes().get_security_level_members` | `GET /rest/api/3/issuesecurityschemes/level/member` |
+| `issue_security_schemes().get_security_levels` | `GET /rest/api/3/issuesecurityschemes/level` |
+| `issue_security_schemes().remove_level` | `DELETE /rest/api/3/issuesecurityschemes/{…}/level/{…}` |
+| `issue_security_schemes().remove_member_from_security_level` | `DELETE /rest/api/3/issuesecurityschemes/{…}/level/{…}/member/{…}` |
+| `issue_security_schemes().search_projects_using_security_schemes` | `GET /rest/api/3/issuesecurityschemes/project` |
+| `issue_security_schemes().search_security_schemes` | `GET /rest/api/3/issuesecurityschemes/search` |
+| `issue_security_schemes().set_default_levels` | `PUT /rest/api/3/issuesecurityschemes/level/default` |
+| `issue_security_schemes().update_issue_security_scheme` | `PUT /rest/api/3/issuesecurityschemes/{…}` |
+| `issue_security_schemes().update_security_level` | `PUT /rest/api/3/issuesecurityschemes/{…}/level/{…}` |
 | `issue_type_schemes().add_issue_types_to_issue_type_scheme` | `PUT /rest/api/3/issuetypescheme/{…}/issuetype` |
 | `issue_type_schemes().assign_issue_type_scheme_to_project` | `PUT /rest/api/3/issuetypescheme/project` |
 | `issue_type_schemes().get_issue_type_scheme_for_projects` | `GET /rest/api/3/issuetypescheme/project` |
@@ -935,24 +1019,38 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `issue_type_screen_schemes().update_default_screen_scheme` | `PUT /rest/api/3/issuetypescreenscheme/{…}/mapping/default` |
 | `issue_type_screen_schemes().update_issue_type_screen_scheme` | `PUT /rest/api/3/issuetypescreenscheme/{…}` |
 | `issue_types().create_issue_type_avatar` | `POST /rest/api/3/issuetype/{…}/avatar2` |
+| `issue_types().get_issue_types_for_project` | `GET /rest/api/3/issuetype/project` |
 | `issue_watchers().get_is_watching_issue_bulk` | `POST /rest/api/3/issue/watching` |
 | `issue_worklog_properties().delete_worklog_property` | `DELETE /rest/api/3/issue/{…}/worklog/{…}/properties/{…}` |
 | `issue_worklog_properties().get_worklog_property` | `GET /rest/api/3/issue/{…}/worklog/{…}/properties/{…}` |
 | `issue_worklog_properties().get_worklog_property_keys` | `GET /rest/api/3/issue/{…}/worklog/{…}/properties` |
 | `issue_worklog_properties().set_worklog_property` | `PUT /rest/api/3/issue/{…}/worklog/{…}/properties/{…}` |
+| `issue_worklogs().bulk_delete_worklogs` | `DELETE /rest/api/3/issue/{…}/worklog` |
+| `issue_worklogs().bulk_move_worklogs` | `POST /rest/api/3/issue/{…}/worklog/move` |
+| `issues().archive_issues_async` | `POST /rest/api/3/issue/archive` |
 | `issues().bulk_fetch_issues` | `POST /rest/api/3/issue/bulkfetch` |
+| `issues().export_archived_issues` | `PUT /rest/api/3/issues/archive/export` |
 | `issues().get_bulk_changelogs` | `POST /rest/api/3/changelog/bulkfetch` |
 | `issues().get_change_logs` | `GET /rest/api/3/issue/{…}/changelog` |
 | `issues().get_change_logs_by_ids` | `POST /rest/api/3/issue/{…}/changelog/list` |
+| `issues().get_events` | `GET /rest/api/3/events` |
+| `issues().get_issue_adf_limit_report` | `GET /rest/api/3/issue/limit/adf/report` |
+| `issues().get_issue_limit_report` | `GET /rest/api/3/issue/limit/report` |
+| `issues().unarchive_issues` | `PUT /rest/api/3/issue/unarchive` |
 | `jira_expressions().analyse_expression` | `POST /rest/api/3/expression/analyse` |
 | `jira_expressions().evaluate_expression` | `POST /rest/api/3/expression/evaluate` |
+| `jql().get_audit_entries` | `GET /rest/api/3/invalid-jqls-access-log` |
 | `jql().get_auto_complete_post` | `POST /rest/api/3/jql/autocompletedata` |
 | `jql().migrate_queries` | `POST /rest/api/3/jql/pdcleaner` |
 | `jql().parse_jql_queries` | `POST /rest/api/3/jql/parse` |
+| `jql().sanitise_jql_queries` | `POST /rest/api/3/jql/sanitize` |
 | `jql_functions_apps().get_precomputations` | `GET /rest/api/3/jql/function/computation` |
 | `jql_functions_apps().get_precomputations_by_id` | `POST /rest/api/3/jql/function/computation/search` |
 | `jql_functions_apps().update_precomputations` | `POST /rest/api/3/jql/function/computation` |
 | `labels().get_all_labels` | `GET /rest/api/3/label` |
+| `license_metrics().get_approximate_application_license_count` | `GET /rest/api/3/license/approximateLicenseCount/product/{…}` |
+| `license_metrics().get_approximate_license_count` | `GET /rest/api/3/license/approximateLicenseCount` |
+| `license_metrics().get_license` | `GET /rest/api/3/instance/license` |
 | `migration_of_connect_modules_to_forge().fetch_migration_task` | `GET /rest/atlassian-connect/1/migration/{…}/{…}/task` |
 | `migration_of_connect_modules_to_forge().submit_task` | `POST /rest/atlassian-connect/1/migration/{…}/{…}/task` |
 | `myself().get_locale` | `GET /rest/api/3/mypreferences/locale` |
@@ -967,7 +1065,29 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `operations().submit_operations_workspaces` | `POST /rest/operations/1.0/linkedWorkspaces/bulk` |
 | `permissions().get_bulk_permissions` | `POST /rest/api/3/permissions/check` |
 | `permissions().get_permitted_projects` | `POST /rest/api/3/permissions/project` |
+| `plans().archive_plan` | `PUT /rest/api/3/plans/plan/{…}/archive` |
+| `plans().create_plan` | `POST /rest/api/3/plans/plan` |
+| `plans().duplicate_plan` | `POST /rest/api/3/plans/plan/{…}/duplicate` |
+| `plans().get_plan` | `GET /rest/api/3/plans/plan/{…}` |
+| `plans().get_plans` | `GET /rest/api/3/plans/plan` |
+| `plans().trash_plan` | `PUT /rest/api/3/plans/plan/{…}/trash` |
+| `plans().update_plan` | `PUT /rest/api/3/plans/plan/{…}` |
+| `policies().add_policy_to_projects` | `POST /rest/api/3/policies/{…}/apply` |
+| `policies().get_policy_state` | `GET /rest/api/3/policies/project/{…}` |
+| `policies().get_project_rules` | `GET /rest/api/3/policies/project/{…}/rules` |
+| `policies().list_policies` | `GET /rest/api/3/policies` |
+| `policies().remove_policy_from_projects` | `POST /rest/api/3/policies/{…}/remove` |
+| `policies().set_project_policies` | `PUT /rest/api/3/policies/project/{…}/policies` |
+| `policies().validate_policy_application` | `POST /rest/api/3/policies/project/{…}/validate` |
+| `priority_schemes().get_available_priorities_by_priority_scheme` | `GET /rest/api/3/priorityscheme/priorities/available` |
+| `priority_schemes().get_priorities_by_priority_scheme` | `GET /rest/api/3/priorityscheme/{…}/priorities` |
+| `priority_schemes().get_projects_by_priority_scheme` | `GET /rest/api/3/priorityscheme/{…}/projects` |
+| `priority_schemes().suggested_priorities_for_mappings` | `POST /rest/api/3/priorityscheme/mappings` |
 | `project_avatars().create_project_avatar` | `POST /rest/api/3/project/{…}/avatar2` |
+| `project_classification_levels().get_default_project_classification` | `GET /rest/api/3/project/{…}/classification-level/default` |
+| `project_classification_levels().get_project_classification_config` | `GET /rest/api/3/project/{…}/classification-config` |
+| `project_classification_levels().remove_default_project_classification` | `DELETE /rest/api/3/project/{…}/classification-level/default` |
+| `project_classification_levels().update_default_project_classification` | `PUT /rest/api/3/project/{…}/classification-level/default` |
 | `project_components().find_components_for_projects` | `GET /rest/api/3/component` |
 | `project_components().get_project_components_paginated` | `GET /rest/api/3/project/{…}/component` |
 | `project_email().get_project_email` | `GET /rest/api/3/project/{…}/email` |
@@ -978,12 +1098,19 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `project_key_and_name_validation().get_valid_project_name` | `GET /rest/api/3/projectvalidate/validProjectName` |
 | `project_roles().get_project_role_details` | `GET /rest/api/3/project/{…}/roledetails` |
 | `project_templates().create_project_with_custom_template` | `POST /rest/api/3/project-template` |
+| `project_templates().edit_template` | `PUT /rest/api/3/project-template/edit-template` |
+| `project_templates().live_template` | `GET /rest/api/3/project-template/live-template` |
+| `project_templates().remove_template` | `DELETE /rest/api/3/project-template/remove-template` |
+| `project_templates().save_template` | `POST /rest/api/3/project-template/save-template` |
 | `project_types().get_all_accessible_project_types` | `GET /rest/api/3/project/type/accessible` |
 | `project_versions().create_related_work` | `POST /rest/api/3/version/{…}/relatedwork` |
 | `project_versions().delete_related_work` | `DELETE /rest/api/3/version/{…}/relatedwork/{…}` |
 | `project_versions().get_related_work` | `GET /rest/api/3/version/{…}/relatedwork` |
 | `project_versions().update_related_work` | `PUT /rest/api/3/version/{…}/relatedwork` |
+| `projects().delete_project_asynchronously` | `POST /rest/api/3/project/{…}/delete` |
 | `projects().get_hierarchy` | `GET /rest/api/3/project/{…}/hierarchy` |
+| `projects().get_recent` | `GET /rest/api/3/project/recent` |
+| `projects().restore` | `POST /rest/api/3/project/{…}/restore` |
 | `remote_links().delete_remote_link_by_id` | `DELETE /rest/remotelinks/1.0/remotelink/{…}` |
 | `remote_links().delete_remote_links_by_property` | `DELETE /rest/remotelinks/1.0/bulkByProperties` |
 | `remote_links().get_remote_link_by_id` | `GET /rest/remotelinks/1.0/remotelink/{…}` |
@@ -992,7 +1119,11 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `screen_schemes().delete_screen_scheme` | `DELETE /rest/api/3/screenscheme/{…}` |
 | `screen_schemes().get_screen_schemes` | `GET /rest/api/3/screenscheme` |
 | `screen_schemes().update_screen_scheme` | `PUT /rest/api/3/screenscheme/{…}` |
+| `screen_tabs().get_bulk_screen_tabs` | `GET /rest/api/3/screens/tabs` |
+| `screens().create_screen` | `POST /rest/api/3/screens` |
+| `screens().delete_screen` | `DELETE /rest/api/3/screens/{…}` |
 | `screens().get_screens_for_field` | `GET /rest/api/3/field/{…}/screens` |
+| `screens().update_screen` | `PUT /rest/api/3/screens/{…}` |
 | `security_information().delete_linked_workspaces` | `DELETE /rest/security/1.0/linkedWorkspaces/bulk` |
 | `security_information().delete_vulnerabilities_by_property` | `DELETE /rest/security/1.0/bulkByProperties` |
 | `security_information().delete_vulnerability_by_id` | `DELETE /rest/security/1.0/vulnerability/{…}` |
@@ -1001,6 +1132,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `security_information().get_vulnerability_by_id` | `GET /rest/security/1.0/vulnerability/{…}` |
 | `security_information().submit_vulnerabilities` | `POST /rest/security/1.0/bulk` |
 | `security_information().submit_workspaces` | `POST /rest/security/1.0/linkedWorkspaces/bulk` |
+| `service_registry().services` | `GET /rest/atlassian-connect/1/service-registry` |
 | `status().create_statuses` | `POST /rest/api/3/statuses` |
 | `status().delete_statuses_by_id` | `DELETE /rest/api/3/statuses` |
 | `status().get_project_issue_type_usages_for_status` | `GET /rest/api/3/statuses/{…}/project/{…}/issueTypeUsages` |
@@ -1010,7 +1142,17 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `status().get_workflow_usages_for_status` | `GET /rest/api/3/statuses/{…}/workflowUsages` |
 | `status().search_statuses` | `GET /rest/api/3/statuses/search` |
 | `status().update_statuses` | `PUT /rest/api/3/statuses` |
+| `tasks().cancel_task` | `POST /rest/api/3/task/{…}/cancel` |
 | `tasks().get_task` | `GET /rest/api/3/task/{…}` |
+| `teams_in_plan().add_atlassian_team` | `POST /rest/api/3/plans/plan/{…}/team/atlassian` |
+| `teams_in_plan().create_plan_only_team` | `POST /rest/api/3/plans/plan/{…}/team/planonly` |
+| `teams_in_plan().delete_plan_only_team` | `DELETE /rest/api/3/plans/plan/{…}/team/planonly/{…}` |
+| `teams_in_plan().get_atlassian_team` | `GET /rest/api/3/plans/plan/{…}/team/atlassian/{…}` |
+| `teams_in_plan().get_plan_only_team` | `GET /rest/api/3/plans/plan/{…}/team/planonly/{…}` |
+| `teams_in_plan().get_teams` | `GET /rest/api/3/plans/plan/{…}/team` |
+| `teams_in_plan().remove_atlassian_team` | `DELETE /rest/api/3/plans/plan/{…}/team/atlassian/{…}` |
+| `teams_in_plan().update_atlassian_team` | `PUT /rest/api/3/plans/plan/{…}/team/atlassian/{…}` |
+| `teams_in_plan().update_plan_only_team` | `PUT /rest/api/3/plans/plan/{…}/team/planonly/{…}` |
 | `time_tracking().get_available_time_tracking_implementations` | `GET /rest/api/3/configuration/timetracking/list` |
 | `time_tracking().get_selected_time_tracking_implementation` | `GET /rest/api/3/configuration/timetracking` |
 | `time_tracking().get_shared_time_tracking_configuration` | `GET /rest/api/3/configuration/timetracking/options` |
@@ -1023,6 +1165,8 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `user_search().find_user_keys_by_query` | `GET /rest/api/3/user/search/query/key` |
 | `user_search().find_users_by_query` | `GET /rest/api/3/user/search/query` |
 | `user_search().find_users_with_all_permissions` | `GET /rest/api/3/user/permission/search` |
+| `users().bulk_get_users` | `GET /rest/api/3/user/bulk` |
+| `users().bulk_get_users_migration` | `GET /rest/api/3/user/bulk/migration` |
 | `users().get_all_users` | `GET /rest/api/3/users/search` |
 | `users().get_all_users_default` | `GET /rest/api/3/users` |
 | `users().get_user_email` | `GET /rest/api/3/user/email` |
@@ -1030,6 +1174,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `users().get_user_groups` | `GET /rest/api/3/user/groups` |
 | `webhooks().delete_webhook_by_id` | `DELETE /rest/api/3/webhook` |
 | `webhooks().get_dynamic_webhooks_for_app` | `GET /rest/api/3/webhook` |
+| `webhooks().get_failed_webhooks` | `GET /rest/api/3/webhook/failed` |
 | `webhooks().refresh_webhooks` | `PUT /rest/api/3/webhook/refresh` |
 | `webhooks().register_dynamic_webhooks` | `POST /rest/api/3/webhook` |
 | `workflow_scheme_drafts().publish_draft_workflow_scheme` | `POST /rest/api/3/workflowscheme/{…}/draft/publish` |
@@ -1039,6 +1184,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | `workflow_schemes().get_project_usages_for_workflow_scheme` | `GET /rest/api/3/workflowscheme/{…}/projectUsages` |
 | `workflow_schemes().get_required_workflow_scheme_mappings` | `POST /rest/api/3/workflowscheme/update/mappings` |
 | `workflow_schemes().read_workflow_schemes` | `POST /rest/api/3/workflowscheme/read` |
+| `workflow_schemes().switch_workflow_scheme_for_project` | `POST /rest/api/3/workflowscheme/project/switch` |
 | `workflow_schemes().update_schemes` | `POST /rest/api/3/workflowscheme/update` |
 | `workflow_transition_rules().delete_workflow_transition_rule_configurations` | `PUT /rest/api/3/workflow/rule/config/delete` |
 | `workflow_transition_rules().get_workflow_transition_rule_configurations` | `GET /rest/api/3/workflow/rule/config` |

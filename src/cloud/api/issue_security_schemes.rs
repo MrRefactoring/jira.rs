@@ -276,8 +276,8 @@ impl<'a> CreateIssueSecuritySchemeRequest<'a> {
 #[derive(Clone)]
 pub struct GetSecurityLevelsRequest<'a> {
     client: &'a crate::core::Client,
-    start_at: Option<String>,
-    max_results: Option<String>,
+    start_at: Option<i64>,
+    max_results: Option<i64>,
     id: Option<Vec<String>>,
     scheme_id: Option<Vec<String>>,
     only_default: Option<bool>,
@@ -290,16 +290,16 @@ impl<'a> GetSecurityLevelsRequest<'a> {
 
     /// The index of the first item to return in a page of results (page offset).
     #[must_use]
-    pub fn start_at(mut self, value: impl Into<String>) -> Self {
-        self.start_at = Some(value.into());
+    pub fn start_at(mut self, value: i64) -> Self {
+        self.start_at = Some(value);
 
         self
     }
 
     /// The maximum number of items to return per page.
     #[must_use]
-    pub fn max_results(mut self, value: impl Into<String>) -> Self {
-        self.max_results = Some(value.into());
+    pub fn max_results(mut self, value: i64) -> Self {
+        self.max_results = Some(value);
 
         self
     }
@@ -336,11 +336,11 @@ impl<'a> GetSecurityLevelsRequest<'a> {
         );
 
         if let Some(value) = &self.start_at {
-            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.max_results {
-            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.id {
@@ -356,6 +356,25 @@ impl<'a> GetSecurityLevelsRequest<'a> {
         }
 
         Ok(config)
+    }
+
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// The stream also ends without an error at an empty page even if `total` promised more, since the
+    /// listing can change while it is read.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<SecurityLevel>> {
+        let first = self.start_at.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start_at = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+        })
     }
 
     /// Sends the request.
@@ -421,8 +440,8 @@ impl<'a> IssueSecuritySchemesSetDefaultLevelsRequest<'a> {
 #[derive(Clone)]
 pub struct GetSecurityLevelMembersRequest<'a> {
     client: &'a crate::core::Client,
-    start_at: Option<String>,
-    max_results: Option<String>,
+    start_at: Option<i64>,
+    max_results: Option<i64>,
     id: Option<Vec<String>>,
     scheme_id: Option<Vec<String>>,
     level_id: Option<Vec<String>>,
@@ -436,16 +455,16 @@ impl<'a> GetSecurityLevelMembersRequest<'a> {
 
     /// The index of the first item to return in a page of results (page offset).
     #[must_use]
-    pub fn start_at(mut self, value: impl Into<String>) -> Self {
-        self.start_at = Some(value.into());
+    pub fn start_at(mut self, value: i64) -> Self {
+        self.start_at = Some(value);
 
         self
     }
 
     /// The maximum number of items to return per page.
     #[must_use]
-    pub fn max_results(mut self, value: impl Into<String>) -> Self {
-        self.max_results = Some(value.into());
+    pub fn max_results(mut self, value: i64) -> Self {
+        self.max_results = Some(value);
 
         self
     }
@@ -499,11 +518,11 @@ impl<'a> GetSecurityLevelMembersRequest<'a> {
         );
 
         if let Some(value) = &self.start_at {
-            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.max_results {
-            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.id {
@@ -528,6 +547,25 @@ impl<'a> GetSecurityLevelMembersRequest<'a> {
         Ok(config)
     }
 
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// The stream also ends without an error at an empty page even if `total` promised more, since the
+    /// listing can change while it is read.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<SecurityLevelMember>> {
+        let first = self.start_at.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start_at = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+        })
+    }
+
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<Page<SecurityLevelMember>> {
         self.client.send(&self.config()?).await
@@ -543,8 +581,8 @@ impl<'a> GetSecurityLevelMembersRequest<'a> {
 #[derive(Clone)]
 pub struct SearchProjectsUsingSecuritySchemesRequest<'a> {
     client: &'a crate::core::Client,
-    start_at: Option<String>,
-    max_results: Option<String>,
+    start_at: Option<i64>,
+    max_results: Option<i64>,
     issue_security_scheme_id: Option<Vec<String>>,
     project_id: Option<Vec<String>>,
 }
@@ -556,16 +594,16 @@ impl<'a> SearchProjectsUsingSecuritySchemesRequest<'a> {
 
     /// The index of the first item to return in a page of results (page offset).
     #[must_use]
-    pub fn start_at(mut self, value: impl Into<String>) -> Self {
-        self.start_at = Some(value.into());
+    pub fn start_at(mut self, value: i64) -> Self {
+        self.start_at = Some(value);
 
         self
     }
 
     /// The maximum number of items to return per page.
     #[must_use]
-    pub fn max_results(mut self, value: impl Into<String>) -> Self {
-        self.max_results = Some(value.into());
+    pub fn max_results(mut self, value: i64) -> Self {
+        self.max_results = Some(value);
 
         self
     }
@@ -594,11 +632,11 @@ impl<'a> SearchProjectsUsingSecuritySchemesRequest<'a> {
         );
 
         if let Some(value) = &self.start_at {
-            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.max_results {
-            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.issue_security_scheme_id {
@@ -610,6 +648,27 @@ impl<'a> SearchProjectsUsingSecuritySchemesRequest<'a> {
         }
 
         Ok(config)
+    }
+
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// The stream also ends without an error at an empty page even if `total` promised more, since the
+    /// listing can change while it is read.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(
+        self,
+    ) -> futures_util::stream::BoxStream<'a, crate::core::Result<IssueSecuritySchemeToProjectMapping>> {
+        let first = self.start_at.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start_at = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+        })
     }
 
     /// Sends the request.
@@ -679,8 +738,8 @@ impl<'a> AssociateSchemesToProjectsRequest<'a> {
 #[derive(Clone)]
 pub struct SearchSecuritySchemesRequest<'a> {
     client: &'a crate::core::Client,
-    start_at: Option<String>,
-    max_results: Option<String>,
+    start_at: Option<i64>,
+    max_results: Option<i64>,
     id: Option<Vec<String>>,
     project_id: Option<Vec<String>>,
 }
@@ -692,16 +751,16 @@ impl<'a> SearchSecuritySchemesRequest<'a> {
 
     /// The index of the first item to return in a page of results (page offset).
     #[must_use]
-    pub fn start_at(mut self, value: impl Into<String>) -> Self {
-        self.start_at = Some(value.into());
+    pub fn start_at(mut self, value: i64) -> Self {
+        self.start_at = Some(value);
 
         self
     }
 
     /// The maximum number of items to return per page.
     #[must_use]
-    pub fn max_results(mut self, value: impl Into<String>) -> Self {
-        self.max_results = Some(value.into());
+    pub fn max_results(mut self, value: i64) -> Self {
+        self.max_results = Some(value);
 
         self
     }
@@ -730,11 +789,11 @@ impl<'a> SearchSecuritySchemesRequest<'a> {
         );
 
         if let Some(value) = &self.start_at {
-            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.max_results {
-            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
+            config.query.push(("maxResults".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.id {
@@ -746,6 +805,25 @@ impl<'a> SearchSecuritySchemesRequest<'a> {
         }
 
         Ok(config)
+    }
+
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// The stream also ends without an error at an empty page even if `total` promised more, since the
+    /// listing can change while it is read.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<SecuritySchemeWithProjects>> {
+        let first = self.start_at.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start_at = Some(position);
+            let page = request.send().await?;
+            let items = page.values;
+            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+        })
     }
 
     /// Sends the request.

@@ -66,36 +66,28 @@ async fn pages_with_a_token_rather_than_an_offset() {
     let mut tracker = ResourceTracker::new();
     let issue = create_test_issue(&mut tracker, Some(&test_name("paged search"))).await;
 
-    search(&format!("key = {}", issue.key), None).await;
+    let other = create_test_issue(&mut tracker, Some(&test_name("second paged search"))).await;
+    let jql = jira::jql! {
+        key: { in: [&issue.key, &other.key] },
+        order_by: { key: asc },
+    }
+    .to_string();
 
-    let jql = format!("project = {TEST_PROJECT_KEY} ORDER BY created DESC");
+    poll_until("both issues to be indexed", || async {
+        let page = cloud().issue_search().search_issues().jql(jql.as_str()).send().await.expect("search is accepted");
+        page.issues.filter(|rows| rows.len() == 2)
+    })
+    .await;
 
-    let first_page = cloud()
-        .issue_search()
-        .search_issues()
-        .jql(jql.as_str())
-        .max_results(1)
-        .send()
-        .await
-        .expect("the first page is readable");
+    let search_page = || cloud().issue_search().search_issues().jql(jql.as_str()).max_results(1);
+    let first = search_page().send().await.expect("the first page is readable");
+    let token = first.next_page_token.expect("one issue remains");
+    let second = search_page().next_page_token(token).send().await.expect("the second page is readable");
 
-    assert_eq!(first_page.issues.as_ref().map(Vec::len), Some(1), "the limit is honoured, not merely echoed");
-
-    if let Some(token) = first_page.next_page_token.clone() {
-        let second_page = cloud()
-            .issue_search()
-            .search_issues()
-            .jql(jql.as_str())
-            .max_results(1)
-            .next_page_token(token)
-            .send()
-            .await
-            .expect("the token names a further page");
-
-        let first = first_page.issues.as_ref().and_then(|issues| issues.first()?.id.clone());
-        let second = second_page.issues.as_ref().and_then(|issues| issues.first()?.id.clone());
-
-        assert_ne!(second, first, "the token moves the window rather than repeating it");
+    for (page, expected) in [(first.issues, issue.id), (second.issues, other.id)] {
+        let rows = page.expect("a page contains issues");
+        assert_eq!(rows.len(), 1);
+        assert_eq!(rows[0].id.as_deref(), Some(expected.as_str()));
     }
 
     tracker.cleanup().await;
