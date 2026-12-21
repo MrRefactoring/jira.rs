@@ -197,15 +197,10 @@ async fn rejects_genuinely_malformed_jql_with_a_typed_400() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn answers_an_unmatched_query_with_an_empty_result_rather_than_an_error() {
-    let page = cloud()
-        .issue_search()
-        .search_issues()
-        .jql(format!("project = {TEST_PROJECT_KEY} AND summary ~ \"nothingmatchesthisatall\""))
-        .send()
-        .await
-        .expect("a query matching nothing is still a valid query");
-
+    let query = format!("project = {TEST_PROJECT_KEY} AND summary ~ \"nothingmatchesthisatall\"");
+    let page = cloud().issue_search().search_issues().jql(&query).await.expect("a valid search");
     assert!(page.issues.unwrap_or_default().is_empty(), "nothing matched, so nothing is returned");
+    assert!(cloud().search(query).limit(1).await.expect("a valid search").is_empty());
 }
 
 #[tokio::test]

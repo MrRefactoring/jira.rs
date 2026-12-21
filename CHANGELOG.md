@@ -7,6 +7,23 @@ version.
 
 ## [Unreleased]
 
+### Added
+
+- Await generated requests directly on all eleven API surfaces.
+- Search, select fields, resolve custom fields, inspect typed Data Center fields and run ordered issue updates.
+- Read issues in bulk on Cloud and track bulk operations and general tasks.
+- Add Cloud agent repository lookup and Admin account meter limit deletion.
+
+### Changed
+
+- Return a typed page from the experimental Cloud bulk screen tabs operation and stream its items.
+- Continue through short pages when the total indicates more results. Stop on repeated pagination cursors.
+- Update the workspace lockfile to Tokio 1.55.0.
+
+### Deprecated
+
+- Cloud `audit_records().get_audit_records()` remains callable. Use the Workspace Events API for new integrations.
+
 ## [0.5.0] - 2026-12-21
 
 ### Added

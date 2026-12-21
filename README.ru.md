@@ -211,6 +211,31 @@ async fn print_project_keys(jira: &CloudClient) -> jira::Result<()> {
 }
 ```
 
+## Работа с задачами
+
+Вызов `.await` у сгенерированного запроса возвращает один ответ. Метод `.stream()` читает элементы постранично по мере необходимости. Метод `search` собирает задачи до заданного лимита.
+
+```no_run
+use jira::cloud::CloudClient;
+use jira::jql::field;
+
+async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
+    let issues = jira.search(field("project").eq("EX"))
+        .select(["summary", "status"])
+        .limit(10)
+        .await?;
+    if let Some(key) = issues.first().and_then(|issue| issue.key.as_deref()) {
+        let issue = jira.issue_ref(key);
+        let update = issue.add_labels(&["review"]).select(["summary"]);
+        let updated = update.await?;
+        println!("{:?}", updated.key);
+    }
+    Ok(())
+}
+```
+
+[Как работать с пользовательскими полями, последовательными изменениями и массовыми операциями Cloud](docs/issue-operations.md).
+
 ## Cloud и Data Center
 
 Для общей операции в Cloud и Data Center совпадают сервисный аксессор, имя метода, позиционные параметры и имена типов моделей там, где это допускают API. Операции Jira Software находятся в `AgileClient` для Cloud и в `ServerClient` для Data Center. Для примера ниже включите флаг `server` и создайте транспорт с учётными данными соответствующей платформы.

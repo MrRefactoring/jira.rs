@@ -89,3 +89,14 @@ pub use reqwest;
 /// Its `TryStreamExt` is what reads a stream, and the trait has to be in scope to be used, so re-exporting it saves
 /// a caller a dependency they would otherwise have to add and keep in step with this one.
 pub use futures_util;
+
+#[cfg(any(
+    feature = "cloud",
+    feature = "server",
+    feature = "agile",
+    feature = "assets",
+    feature = "assets-server",
+    feature = "service-desk",
+    feature = "service-desk-server"
+))]
+pub mod operations;

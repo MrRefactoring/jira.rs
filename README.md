@@ -211,6 +211,31 @@ async fn print_project_keys(jira: &CloudClient) -> jira::Result<()> {
 }
 ```
 
+## Issue operations
+
+Await a generated request for one response. Use `.stream()` on a paginated request to read items as needed. The higher-level `search` collects matching issues up to the specified limit.
+
+```no_run
+use jira::cloud::CloudClient;
+use jira::jql::field;
+
+async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
+    let issues = jira.search(field("project").eq("EX"))
+        .select(["summary", "status"])
+        .limit(10)
+        .await?;
+    if let Some(key) = issues.first().and_then(|issue| issue.key.as_deref()) {
+        let issue = jira.issue_ref(key);
+        let update = issue.add_labels(&["review"]).select(["summary"]);
+        let updated = update.await?;
+        println!("{:?}", updated.key);
+    }
+    Ok(())
+}
+```
+
+[Read about custom fields, ordered writes and Cloud bulk tasks](docs/issue-operations.md).
+
 ## Cloud and Data Center
 
 For operations shared by Cloud and Data Center, the service accessor, method, positional parameters, and model type names match where the APIs permit it. Jira Software operations live in `AgileClient` on Cloud and `ServerClient` on Data Center. Enable the `server` feature for the Data Center function below and build each transport with the appropriate credentials.

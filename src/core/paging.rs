@@ -7,18 +7,19 @@ use crate::core::Result;
 pub(crate) struct PageStep<T, P> {
     items: Vec<T>,
     next: Option<P>,
+    cursor: bool,
 }
 
 impl<T, P> PageStep<T, P> {
     pub(crate) fn new(items: Vec<T>, next: Option<P>) -> Self {
-        Self { items, next }
+        Self { items, next, cursor: false }
     }
 }
 
 core_gate! { cursor_pages {
 impl<T, P: PartialEq> PageStep<T, P> {
     pub(crate) fn cursor(items: Vec<T>, requested: &P, next: Option<P>, last: bool) -> Self {
-        Self::new(items, next.filter(|position| !last && position != requested))
+        Self { items, next: next.filter(|position| !last && position != requested), cursor: true }
     }
 }
 } }
@@ -42,7 +43,7 @@ impl<T> PageStep<T, i64> {
     ) -> Self {
         let count = items.len() as i64;
         let next = start + stride.filter(|stride| *stride > 0).unwrap_or(count);
-        let short = size.is_some_and(|size| count < size);
+        let short = total.is_none() && size.is_some_and(|size| count < size);
         Self::new(
             items,
             (count > 0 && !last && total.is_none_or(|total| start + count < total + base) && !short).then_some(next),
@@ -69,18 +70,24 @@ pub(crate) fn cursor_from_url(next: Option<String>) -> Result<Option<String>> {
 pub(crate) fn stream_pages<'a, R, P, T, F, Fut>(request: R, first: P, fetch: F) -> BoxStream<'a, Result<T>>
 where
     R: Clone + Send + 'a,
-    P: Send + 'a,
+    P: Clone + Eq + std::hash::Hash + Send + 'a,
     T: Send + 'a,
     F: Fn(R, P) -> Fut + Send + 'a,
     Fut: Future<Output = Result<PageStep<T, P>>> + Send + 'a,
 {
-    stream::try_unfold((request, Some(first), fetch), |(request, position, fetch)| async move {
+    let state = (request, Some(first), fetch, std::collections::HashSet::new());
+    stream::try_unfold(state, |(request, position, fetch, mut visited)| async move {
         let Some(position) = position else {
             return Ok::<_, crate::core::Error>(None);
         };
-
-        let step = fetch(request.clone(), position).await?;
-        Ok(Some((stream::iter(step.items.into_iter().map(Ok)), (request, step.next, fetch))))
+        if visited.contains(&position) {
+            return Ok(None);
+        }
+        let step = fetch(request.clone(), position.clone()).await?;
+        if step.cursor {
+            visited.insert(position);
+        }
+        Ok(Some((stream::iter(step.items.into_iter().map(Ok)), (request, step.next, fetch, visited))))
     })
     .try_flatten()
     .boxed()
@@ -157,11 +164,20 @@ mod tests {
     core_gate! { offset_pages {
     #[test]
     fn stops_at_short_page() {
+        assert_eq!(PageStep::offset(vec![1u8], 0, false, Some(3), Some(2)).next, Some(1));
         assert!(PageStep::offset(vec![1u8], 0, false, None, Some(2)).next.is_none());
     }
     } }
 
     core_gate! { cursor_pages {
+    #[tokio::test]
+    async fn detects_cursor_cycles_across_empty_pages() {
+        let mut pages = stream_pages((), 0, |(), position| async move {
+            Ok(PageStep::cursor(Vec::<u8>::new(), &position, Some(1 - position), false))
+        });
+        assert!(pages.next().await.is_none());
+    }
+
     #[test]
     fn stops_at_absent_cursor() {
         assert!(PageStep::cursor(vec![1u8], &None::<String>, None, false).next.is_none());
