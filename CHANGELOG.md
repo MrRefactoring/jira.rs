@@ -7,12 +7,12 @@ version.
 
 ## [Unreleased]
 
-## [0.5.0] - 2026-12-20
+## [0.5.0] - 2026-12-21
 
 ### Added
 
 - Add 179 operations from the jira.js 6.5.0 API snapshot. Jira Cloud adds 126, Jira Data Center adds 20, Administration adds 18 and Service Management Cloud adds 15. All 1,352 existing method and path pairs remain available.
-- Add ten pagination streams and support wiki markup in Cloud issue transitions.
+- Add 30 pagination streams and support wiki markup in Cloud issue transitions.
 - Add the [JQL macro and typed builder](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) with 69 field names, 66 built-in functions, nested groups and sorting. Existing JQL strings and dynamic helpers still work.
 - Mark experimental APIs in rustdoc. Their contracts can change with Atlassian without a deprecation period.
 

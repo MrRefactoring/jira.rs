@@ -1,7 +1,7 @@
 # Upgrade from jira 0.4 to 0.5
 
 Set the dependency version to `0.5`. Rust 1.91 remains the minimum version.
-With the optional Jiff integration, the minimum version of `serde` for the crate is now 1.0.221.
+The crate now requires `serde` 1.0.221 or later for compatibility with Jiff.
 Run `cargo check --all-targets` with the features your application uses.
 
 ## Dates
@@ -22,7 +22,7 @@ An invalid optional timestamp becomes `None`. Cargo unifies features across depe
 | Assets Cloud | Attribute creation and update return `ObjectTypeAttributeWithSiteInfo`. Schema and object type attribute searches return vectors of this type. |
 | Data Center webhooks | Pass an iterable to `get_webhooks().event(["jira:issue_created"])`. Transition history returns `Vec<WebhookTransition>`. Handle `None` for the latest invocation. Statistics expose `last_error` as `Option<WebhookInvocation>`. |
 
-Check struct literals for new properties. Use `send_raw()` if you need the original response bytes.
+Check struct literals for new properties. Use `send_raw()` to read JSON without deserializing it into a generated model.
 Experimental methods use their existing product features. Atlassian can change experimental contracts. These bindings can follow those changes without a deprecation period.
 
 ## JQL

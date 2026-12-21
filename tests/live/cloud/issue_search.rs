@@ -73,18 +73,17 @@ async fn pages_with_a_token_rather_than_an_offset() {
     }
     .to_string();
 
-    poll_until("both issues to be indexed", || async {
-        let page = cloud().issue_search().search_issues().jql(jql.as_str()).send().await.expect("search is accepted");
-        page.issues.filter(|rows| rows.len() == 2)
+    let search_page = || cloud().issue_search().search_issues().jql(jql.as_str()).max_results(1);
+    let (first, second) = poll_until("both search pages to be indexed", || async {
+        let first = search_page().send().await.expect("the first page is readable");
+        let token = first.next_page_token?;
+        let second = search_page().next_page_token(token).send().await.expect("the second page is readable");
+        second.issues.as_ref().filter(|rows| !rows.is_empty())?;
+        Some((first.issues, second.issues))
     })
     .await;
 
-    let search_page = || cloud().issue_search().search_issues().jql(jql.as_str()).max_results(1);
-    let first = search_page().send().await.expect("the first page is readable");
-    let token = first.next_page_token.expect("one issue remains");
-    let second = search_page().next_page_token(token).send().await.expect("the second page is readable");
-
-    for (page, expected) in [(first.issues, issue.id), (second.issues, other.id)] {
+    for (page, expected) in [(first, issue.id), (second, other.id)] {
         let rows = page.expect("a page contains issues");
         assert_eq!(rows.len(), 1);
         assert_eq!(rows[0].id.as_deref(), Some(expected.as_str()));

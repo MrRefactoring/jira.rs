@@ -122,29 +122,19 @@ pub async fn ensure_access_role() {
 }
 
 pub async fn org_id() -> String {
-    static ORG_ID: tokio::sync::OnceCell<String> = tokio::sync::OnceCell::const_new();
-
-    ORG_ID
-        .get_or_init(|| async {
-            if let Some(pinned) = require_live_env().org_id {
-                return pinned;
-            }
-
-            jira::core::get_tenant_context(client()).await.expect("the site answers with its tenant context").org_id
-        })
-        .await
-        .clone()
+    if let Some(pinned) = require_live_env().org_id {
+        return pinned;
+    }
+    site_context().await.org_id.clone()
 }
 
-pub async fn site_id() -> String {
-    static SITE_ID: tokio::sync::OnceCell<String> = tokio::sync::OnceCell::const_new();
+pub async fn site_context() -> &'static jira::core::TenantContext {
+    static SITE: tokio::sync::OnceCell<jira::core::TenantContext> = tokio::sync::OnceCell::const_new();
 
-    SITE_ID
-        .get_or_init(|| async {
-            jira::core::get_tenant_context(client()).await.expect("the site answers with its tenant context").cloud_id
-        })
-        .await
-        .clone()
+    SITE.get_or_init(|| async {
+        jira::core::get_tenant_context(client()).await.expect("the site answers with its tenant context")
+    })
+    .await
 }
 
 pub fn admin_key_client() -> &'static Client {
