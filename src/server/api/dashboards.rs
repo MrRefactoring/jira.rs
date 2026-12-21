@@ -150,6 +150,8 @@ impl<'a> GetAllDashboardsRequest<'a> {
     }
 }
 
+await_request!(GetAllDashboardsRequest, PageOfDashboards);
+
 /// Returns the keys of all properties for the dashboard item identified by the id.
 #[derive(Clone)]
 pub struct GetDashboardItemPropertyKeysRequest<'a> {
@@ -187,6 +189,8 @@ impl<'a> GetDashboardItemPropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardItemPropertyKeysRequest, PropertyKeys);
 
 /// Returns the value of the property with a given key from the dashboard item identified by the id.
 #[derive(Clone)]
@@ -232,6 +236,8 @@ impl<'a> GetDashboardItemPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardItemPropertyRequest, EntityProperty);
 
 /// Sets the value of the property with a given key on the dashboard item identified by the id.
 #[derive(Clone)]
@@ -288,6 +294,8 @@ impl<'a> SetDashboardItemPropertyRequest<'a> {
     }
 }
 
+await_request!(SetDashboardItemPropertyRequest, ());
+
 /// Removes the property from the dashboard item identified by the key or by the id.
 #[derive(Clone)]
 pub struct DeleteDashboardItemPropertyRequest<'a> {
@@ -333,6 +341,8 @@ impl<'a> DeleteDashboardItemPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteDashboardItemPropertyRequest, ());
+
 /// Returns a single dashboard.
 #[derive(Clone)]
 pub struct GetDashboardRequest<'a> {
@@ -365,3 +375,5 @@ impl<'a> GetDashboardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardRequest, Dashboard);

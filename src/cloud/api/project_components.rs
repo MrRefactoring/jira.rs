@@ -273,6 +273,8 @@ impl<'a> FindComponentsForProjectsRequest<'a> {
     }
 }
 
+await_request!(FindComponentsForProjectsRequest, Page<Component>);
+
 /// Creates a component. Use components to provide containers for issues within a project. Use components to provide containers for issues within a project.
 ///
 /// This operation can be accessed anonymously.
@@ -314,6 +316,8 @@ impl<'a> CreateComponentRequest<'a> {
     }
 }
 
+await_request!(CreateComponentRequest, ProjectComponent);
+
 /// Returns a component.
 ///
 /// This operation can be accessed anonymously.
@@ -350,6 +354,8 @@ impl<'a> GetComponentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetComponentRequest, ProjectComponent);
 
 /// Updates a component. Any fields included in the request are overwritten. If `leadAccountId` is an empty string ("") the component lead is removed.
 ///
@@ -390,6 +396,8 @@ impl<'a> UpdateComponentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateComponentRequest, ProjectComponent);
 
 /// Deletes a component.
 ///
@@ -441,6 +449,8 @@ impl<'a> DeleteComponentRequest<'a> {
     }
 }
 
+await_request!(DeleteComponentRequest, ());
+
 /// Returns the counts of issues assigned to the component.
 ///
 /// This operation can be accessed anonymously.
@@ -482,6 +492,8 @@ impl<'a> GetComponentRelatedIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetComponentRelatedIssuesRequest, ComponentIssuesCount);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of all components in a project. See the [Get project components](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-project/#api-rest-api-3-project-projectIdOrKey-components-get) resource if you want to get a full list of versions without pagination.
 ///
@@ -619,6 +631,8 @@ impl<'a> GetProjectComponentsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetProjectComponentsPaginatedRequest, Page<ComponentWithIssueCount>);
+
 /// Returns all components in a project. See the [Get project components paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-project/#api-rest-api-3-project-projectIdOrKey-component-get) resource if you want to get a full list of components with pagination.
 ///
 /// If your project uses Compass components, this API will return a paginated list of Compass components that are linked to issues in that project.
@@ -670,3 +684,5 @@ impl<'a> GetProjectComponentsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectComponentsRequest, Vec<ProjectComponent>);

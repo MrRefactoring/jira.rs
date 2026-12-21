@@ -59,6 +59,8 @@ impl<'a> GetAllApplicationRolesRequest<'a> {
     }
 }
 
+await_request!(GetAllApplicationRolesRequest, Vec<ApplicationRole>);
+
 /// Returns an application role.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -93,3 +95,5 @@ impl<'a> GetApplicationRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApplicationRoleRequest, ApplicationRole);

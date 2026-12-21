@@ -287,6 +287,8 @@ impl<'a> GetAllWorkflowSchemesRequest<'a> {
     }
 }
 
+await_request!(GetAllWorkflowSchemesRequest, Page<WorkflowScheme>);
+
 /// Creates a workflow scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -326,6 +328,8 @@ impl<'a> CreateWorkflowSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateWorkflowSchemeRequest, WorkflowScheme);
 
 /// **Experimental.** Switches a workflow scheme for a project.
 ///
@@ -373,6 +377,8 @@ impl<'a> SwitchWorkflowSchemeForProjectRequest<'a> {
     }
 }
 
+await_request!(SwitchWorkflowSchemeForProjectRequest, TaskProgressObject);
+
 /// Returns a list of workflow schemes by providing workflow scheme IDs or project IDs.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -416,6 +422,8 @@ impl<'a> ReadWorkflowSchemesRequest<'a> {
     }
 }
 
+await_request!(ReadWorkflowSchemesRequest, Vec<WorkflowSchemeReadResponse>);
+
 /// Updates company-managed and team-managed project workflow schemes. This API doesn't have a concept of draft, so any changes made to a workflow scheme are immediately available. When changing the available statuses for issue types, an [asynchronous task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async) migrates the issues as defined in the provided mappings.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -458,6 +466,8 @@ impl<'a> UpdateSchemesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateSchemesRequest, Option<TaskProgressObject>);
 
 /// Gets the required status mappings for the desired changes to a workflow scheme. The results are provided per issue type and workflow. When updating a workflow scheme, status mappings can be provided per issue type, per workflow, or both.
 ///
@@ -507,6 +517,8 @@ impl<'a> GetRequiredWorkflowSchemeMappingsRequest<'a> {
     }
 }
 
+await_request!(GetRequiredWorkflowSchemeMappingsRequest, WorkflowSchemeUpdateRequiredMappingsResponse);
+
 /// Returns a workflow scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -555,6 +567,8 @@ impl<'a> GetWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeRequest, WorkflowScheme);
+
 /// Updates a company-manged project workflow scheme, including the name, default workflow, issue type to project mappings, and more. If the workflow scheme is active (that is, being used by at least one project), then a draft workflow scheme is created or updated instead, provided that `updateDraftIfNeeded` is set to `true`.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -593,6 +607,8 @@ impl<'a> UpdateWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowSchemeRequest, WorkflowScheme);
+
 /// Deletes a workflow scheme. Note that a workflow scheme cannot be deleted if it is active (that is, being used by at least one project).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -627,6 +643,8 @@ impl<'a> DeleteWorkflowSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeRequest, ());
 
 /// Returns the default workflow for a workflow scheme. The default workflow is the workflow that is assigned any issue types that have not been mapped to any other workflow. The default workflow has *All Unassigned Issue Types* listed in its issue types for the workflow scheme in Jira.
 ///
@@ -676,6 +694,8 @@ impl<'a> GetDefaultWorkflowRequest<'a> {
     }
 }
 
+await_request!(GetDefaultWorkflowRequest, DefaultWorkflow);
+
 /// Sets the default workflow for a workflow scheme.
 ///
 /// Note that active workflow schemes cannot be edited. If the workflow scheme is active, set `updateDraftIfNeeded` to `true` in the request object and a draft workflow scheme is created or updated with the new default workflow. The draft workflow scheme can be published in Jira.
@@ -720,6 +740,8 @@ impl<'a> UpdateDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateDefaultWorkflowRequest, WorkflowScheme);
 
 /// Resets the default workflow for a workflow scheme. That is, the default workflow is set to Jira's system workflow (the *jira* workflow).
 ///
@@ -770,6 +792,8 @@ impl<'a> DeleteDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDefaultWorkflowRequest, WorkflowScheme);
 
 /// Returns the issue type-workflow mapping for an issue type in a workflow scheme.
 ///
@@ -824,6 +848,8 @@ impl<'a> GetWorkflowSchemeIssueTypeRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeIssueTypeRequest, IssueTypeWorkflowMapping);
+
 /// Sets the workflow for an issue type in a workflow scheme.
 ///
 /// Note that active workflow schemes cannot be edited. If the workflow scheme is active, set `updateDraftIfNeeded` to `true` in the request body and a draft workflow scheme is created or updated with the new issue type-workflow mapping. The draft workflow scheme can be published in Jira.
@@ -873,6 +899,8 @@ impl<'a> SetWorkflowSchemeIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetWorkflowSchemeIssueTypeRequest, WorkflowScheme);
 
 /// Deletes the issue type-workflow mapping for an issue type in a workflow scheme.
 ///
@@ -928,6 +956,8 @@ impl<'a> DeleteWorkflowSchemeIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeIssueTypeRequest, WorkflowScheme);
 
 /// Returns the workflow-issue type mappings for a workflow scheme.
 ///
@@ -990,6 +1020,8 @@ impl<'a> GetWorkflowRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowRequest, IssueTypesWorkflowMapping);
+
 /// Sets the issue types for a workflow in a workflow scheme. The workflow can also be set as the default workflow for the workflow scheme. Unmapped issues types are mapped to the default workflow.
 ///
 /// Note that active workflow schemes cannot be edited. If the workflow scheme is active, set `updateDraftIfNeeded` to `true` in the request body and a draft workflow scheme is created or updated with the new workflow-issue types mappings. The draft workflow scheme can be published in Jira.
@@ -1043,6 +1075,8 @@ impl<'a> UpdateWorkflowMappingRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowMappingRequest, WorkflowScheme);
+
 /// Deletes the workflow-issue type mapping for a workflow in a workflow scheme.
 ///
 /// Note that active workflow schemes cannot be edited. If the workflow scheme is active, set `updateDraftIfNeeded` to `true` and a draft workflow scheme is created or updated with the workflow-issue type mapping deleted. The draft workflow scheme can be published in Jira.
@@ -1095,6 +1129,8 @@ impl<'a> DeleteWorkflowMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowMappingRequest, ());
 
 /// Returns a page of projects using a given workflow scheme.
 #[derive(Clone)]
@@ -1175,3 +1211,5 @@ impl<'a> GetProjectUsagesForWorkflowSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectUsagesForWorkflowSchemeRequest, WorkflowSchemeProjectUsageDTO);

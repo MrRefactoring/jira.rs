@@ -110,6 +110,8 @@ impl<'a> GetRemoteIssueLinksRequest<'a> {
     }
 }
 
+await_request!(GetRemoteIssueLinksRequest, Vec<RemoteIssueLink>);
+
 /// Creates or updates a remote issue link from a JSON representation. If a globalId is provided and a remote issue link exists with that globalId, the remote issue link is updated. Otherwise, the remote issue link is created.
 #[derive(Clone)]
 pub struct CreateOrUpdateRemoteIssueLinkRequest<'a> {
@@ -150,6 +152,8 @@ impl<'a> CreateOrUpdateRemoteIssueLinkRequest<'a> {
     }
 }
 
+await_request!(CreateOrUpdateRemoteIssueLinkRequest, RemoteIssueLink);
+
 /// Delete the remote issue link with the given global id on the issue.
 #[derive(Clone)]
 pub struct DeleteRemoteIssueLinkByGlobalIdRequest<'a> {
@@ -185,6 +189,8 @@ impl<'a> DeleteRemoteIssueLinkByGlobalIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteIssueLinkByGlobalIdRequest, ());
 
 /// Get a remote issue link by its id.
 #[derive(Clone)]
@@ -223,6 +229,8 @@ impl<'a> GetRemoteIssueLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteIssueLinkByIdRequest, RemoteIssueLink);
 
 /// Updates a remote issue link from a JSON representation. Any fields not provided are set to null.
 #[derive(Clone)]
@@ -270,6 +278,8 @@ impl<'a> UpdateRemoteIssueLinkRequest<'a> {
     }
 }
 
+await_request!(UpdateRemoteIssueLinkRequest, ());
+
 /// Delete the remote issue link with the given id on the issue.
 #[derive(Clone)]
 pub struct DeleteRemoteIssueLinkByIdRequest<'a> {
@@ -307,3 +317,5 @@ impl<'a> DeleteRemoteIssueLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteIssueLinkByIdRequest, ());

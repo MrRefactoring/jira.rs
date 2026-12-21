@@ -245,6 +245,8 @@ impl<'a> GetMyPermissionsRequest<'a> {
     }
 }
 
+await_request!(GetMyPermissionsRequest, Permissions);
+
 /// Returns all permissions, including:
 ///
 ///  *  global permissions.
@@ -281,6 +283,8 @@ impl<'a> GetAllPermissionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllPermissionsRequest, Permissions);
 
 /// Returns:
 ///
@@ -341,6 +345,8 @@ impl<'a> GetBulkPermissionsRequest<'a> {
     }
 }
 
+await_request!(GetBulkPermissionsRequest, BulkPermissionGrants);
+
 /// Returns all the projects where the user is granted a list of project permissions.
 ///
 /// This operation can be accessed anonymously.
@@ -382,3 +388,5 @@ impl<'a> GetPermittedProjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPermittedProjectsRequest, PermittedProjects);

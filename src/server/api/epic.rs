@@ -186,6 +186,8 @@ impl<'a> GetIssuesWithoutEpicRequest<'a> {
     }
 }
 
+await_request!(GetIssuesWithoutEpicRequest, SearchResults);
+
 /// Removes issues from epics. The user needs to have the edit issue permission for all issue they want to remove from epics. The maximum number of issues that can be moved in one operation is 50.
 #[derive(Clone)]
 pub struct RemoveIssuesFromEpicRequest<'a> {
@@ -223,6 +225,8 @@ impl<'a> RemoveIssuesFromEpicRequest<'a> {
     }
 }
 
+await_request!(RemoveIssuesFromEpicRequest, ());
+
 /// Returns the epic for a given epic Id. This epic will only be returned if the user has permission to view it.
 #[derive(Clone)]
 pub struct GetEpicRequest<'a> {
@@ -255,6 +259,8 @@ impl<'a> GetEpicRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEpicRequest, Epic);
 
 /// Performs a partial update of the epic. A partial update means that fields not present in the request JSON will not be updated. Valid values for color are color_1 to color_9.
 #[derive(Clone)]
@@ -296,6 +302,8 @@ impl<'a> PartiallyUpdateEpicRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PartiallyUpdateEpicRequest, Epic);
 
 /// Returns all issues that belong to the epic, for the given epic Id. This only includes issues that the user has permission to view. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -436,6 +444,8 @@ impl<'a> GetIssuesForEpicRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForEpicRequest, SearchResults);
+
 /// Moves issues to an epic, for a given epic id. Issues can be only in a single epic at the same time. That means that already assigned issues to an epic, will not be assigned to the previous epic anymore. The user needs to have the edit issue permission for all issue they want to move and to the epic. The maximum number of issues that can be moved in one operation is 50.
 #[derive(Clone)]
 pub struct MoveIssuesToEpicRequest<'a> {
@@ -485,6 +495,8 @@ impl<'a> MoveIssuesToEpicRequest<'a> {
     }
 }
 
+await_request!(MoveIssuesToEpicRequest, ());
+
 /// Moves (ranks) an epic before or after a given epic. If rankCustomFieldId is not defined, the default rank field will be used.
 #[derive(Clone)]
 pub struct RankEpicsRequest<'a> {
@@ -529,3 +541,5 @@ impl<'a> RankEpicsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RankEpicsRequest, ());

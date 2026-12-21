@@ -287,6 +287,8 @@ impl<'a> GetEventsRequest<'a> {
     }
 }
 
+await_request!(GetEventsRequest, EventPage);
+
 /// Returns a paginated list of audit logs events for an organization. Use this endpoint if you want to retrieve events in a simple, paginated manner with time-based filtering.
 ///
 /// If you need more advanced filtering, refer to the [/events](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-get) endpoint.
@@ -390,6 +392,8 @@ impl<'a> PollEventsRequest<'a> {
     }
 }
 
+await_request!(PollEventsRequest, PollingEventPage);
+
 /// **This API is deprecated. Requests to it fail starting December 21, 2026.** Use the [Get events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-get) or the [Poll events endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-events/#api-v1-orgs-orgid-events-stream-get) instead; both return the same event fields. See [Migrate from the single-event lookup](https://developer.atlassian.com/cloud/admin/organization/event-by-id-deprecation/) for guidance.
 ///
 /// Returns information about a single event by ID.
@@ -433,6 +437,8 @@ impl<'a> GetEventByIdRequest<'a> {
     }
 }
 
+await_request!(GetEventByIdRequest, Event);
+
 /// Returns information localized event actions
 ///
 /// #### Scopes
@@ -468,3 +474,5 @@ impl<'a> GetEventActionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEventActionsRequest, EventActions);

@@ -72,3 +72,5 @@ impl<'a> GetWorklogsByIssueIdAndWorklogIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogsByIssueIdAndWorklogIdRequest, BulkWorklogKeyResponse);

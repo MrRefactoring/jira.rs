@@ -115,6 +115,8 @@ impl<'a> GetAllIssueTypeSchemesRequest<'a> {
     }
 }
 
+await_request!(GetAllIssueTypeSchemesRequest, IssueTypeSchemeList);
+
 /// Creates an issue type scheme from a JSON representation
 #[derive(Clone)]
 pub struct CreateIssueTypeSchemeRequest<'a> {
@@ -148,6 +150,8 @@ impl<'a> CreateIssueTypeSchemeRequest<'a> {
     }
 }
 
+await_request!(CreateIssueTypeSchemeRequest, IssueTypeScheme);
+
 /// Returns a full representation of the issue type scheme that has the given id
 #[derive(Clone)]
 pub struct GetIssueTypeSchemeRequest<'a> {
@@ -180,6 +184,8 @@ impl<'a> GetIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypeSchemeRequest, IssueTypeScheme);
 
 /// For the specified issue type scheme, returns all of the associated projects
 #[derive(Clone)]
@@ -226,6 +232,8 @@ impl<'a> GetAssociatedProjectsRequest<'a> {
     }
 }
 
+await_request!(GetAssociatedProjectsRequest, Vec<Project>);
+
 /// Adds additional projects to those already associated with the specified issue type scheme
 #[derive(Clone)]
 pub struct AddProjectAssociationsToSchemeRequest<'a> {
@@ -270,6 +278,8 @@ impl<'a> AddProjectAssociationsToSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddProjectAssociationsToSchemeRequest, ());
 
 /// Associates the given projects with the specified issue type scheme
 #[derive(Clone)]
@@ -316,6 +326,8 @@ impl<'a> SetProjectAssociationsForSchemeRequest<'a> {
     }
 }
 
+await_request!(SetProjectAssociationsForSchemeRequest, ());
+
 /// Removes all project associations for the specified issue type scheme
 #[derive(Clone)]
 pub struct RemoveAllProjectAssociationsRequest<'a> {
@@ -348,6 +360,8 @@ impl<'a> RemoveAllProjectAssociationsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveAllProjectAssociationsRequest, ());
 
 /// For the specified issue type scheme, removes the given project association
 #[derive(Clone)]
@@ -386,6 +400,8 @@ impl<'a> RemoveProjectAssociationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveProjectAssociationRequest, ());
 
 /// Updates the specified issue type scheme from a JSON representation
 #[derive(Clone)]
@@ -427,6 +443,8 @@ impl<'a> UpdateIssueTypeSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueTypeSchemeRequest, IssueTypeScheme);
+
 /// Deletes the specified issue type scheme. Any projects associated with this IssueTypeScheme will be automatically associated with the global default IssueTypeScheme.
 #[derive(Clone)]
 pub struct DeleteIssueTypeSchemeRequest<'a> {
@@ -459,3 +477,5 @@ impl<'a> DeleteIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueTypeSchemeRequest, ());

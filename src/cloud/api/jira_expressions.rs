@@ -143,6 +143,8 @@ impl<'a> AnalyseExpressionRequest<'a> {
     }
 }
 
+await_request!(AnalyseExpressionRequest, JiraExpressionsAnalysis);
+
 /// Evaluates a Jira expression and returns its value. The difference between this and `eval` is that this endpoint uses the enhanced search API when evaluating JQL queries. This API is eventually consistent, unlike the strongly consistent `eval` API. This allows for better performance and scalability. In addition, this API's response for JQL evaluation is based on a scrolling view (backed by a `nextPageToken`) instead of a paginated view (backed by `startAt` and `totalCount`).
 ///
 /// This resource can be used to test Jira expressions that you plan to use elsewhere, or to fetch data in a flexible way. Consult the [Jira expressions documentation](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/) for more details.
@@ -224,3 +226,5 @@ impl<'a> EvaluateExpressionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(EvaluateExpressionRequest, JExpEvaluateJiraExpressionResult);

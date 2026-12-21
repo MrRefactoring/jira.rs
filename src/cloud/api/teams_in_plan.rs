@@ -196,6 +196,8 @@ impl<'a> GetTeamsRequest<'a> {
     }
 }
 
+await_request!(GetTeamsRequest, PageWithCursorGetTeamResponseForPage);
+
 /// **Experimental.** Adds an existing Atlassian team to a plan and configures their plannning settings.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -239,6 +241,8 @@ impl<'a> TeamsInPlanAddAtlassianTeamRequest<'a> {
     }
 }
 
+await_request!(TeamsInPlanAddAtlassianTeamRequest, ());
+
 /// **Experimental.** Returns planning settings for an Atlassian team in a plan.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -278,6 +282,8 @@ impl<'a> GetAtlassianTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAtlassianTeamRequest, GetAtlassianTeamResponse);
 
 /// **Experimental.** Updates any of the following planning settings of an Atlassian team in a plan using [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902).
 ///
@@ -336,6 +342,8 @@ impl<'a> UpdateAtlassianTeamRequest<'a> {
     }
 }
 
+await_request!(UpdateAtlassianTeamRequest, ());
+
 /// **Experimental.** Removes an Atlassian team from a plan and deletes their planning settings.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -375,6 +383,8 @@ impl<'a> RemoveAtlassianTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveAtlassianTeamRequest, ());
 
 /// **Experimental.** Creates a plan-only team and configures their planning settings.
 ///
@@ -423,6 +433,8 @@ impl<'a> TeamsInPlanCreatePlanOnlyTeamRequest<'a> {
     }
 }
 
+await_request!(TeamsInPlanCreatePlanOnlyTeamRequest, f64);
+
 /// **Experimental.** Returns planning settings for a plan-only team.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -458,6 +470,8 @@ impl<'a> GetPlanOnlyTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPlanOnlyTeamRequest, GetPlanOnlyTeamResponse);
 
 /// **Experimental.** Updates any of the following planning settings of a plan-only team using [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902).
 ///
@@ -514,6 +528,8 @@ impl<'a> UpdatePlanOnlyTeamRequest<'a> {
     }
 }
 
+await_request!(UpdatePlanOnlyTeamRequest, ());
+
 /// **Experimental.** Deletes a plan-only team and their planning settings.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -549,3 +565,5 @@ impl<'a> DeletePlanOnlyTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePlanOnlyTeamRequest, ());

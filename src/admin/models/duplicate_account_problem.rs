@@ -20,7 +20,7 @@ crate::open_enum! {
     }
 }
 
-/// `duplicate-account`: The same `accountId` is in more than one batch PUT row. Nothing is written.
+/// `duplicate-account`: The API rejects the entire request because it contains the same `accountId` more than once.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct DuplicateAccountProblem {

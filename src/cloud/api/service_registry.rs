@@ -56,3 +56,5 @@ impl<'a> ServicesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ServicesRequest, Vec<ServiceRegistry>);

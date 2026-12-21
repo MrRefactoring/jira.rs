@@ -76,6 +76,8 @@ impl<'a> GetSchemasRequest<'a> {
     }
 }
 
+await_request!(GetSchemasRequest, ScimSchemaDocument);
+
 /// Get the user schemas from the SCIM provider.
 ///
 /// **Note:** This API does not support filtering, pagination, or sorting.
@@ -113,6 +115,8 @@ impl<'a> GetUserSchemasRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserSchemasRequest, ScimSchemaDocument);
 
 /// Get the group schemas from the SCIM provider.
 ///
@@ -152,6 +156,8 @@ impl<'a> GetGroupSchemasRequest<'a> {
     }
 }
 
+await_request!(GetGroupSchemasRequest, ScimSchemaDocument);
+
 /// Get the user enterprise extension schemas from the SCIM provider.
 ///
 /// **Note:** This API does not support filtering, pagination, or sorting.
@@ -189,3 +195,5 @@ impl<'a> GetExtensionUserSchemasRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetExtensionUserSchemasRequest, ScimSchemaDocument);

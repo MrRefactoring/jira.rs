@@ -70,6 +70,8 @@ impl<'a> GetIssueNavigatorDefaultColumnsRequest<'a> {
     }
 }
 
+await_request!(GetIssueNavigatorDefaultColumnsRequest, Vec<ColumnItem>);
+
 /// Sets the default issue navigator columns.
 ///
 /// The `columns` parameter accepts a navigable field value and is expressed as HTML form data. To specify multiple columns, pass multiple `columns` parameters. For example, in curl:
@@ -117,3 +119,5 @@ impl<'a> SetIssueNavigatorDefaultColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetIssueNavigatorDefaultColumnsRequest, ());

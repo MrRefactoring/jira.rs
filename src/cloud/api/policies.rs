@@ -173,6 +173,8 @@ impl<'a> ListPoliciesRequest<'a> {
     }
 }
 
+await_request!(ListPoliciesRequest, PolicySummaryResponse);
+
 /// **Experimental.** Returns the policies applied to a project.
 #[derive(Clone)]
 pub struct GetPolicyStateRequest<'a> {
@@ -205,6 +207,8 @@ impl<'a> GetPolicyStateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPolicyStateRequest, Vec<StatePolicyDocument>);
 
 /// **Experimental.** Sets the complete set of policies on a project (full replacement).
 ///
@@ -256,6 +260,8 @@ impl<'a> PoliciesSetProjectPoliciesRequest<'a> {
     }
 }
 
+await_request!(PoliciesSetProjectPoliciesRequest, ());
+
 /// **Experimental.** Returns the configuration of the queried rule type IDs for a given project.
 ///
 /// Use this to check whether specific rules are active on a project, and if so, how they are configured.
@@ -305,6 +311,8 @@ impl<'a> GetProjectRulesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRulesRequest, Vec<StatePolicyRule>);
 
 /// **Experimental.** Validates whether a set of policies can be applied to a project without actually applying them.
 ///
@@ -356,6 +364,8 @@ impl<'a> ValidatePolicyApplicationRequest<'a> {
     }
 }
 
+await_request!(ValidatePolicyApplicationRequest, ());
+
 /// **Experimental.** Adds a policy to a set of projects. Handles partial results: each project is processed independently, and failures on individual projects do not prevent the operation from proceeding on the remaining projects.
 ///
 /// Jira Admin only. Returns 200 with the successful and failed project results if at least one project succeeds, or 409 if none do.
@@ -403,6 +413,8 @@ impl<'a> AddPolicyToProjectsRequest<'a> {
     }
 }
 
+await_request!(AddPolicyToProjectsRequest, BulkPolicyOperationResponse);
+
 /// **Experimental.** Removes a policy from a set of projects. Handles partial results: each project is processed independently, and failures on individual projects do not prevent the operation from proceeding on the remaining projects.
 ///
 /// Jira Admin only. Returns 200 with the successful and failed project results if at least one project succeeds, or 409 if none do.
@@ -449,3 +461,5 @@ impl<'a> RemovePolicyFromProjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemovePolicyFromProjectsRequest, BulkPolicyOperationResponse);

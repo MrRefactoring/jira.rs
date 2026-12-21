@@ -98,6 +98,12 @@
   {
     "surface": "admin",
     "method": "POST",
+    "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/delete",
+    "operation": "deleteAccountMeterLimits"
+  },
+  {
+    "surface": "admin",
+    "method": "POST",
     "path": "/admin/v1/orgs/{orgId}/meters/{meterId}/limits/search",
     "operation": "searchAccountMeterLimits"
   },
@@ -2662,6 +2668,12 @@
     "method": "PUT",
     "path": "/rest/api/3/issue/{issueIdOrKey}",
     "operation": "editIssue"
+  },
+  {
+    "surface": "cloud",
+    "method": "GET",
+    "path": "/rest/api/3/issue/{issueIdOrKey}/agents/sessions/{conversationId}/repositories",
+    "operation": "getRepositories"
   },
   {
     "surface": "cloud",

@@ -55,3 +55,5 @@ impl<'a> MoveIssuesToBacklogRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveIssuesToBacklogRequest, ());

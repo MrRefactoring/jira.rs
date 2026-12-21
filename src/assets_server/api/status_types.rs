@@ -71,6 +71,8 @@ impl<'a> GetStatusTypeRequest<'a> {
     }
 }
 
+await_request!(GetStatusTypeRequest, StatusType);
+
 /// Update an existing status type.
 #[derive(Clone)]
 pub struct UpdateStatusTypeRequest<'a> {
@@ -114,6 +116,8 @@ impl<'a> UpdateStatusTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateStatusTypeRequest, StatusType);
+
 /// Delete a single status type.
 #[derive(Clone)]
 pub struct DeleteStatusTypeRequest<'a> {
@@ -146,6 +150,8 @@ impl<'a> DeleteStatusTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteStatusTypeRequest, ());
 
 /// Find status types for a given object schema ID.
 #[derive(Clone)]
@@ -189,6 +195,8 @@ impl<'a> FindStatusTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindStatusTypesRequest, Vec<StatusType>);
 
 /// Store a new status type.
 #[derive(Clone)]
@@ -234,3 +242,5 @@ impl<'a> StoreStatusTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StoreStatusTypeRequest, StatusType);

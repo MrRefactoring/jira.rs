@@ -79,6 +79,8 @@ impl<'a> ValidateProjectKeyRequest<'a> {
     }
 }
 
+await_request!(ValidateProjectKeyRequest, ErrorCollection);
+
 /// Validates a project key and, if the key is invalid or in use, generates a valid random string for the project key.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -126,6 +128,8 @@ impl<'a> GetValidProjectKeyRequest<'a> {
     }
 }
 
+await_request!(GetValidProjectKeyRequest, String);
+
 /// Checks that a project name isn't in use. If the name isn't in use, the passed string is returned. If the name is in use, this operation attempts to generate a valid project name based on the one supplied, usually by adding a sequence number. If a valid project name cannot be generated, a 404 response is returned.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -162,3 +166,5 @@ impl<'a> GetValidProjectNameRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetValidProjectNameRequest, String);

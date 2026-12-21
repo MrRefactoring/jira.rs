@@ -79,6 +79,8 @@ impl<'a> GetDefaultShareScopeRequest<'a> {
     }
 }
 
+await_request!(GetDefaultShareScopeRequest, DefaultShareScope);
+
 /// Sets the default share scope of the logged-in user. Available values are: AUTHENTICATED (for sharing with all logged-in users) and PRIVATE (for no shares).
 #[derive(Clone)]
 pub struct SetDefaultShareScopeRequest<'a> {
@@ -114,6 +116,8 @@ impl<'a> SetDefaultShareScopeRequest<'a> {
     }
 }
 
+await_request!(SetDefaultShareScopeRequest, DefaultShareScope);
+
 /// Returns all share permissions of the given filter
 #[derive(Clone)]
 pub struct GetSharePermissionsRequest<'a> {
@@ -146,6 +150,8 @@ impl<'a> GetSharePermissionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSharePermissionsRequest, Vec<SharePermission>);
 
 /// Adds a share permissions to the given filter. Adding a global permission removes all previous permissions from the filter
 #[derive(Clone)]
@@ -183,6 +189,8 @@ impl<'a> AddSharePermissionRequest<'a> {
     }
 }
 
+await_request!(AddSharePermissionRequest, Vec<SharePermission>);
+
 /// Returns a single share permission of the given filter
 #[derive(Clone)]
 pub struct GetSharePermissionRequest<'a> {
@@ -217,6 +225,8 @@ impl<'a> GetSharePermissionRequest<'a> {
     }
 }
 
+await_request!(GetSharePermissionRequest, SharePermission);
+
 /// Removes a share permissions from the given filter
 #[derive(Clone)]
 pub struct DeleteSharePermissionRequest<'a> {
@@ -250,3 +260,5 @@ impl<'a> DeleteSharePermissionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSharePermissionRequest, ());

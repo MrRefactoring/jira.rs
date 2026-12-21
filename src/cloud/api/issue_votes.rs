@@ -97,6 +97,8 @@ impl<'a> GetVotesRequest<'a> {
     }
 }
 
+await_request!(GetVotesRequest, Votes);
+
 /// Adds the user's vote to an issue. This is the equivalent of the user clicking *Vote* on an issue in Jira.
 ///
 /// This operation requires the **Allow users to vote on issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
@@ -137,6 +139,8 @@ impl<'a> AddVoteRequest<'a> {
     }
 }
 
+await_request!(AddVoteRequest, ());
+
 /// Deletes a user's vote from an issue. This is the equivalent of the user clicking *Unvote* on an issue in Jira.
 ///
 /// This operation requires the **Allow users to vote on issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
@@ -176,3 +180,5 @@ impl<'a> RemoveVoteRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveVoteRequest, ());

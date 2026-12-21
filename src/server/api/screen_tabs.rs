@@ -89,6 +89,8 @@ impl<'a> GetAllScreenTabsRequest<'a> {
     }
 }
 
+await_request!(GetAllScreenTabsRequest, Vec<ScreenableTab>);
+
 /// Creates tab for given screen.
 #[derive(Clone)]
 pub struct AddScreenTabRequest<'a> {
@@ -124,6 +126,8 @@ impl<'a> AddScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddScreenTabRequest, ScreenableTab);
 
 /// Renames tab on given screen.
 #[derive(Clone)]
@@ -162,6 +166,8 @@ impl<'a> RenameScreenTabRequest<'a> {
     }
 }
 
+await_request!(RenameScreenTabRequest, ScreenableTab);
+
 /// Deletes tab from given screen.
 #[derive(Clone)]
 pub struct DeleteScreenTabRequest<'a> {
@@ -195,6 +201,8 @@ impl<'a> DeleteScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteScreenTabRequest, ());
 
 /// Moves tab position.
 #[derive(Clone)]
@@ -230,3 +238,5 @@ impl<'a> MoveScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveScreenTabRequest, ());

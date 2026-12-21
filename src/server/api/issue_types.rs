@@ -108,6 +108,8 @@ impl<'a> GetIssueAllTypesRequest<'a> {
     }
 }
 
+await_request!(GetIssueAllTypesRequest, Vec<IssueTypeDetails>);
+
 /// Creates an issue type from a JSON representation and adds the issue newly created issue type to the default issue type scheme.
 #[derive(Clone)]
 pub struct CreateIssueTypeRequest<'a> {
@@ -144,6 +146,8 @@ impl<'a> CreateIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeRequest, IssueTypeDetails);
 
 /// **Experimental.** Returns paginated list of filtered issue types
 #[derive(Clone)]
@@ -258,6 +262,8 @@ impl<'a> GetPaginatedIssueTypesRequest<'a> {
     }
 }
 
+await_request!(GetPaginatedIssueTypesRequest, Page<IssueTypeDetails>);
+
 /// Returns a full representation of the issue type that has the given id.
 #[derive(Clone)]
 pub struct GetIssueTypeRequest<'a> {
@@ -290,6 +296,8 @@ impl<'a> GetIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypeRequest, IssueTypeDetails);
 
 /// Updates the specified issue type from a JSON representation.
 #[derive(Clone)]
@@ -331,6 +339,8 @@ impl<'a> UpdateIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateIssueTypeRequest, IssueTypeDetails);
 
 /// Deletes the specified issue type. If the issue type has any associated issues, these issues will be migrated to the alternative issue type specified in the parameter.
 #[derive(Clone)]
@@ -378,6 +388,8 @@ impl<'a> DeleteIssueTypeRequest<'a> {
     }
 }
 
+await_request!(DeleteIssueTypeRequest, ());
+
 /// Returns a list of all alternative issue types for the given issue type id.
 #[derive(Clone)]
 pub struct GetAlternativeIssueTypesRequest<'a> {
@@ -410,6 +422,8 @@ impl<'a> GetAlternativeIssueTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAlternativeIssueTypesRequest, Vec<IssueTypeDetails>);
 
 /// Converts temporary avatar into a real avatar
 #[derive(Clone)]
@@ -451,6 +465,8 @@ impl<'a> CreateIssueTypeAvatarFromTemporaryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeAvatarFromTemporaryRequest, Avatar);
 
 /// Creates temporary avatar using multipart. The response is sent back as JSON stored in a textarea. This is because
 /// the client uses remote iframing to submit avatars using multipart. So we must send them a valid HTML page back from
@@ -516,3 +532,5 @@ impl<'a> StoreTemporaryIssueTypeAvatarUsingMultiPartRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StoreTemporaryIssueTypeAvatarUsingMultiPartRequest, serde_json::Value);

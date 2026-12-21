@@ -190,3 +190,5 @@ impl<'a> GetAllRequestTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllRequestTypesRequest, Page<RequestType>);

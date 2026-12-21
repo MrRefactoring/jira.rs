@@ -52,6 +52,8 @@ impl<'a> GetUpgradeResultRequest<'a> {
     }
 }
 
+await_request!(GetUpgradeResultRequest, UpgradeResult);
+
 /// Runs any pending delayed upgrade tasks. Need Admin permissions to do this.
 #[derive(Clone)]
 pub struct RunUpgradesNowRequest<'a> {
@@ -80,3 +82,5 @@ impl<'a> RunUpgradesNowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RunUpgradesNowRequest, ());

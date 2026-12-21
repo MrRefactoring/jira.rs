@@ -81,6 +81,8 @@ impl<'a> BulkPinUnpinProjectsAsyncRequest<'a> {
     }
 }
 
+await_request!(BulkPinUnpinProjectsAsyncRequest, ForgePanelProjectPinAsyncResponse);
+
 /// Get the pin status of an issue panel (added by a Forge app) for multiple projects.
 ///
 /// The operation is read-only and runs synchronously. Projects that do not exist, or that you do not have permission to access, are returned in the response with the panel reported as not pinned and the reason in the `error` field; the request itself still succeeds.
@@ -127,3 +129,5 @@ impl<'a> GetBulkPinStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBulkPinStatusRequest, ForgePanelProjectPinStatusResponse);

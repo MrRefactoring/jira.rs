@@ -302,6 +302,8 @@ impl<'a> SearchDirectoryUsersRequest<'a> {
     }
 }
 
+await_request!(SearchDirectoryUsersRequest, MultiDirectoryUserSearchPage);
+
 /// Returns a list of managed accounts in an organization.
 ///
 /// #### Scopes
@@ -373,6 +375,8 @@ impl<'a> GetUsersRequest<'a> {
     }
 }
 
+await_request!(GetUsersRequest, UserPage);
+
 /// Invite people to your organization. When you invite someone:
 /// - they’re given app roles according to your invitation.
 /// - they’re added to directories based on apps in your invitation.
@@ -426,6 +430,8 @@ impl<'a> InviteUsersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(InviteUsersRequest, MultidirectoryInviteSuccessResponse);
 
 /// Returns a page of role assignments for a user that match the supplied parameters.
 ///
@@ -597,6 +603,8 @@ impl<'a> GetUserRoleAssignmentsRequest<'a> {
     }
 }
 
+await_request!(GetUserRoleAssignmentsRequest, MultiDirectoryUserRoleAssignmentPage);
+
 /// This API can be used to grant Platform Roles to a user.
 #[derive(Clone)]
 pub struct GrantUserAccessRequest<'a> {
@@ -649,6 +657,8 @@ impl<'a> GrantUserAccessRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GrantUserAccessRequest, ());
 
 /// This API can be used to revoke Platform Roles from a user.
 #[derive(Clone)]
@@ -703,6 +713,8 @@ impl<'a> RevokeUserAccessRequest<'a> {
     }
 }
 
+await_request!(RevokeUserAccessRequest, ());
+
 /// Suspend a user’s access in a directory to remove their access to apps temporarily. You’re not billed for a user when their access is suspended. They regain their roles and group memberships when you restore their access.
 #[derive(Clone)]
 pub struct SuspendDirectoryUserRequest<'a> {
@@ -747,6 +759,8 @@ impl<'a> SuspendDirectoryUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SuspendDirectoryUserRequest, ());
 
 /// Restore a user’s access in a directory to let them access apps again. They regain their roles and group memberships from before their access was suspended. We resume billing you for this user.
 #[derive(Clone)]
@@ -793,6 +807,8 @@ impl<'a> RestoreDirectoryUserRequest<'a> {
     }
 }
 
+await_request!(RestoreDirectoryUserRequest, ());
+
 /// Returns detailed information about a specific user in a directory within an organization.
 #[derive(Clone)]
 pub struct GetDirectoryUserDetailsRequest<'a> {
@@ -837,6 +853,8 @@ impl<'a> GetDirectoryUserDetailsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDirectoryUserDetailsRequest, MultiDirectoryUserDetails);
 
 /// Remove a user from a directory if you don’t want them to appear in your directory or have access to your apps anymore. You’re not billed for a user once they’re removed.
 /// You must invite the user to your organization again if you want to reinstate their access to your apps. You’ll need to assign their roles and group memberships again.
@@ -883,6 +901,8 @@ impl<'a> RemoveDirectoryUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveDirectoryUserRequest, ());
 
 /// Assign an organization-level role to a user. These are roles that have organization-wide privileges, like organization admin.
 ///
@@ -939,6 +959,8 @@ impl<'a> AssignOrganizationRoleRequest<'a> {
     }
 }
 
+await_request!(AssignOrganizationRoleRequest, ());
+
 /// Remove an organization-level role from a user. These are roles that have organization-wide privileges, like organization admin.
 ///
 /// This operation follows eventual consistency. Changes may take up to 30 seconds to be reflected after the operation is performed.
@@ -993,6 +1015,8 @@ impl<'a> RevokeOrganizationRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RevokeOrganizationRoleRequest, ());
 
 /// Returns a count of users in an organization that match the supplied parameters. By default, users in all your directories and all your managed accounts are counted (including managed accounts that aren’t in a directory).
 ///
@@ -1231,6 +1255,8 @@ impl<'a> GetDirectoryUsersCountRequest<'a> {
     }
 }
 
+await_request!(GetDirectoryUsersCountRequest, GetDirectoryUsersCount);
+
 /// Return user stats for the organization.
 ///
 /// #### Scopes
@@ -1271,6 +1297,8 @@ impl<'a> GetUserStatsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserStatsRequest, MultiDirectoryUserStats);
 
 /// **Additional response parameters of the API (for e.g., `added_to_org`) are available only to customers using the new user management experience.** Learn more about the [new user management experience](https://community.atlassian.com/t5/Atlassian-Access-articles/User-management-for-cloud-admins-just-got-easier/ba-p/1576592).
 ///
@@ -1352,6 +1380,8 @@ impl<'a> GetUserLastActiveDatesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserLastActiveDatesRequest, UserProductAccessActivityPage);
 
 /// **This API is deprecated and will no longer work after June 30, 2027.** Use the [Search for users in an organization endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-users/#api-v2-orgs-orgid-directories-directoryid-users-search-post) instead.
 ///
@@ -1658,3 +1688,5 @@ impl<'a> GetDirectoryUsersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDirectoryUsersRequest, MultiDirectoryUserPage);

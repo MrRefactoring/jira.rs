@@ -432,6 +432,8 @@ impl<'a> SubmitOperationsWorkspacesRequest<'a> {
     }
 }
 
+await_request!(SubmitOperationsWorkspacesRequest, SubmitOperationsWorkspaces);
+
 /// Bulk delete all Operations Workspaces that match the given request.
 ///
 /// Only Connect apps that define the `jiraOperationsInfoProvider` module can access this resource.
@@ -471,6 +473,8 @@ impl<'a> DeleteWorkspacesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkspacesRequest, ());
 
 /// Retrieve the either all Operations Workspace IDs associated with the Jira site or a specific Operations Workspace ID for the given ID.
 ///
@@ -524,6 +528,8 @@ impl<'a> GetWorkspacesRequest<'a> {
     }
 }
 
+await_request!(GetWorkspacesRequest, GetWorkspaces);
+
 /// Update / insert Incident or Review data.
 ///
 /// Incidents and reviews are identified by their ID, and existing Incident and Review data for the same ID will be replaced if it exists and the updateSequenceNumber of existing data is less than the incoming data.
@@ -567,6 +573,8 @@ impl<'a> SubmitEntityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitEntityRequest, SubmitEntity);
 
 /// Bulk delete all Entties that match the given request.
 ///
@@ -627,6 +635,8 @@ impl<'a> DeleteEntityByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteEntityByPropertyRequest, ());
+
 /// Retrieve the currently stored Incident data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -664,6 +674,8 @@ impl<'a> GetIncidentByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIncidentByIdRequest, GetIncidentById);
 
 /// Delete the Incident data currently stored for the given ID.
 ///
@@ -703,6 +715,8 @@ impl<'a> DeleteIncidentByIdRequest<'a> {
     }
 }
 
+await_request!(DeleteIncidentByIdRequest, ());
+
 /// Retrieve the currently stored Review data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -741,6 +755,8 @@ impl<'a> GetReviewByIdRequest<'a> {
     }
 }
 
+await_request!(GetReviewByIdRequest, GetReviewById);
+
 /// Delete the Review data currently stored for the given ID.
 ///
 /// Deletion is performed asynchronously. The getReviewById operation can be used to confirm that data has been deleted successfully (if needed).
@@ -778,3 +794,5 @@ impl<'a> DeleteReviewByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteReviewByIdRequest, ());

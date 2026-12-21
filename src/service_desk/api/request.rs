@@ -579,6 +579,8 @@ impl<'a> GetCustomerRequestsRequest<'a> {
     }
 }
 
+await_request!(GetCustomerRequestsRequest, Page<CustomerRequest>);
+
 /// This method creates a customer request in a service desk.
 ///
 /// The JSON request must include the service desk and customer request type, as well as any fields that are required for the request type. A list of the fields required by a customer request type can be obtained using [servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/field](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-servicedesk-serviceDeskId-requesttype-requestTypeId-field-get).
@@ -628,6 +630,8 @@ impl<'a> CreateCustomerRequestRequest<'a> {
     }
 }
 
+await_request!(CreateCustomerRequestRequest, CustomerRequest);
+
 /// Validates a customer request payload without creating (persisting) a request.
 ///
 /// This endpoint runs exactly the same structural and semantic validations as [Create customer request](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-request-post) — including ProForma form validation — but performs **no mutation**: no issue is created and no side effects (attachments, comments, analytics) run.
@@ -673,6 +677,8 @@ impl<'a> ValidateCustomerRequestRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ValidateCustomerRequestRequest, RequestValidationResult);
 
 /// This method returns a customer request.
 ///
@@ -736,6 +742,8 @@ impl<'a> GetCustomerRequestByIdOrKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCustomerRequestByIdOrKeyRequest, CustomerRequest);
 
 /// This method returns all approvals on a customer request.
 ///
@@ -824,6 +832,8 @@ impl<'a> GetApprovalsRequest<'a> {
     }
 }
 
+await_request!(GetApprovalsRequest, Page<Approval>);
+
 /// This method returns an approval. Use this method to determine the status of an approval and the list of approvers.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
@@ -863,6 +873,8 @@ impl<'a> GetApprovalByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApprovalByIdRequest, Approval);
 
 /// This method enables a user to **Approve** or **Decline** an approval on a customer request. The approval is assumed to be owned by the user making the call.
 ///
@@ -916,6 +928,8 @@ impl<'a> AnswerApprovalRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AnswerApprovalRequest, Approval);
 
 /// This method returns all the attachments for a customer requests.
 ///
@@ -1006,6 +1020,8 @@ impl<'a> GetAttachmentsForRequestRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentsForRequestRequest, Page<Attachment>);
+
 /// This method creates a comment on a customer request using one or more attachment files (uploaded using [servicedeskapi/servicedesk/{serviceDeskId}/attachTemporaryFile](https://developer.atlassian.com/cloud/jira/service-desk/rest/api-group-servicedesk/#api-rest-servicedeskapi-servicedesk-servicedeskid-attachtemporaryfile-post)), with the visibility set by `public`. See
 ///
 ///  *  GET [servicedeskapi/request/{issueIdOrKey}/attachment](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-rest-servicedeskapi-request-issueidorkey-attachment-get)
@@ -1061,6 +1077,8 @@ impl<'a> CreateCommentWithAttachmentRequest<'a> {
     }
 }
 
+await_request!(CreateCommentWithAttachmentRequest, AttachmentCreateResult);
+
 /// Returns the contents of an attachment.
 ///
 /// To return a thumbnail of the attachment, use [servicedeskapi/request/{issueIdOrKey}/attachment/{attachmentId}/thumbnail](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-rest-servicedeskapi-request-issueidorkey-attachment-attachmentid-thumbnail-get).
@@ -1106,6 +1124,8 @@ impl<'a> GetAttachmentContentRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentContentRequest, bytes::Bytes);
+
 /// Returns the thumbnail of an attachment.
 ///
 /// To return the attachment contents, use [servicedeskapi/request/{issueIdOrKey}/attachment/{attachmentId}](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-rest-servicedeskapi-request-issueidorkey-attachment-attachmentid-get).
@@ -1150,6 +1170,8 @@ impl<'a> GetAttachmentThumbnailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAttachmentThumbnailRequest, bytes::Bytes);
 
 /// This method returns all comments on a customer request. No permissions error is provided if, for example, the user doesn't have access to the service desk or request, the method simply returns an empty response.
 ///
@@ -1287,6 +1309,8 @@ impl<'a> GetRequestCommentsRequest<'a> {
     }
 }
 
+await_request!(GetRequestCommentsRequest, Page<Comment>);
+
 /// This method creates a public or private (internal) comment on a customer request, with the comment visibility set by `public`. The user recorded as the author of the comment.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User has Add Comments permission.
@@ -1331,6 +1355,8 @@ impl<'a> CreateRequestCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateRequestCommentRequest, Comment);
 
 /// This method returns details of a customer request's comment.
 ///
@@ -1389,6 +1415,8 @@ impl<'a> GetRequestCommentByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestCommentByIdRequest, Comment);
 
 /// **Experimental.** This method returns the attachments referenced in a comment.
 ///
@@ -1483,6 +1511,8 @@ impl<'a> GetCommentAttachmentsRequest<'a> {
     }
 }
 
+await_request!(GetCommentAttachmentsRequest, Page<Attachment>);
+
 /// This method returns the notification subscription status of the user making the request. Use this method to determine if the user is subscribed to a customer request's notifications.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
@@ -1520,6 +1550,8 @@ impl<'a> GetSubscriptionStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSubscriptionStatusRequest, RequestNotificationSubscription);
 
 /// This method subscribes the user to receiving notifications from a customer request.
 ///
@@ -1559,6 +1591,8 @@ impl<'a> SubscribeRequest<'a> {
     }
 }
 
+await_request!(SubscribeRequest, ());
+
 /// This method unsubscribes the user from notifications from a customer request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to view the customer request.
@@ -1596,6 +1630,8 @@ impl<'a> UnsubscribeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnsubscribeRequest, ());
 
 /// This method returns a list of all the participants on a customer request.
 ///
@@ -1684,6 +1720,8 @@ impl<'a> GetRequestParticipantsRequest<'a> {
     }
 }
 
+await_request!(GetRequestParticipantsRequest, Page<User>);
+
 /// This method adds participants to a customer request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to manage participants on the customer request.
@@ -1736,6 +1774,8 @@ impl<'a> AddRequestParticipantsRequest<'a> {
     }
 }
 
+await_request!(AddRequestParticipantsRequest, Page<User>);
+
 /// This method removes participants from a customer request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to manage participants on the customer request.
@@ -1785,6 +1825,8 @@ impl<'a> RemoveRequestParticipantsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveRequestParticipantsRequest, Page<User>);
 
 /// This method returns all the SLA records on a customer request. A customer request can have zero or more SLAs. Each SLA can have recordings for zero or more "completed cycles" and zero or 1 "ongoing cycle". Each cycle includes information on when it started and stopped, and whether it breached the SLA goal.
 ///
@@ -1873,6 +1915,8 @@ impl<'a> GetSlaInformationRequest<'a> {
     }
 }
 
+await_request!(GetSlaInformationRequest, Page<SlaInformation>);
+
 /// This method returns the details for an SLA on a customer request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**:
@@ -1915,6 +1959,8 @@ impl<'a> GetSlaInformationByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSlaInformationByIdRequest, SlaInformation);
 
 /// This method returns a list of all the statuses a customer Request has achieved. A status represents the state of an issue in its workflow. An issue can have one active status only. The list returns the status history in chronological order, most recent (current) status first.
 ///
@@ -1999,6 +2045,8 @@ impl<'a> GetCustomerRequestStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCustomerRequestStatusRequest, Page<CustomerRequestStatus>);
 
 /// This method returns a list of transitions, the workflow processes that moves a customer request from one status to another, that the user can perform on a request. Use this method to provide a user with a list if the actions they can take on a customer request.
 ///
@@ -2087,6 +2135,8 @@ impl<'a> GetCustomerTransitionsRequest<'a> {
     }
 }
 
+await_request!(GetCustomerTransitionsRequest, Page<CustomerTransition>);
+
 /// This method performs a customer transition for a given request and transition. An optional comment can be included to provide a reason for the transition.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: The user must be able to view the request and have the Transition Issues permission. If a comment is passed the user must have the Add Comments permission.
@@ -2137,6 +2187,8 @@ impl<'a> PerformCustomerTransitionRequest<'a> {
     }
 }
 
+await_request!(PerformCustomerTransitionRequest, ());
+
 /// **Experimental.** This method retrieves a feedback of a request using it's `requestKey` or `requestId`
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User has view request permissions.
@@ -2176,6 +2228,8 @@ impl<'a> GetFeedbackRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFeedbackRequest, CSATFeedbackFull);
 
 /// **Experimental.** This method adds a feedback on an request using it's `requestKey` or `requestId`
 ///
@@ -2229,6 +2283,8 @@ impl<'a> PostFeedbackRequest<'a> {
     }
 }
 
+await_request!(PostFeedbackRequest, CSATFeedbackFull);
+
 /// **Experimental.** This method deletes the feedback of request using it's `requestKey` or `requestId`
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: User must be the reporter or an Atlassian Connect app.
@@ -2268,3 +2324,5 @@ impl<'a> DeleteFeedbackRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteFeedbackRequest, ());

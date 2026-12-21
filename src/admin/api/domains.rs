@@ -104,6 +104,8 @@ impl<'a> GetDomainsRequest<'a> {
     }
 }
 
+await_request!(GetDomainsRequest, DomainPage);
+
 /// Returns information about a single verified domain by ID.
 ///
 /// #### Scopes
@@ -144,3 +146,5 @@ impl<'a> GetDomainByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDomainByIdRequest, Domain);

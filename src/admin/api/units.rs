@@ -162,6 +162,8 @@ impl<'a> GetUnitsRequest<'a> {
     }
 }
 
+await_request!(GetUnitsRequest, UnitPage);
+
 /// Creates units in the given organization. This is an asynchronous operation and returns a jobId. To check the job status, follow the status link returned in links.status.
 #[derive(Clone)]
 pub struct UnitsCreateUnitRequest<'a> {
@@ -202,6 +204,8 @@ impl<'a> UnitsCreateUnitRequest<'a> {
     }
 }
 
+await_request!(UnitsCreateUnitRequest, CreateUnitResponse);
+
 /// Retrieves the current status of an async unit job. This endpoint should be used in conjunction with the Create a Unit API to ensure a unit is successfully created.
 #[derive(Clone)]
 pub struct GetJobStatusRequest<'a> {
@@ -240,6 +244,8 @@ impl<'a> GetJobStatusRequest<'a> {
     }
 }
 
+await_request!(GetJobStatusRequest, JobStatus);
+
 /// Gets the details of a unit.
 #[derive(Clone)]
 pub struct GetUnitRequest<'a> {
@@ -277,6 +283,8 @@ impl<'a> GetUnitRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUnitRequest, UnitResponse);
 
 /// Updates the details of a unit.
 #[derive(Clone)]
@@ -328,3 +336,5 @@ impl<'a> UnitsUpdateUnitRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnitsUpdateUnitRequest, UnitResponse);

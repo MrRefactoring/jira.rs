@@ -90,6 +90,8 @@ impl<'a> GetPasswordPolicyRequest<'a> {
     }
 }
 
+await_request!(GetPasswordPolicyRequest, Vec<String>);
+
 /// Returns a list of statements explaining why the password policy would disallow a proposed password for a new user.
 /// You can use this method to test the password policy validation. This could be done prior to an action
 /// where a new user and related password are created, using methods like the ones in
@@ -137,6 +139,8 @@ impl<'a> PolicyCheckCreateUserRequest<'a> {
     }
 }
 
+await_request!(PolicyCheckCreateUserRequest, Vec<String>);
+
 /// Returns a list of statements explaining why the password policy would disallow a proposed new password for a user with an existing password.
 /// You can use this method to test the password policy validation. This could be done prior to an action where the password
 /// is actually updated, using methods like ChangePassword or ResetPassword.
@@ -182,3 +186,5 @@ impl<'a> PolicyCheckUpdateUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PolicyCheckUpdateUserRequest, Vec<String>);

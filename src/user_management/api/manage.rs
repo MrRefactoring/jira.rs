@@ -78,3 +78,5 @@ impl<'a> GetManagementPermissionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetManagementPermissionsRequest, GetManagementPermissions);

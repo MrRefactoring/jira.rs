@@ -56,6 +56,8 @@ impl<'a> GetServiceDeskByIdRequest<'a> {
     }
 }
 
+await_request!(GetServiceDeskByIdRequest, ServiceDesk);
+
 /// Returns all service projects in the Jira Service Management application with the option to include archived service projects.
 #[derive(Clone)]
 pub struct GetServiceDesksRequest<'a> {
@@ -147,3 +149,5 @@ impl<'a> GetServiceDesksRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetServiceDesksRequest, Page<ServiceDesk>);

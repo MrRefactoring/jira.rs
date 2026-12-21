@@ -70,6 +70,8 @@ impl<'a> CheckIndexIntegrityRequest<'a> {
     }
 }
 
+await_request!(CheckIndexIntegrityRequest, IndexIntegrityOut);
+
 /// Get the path to the current Assets Index.
 #[derive(Clone)]
 pub struct GetIndexPathRequest<'a> {
@@ -100,6 +102,8 @@ impl<'a> GetIndexPathRequest<'a> {
     }
 }
 
+await_request!(GetIndexPathRequest, IndexPath);
+
 /// Persist the current Assets Index to a file on disk.
 #[derive(Clone)]
 pub struct PersistIndexToFileRequest<'a> {
@@ -129,6 +133,8 @@ impl<'a> PersistIndexToFileRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PersistIndexToFileRequest, IndexPersistResponse);
 
 /// Start an asynchronous reindex of the Assets Index for the current node.
 #[derive(Clone)]
@@ -161,6 +167,8 @@ impl<'a> StartReindexCurrentNodeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StartReindexCurrentNodeRequest, ProgressOut);
 
 /// Start an asynchronous reindex of the Assets Index for the entire cluster.
 #[derive(Clone)]
@@ -206,3 +214,5 @@ impl<'a> StartReindexInsightRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StartReindexInsightRequest, ProgressOut);

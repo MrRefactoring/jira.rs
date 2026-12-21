@@ -268,6 +268,8 @@ impl<'a> CreateIssueRequest<'a> {
     }
 }
 
+await_request!(CreateIssueRequest, CreatedIssue);
+
 /// Archives a list of issues.
 #[derive(Clone)]
 pub struct ArchiveIssuesRequest<'a> {
@@ -323,6 +325,8 @@ impl<'a> ArchiveIssuesRequest<'a> {
     }
 }
 
+await_request!(ArchiveIssuesRequest, serde_json::Value);
+
 /// Creates issues or sub-tasks from a JSON representation. Creates many issues in one bulk operation.
 /// Creating a sub-task is similar to creating a regular issue. More details can be found in createIssue section.
 #[derive(Clone)]
@@ -356,6 +360,8 @@ impl<'a> CreateIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssuesRequest, CreatedIssues);
 
 /// Returns the metadata for issue types used for creating issues. Data will not be returned if the user does not have permission to create issues in that project.
 #[derive(Clone)]
@@ -437,6 +443,8 @@ impl<'a> GetCreateIssueMetaIssueTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCreateIssueMetaIssueTypesRequest, Page<CreateMetaIssueType>);
 
 /// Returns the metadata for issue types used for creating issues. Data will not be returned if the user does not have permission to create issues in that project.
 #[derive(Clone)]
@@ -531,6 +539,8 @@ impl<'a> GetCreateIssueMetaIssueTypeIdRequest<'a> {
     }
 }
 
+await_request!(GetCreateIssueMetaIssueTypeIdRequest, Page<FieldMeta>);
+
 /// Create reciprocal remote issue link from a JSON representation. Jira will create two issue links, source -> target and target -> source.
 ///
 /// Available since Jira Data Center 10.7.
@@ -582,6 +592,8 @@ impl<'a> CreateReciprocalRemoteIssueLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateReciprocalRemoteIssueLinkRequest, RemoteReciprocalIssueLinkCreateResponse);
 
 /// Returns a full representation of the issue for the given issue key.
 /// An issue JSON consists of the issue key, a collection of fields,
@@ -720,6 +732,8 @@ impl<'a> IssuesGetIssueRequest<'a> {
     }
 }
 
+await_request!(IssuesGetIssueRequest, Issue);
+
 /// Edits an issue from a JSON representation. The issue can either be updated by setting explicit the field value(s) or by using an operation to change the field value.
 #[derive(Clone)]
 pub struct EditIssueRequest<'a> {
@@ -773,6 +787,8 @@ impl<'a> EditIssueRequest<'a> {
     }
 }
 
+await_request!(EditIssueRequest, ());
+
 /// Deletes an issue. If the issue has subtasks you must set the parameter deleteSubtasks=true to delete the issue. You cannot delete an issue without its subtasks also being deleted.
 #[derive(Clone)]
 pub struct DeleteIssueRequest<'a> {
@@ -818,6 +834,8 @@ impl<'a> DeleteIssueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueRequest, ());
 
 /// Archives an issue.
 #[derive(Clone)]
@@ -865,6 +883,8 @@ impl<'a> ArchiveIssueRequest<'a> {
     }
 }
 
+await_request!(ArchiveIssueRequest, ());
+
 /// Assign an issue to a user.
 #[derive(Clone)]
 pub struct AssignIssueRequest<'a> {
@@ -900,6 +920,8 @@ impl<'a> AssignIssueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssignIssueRequest, ());
 
 /// Pins a comment to the top of the comment list.
 #[derive(Clone)]
@@ -947,6 +969,8 @@ impl<'a> SetPinCommentRequest<'a> {
     }
 }
 
+await_request!(SetPinCommentRequest, ());
+
 /// Returns the meta data for editing an issue. The fields in the editmeta correspond to the fields in the edit screen for the issue. Fields not in the screen will not be in the editmeta.
 #[derive(Clone)]
 pub struct GetEditIssueMetaRequest<'a> {
@@ -979,6 +1003,8 @@ impl<'a> GetEditIssueMetaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEditIssueMetaRequest, IssueUpdateMetadata);
 
 /// Sends a notification (email) to the list or recipients defined in the request.
 #[derive(Clone)]
@@ -1016,6 +1042,8 @@ impl<'a> NotifyRequest<'a> {
     }
 }
 
+await_request!(NotifyRequest, ());
+
 /// Returns all pinned to the issue comments.
 #[derive(Clone)]
 pub struct GetPinnedCommentsRequest<'a> {
@@ -1048,6 +1076,8 @@ impl<'a> GetPinnedCommentsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPinnedCommentsRequest, Vec<PinnedCommentJson>);
 
 /// Restores an archived issue.
 #[derive(Clone)]
@@ -1095,6 +1125,8 @@ impl<'a> RestoreIssueRequest<'a> {
     }
 }
 
+await_request!(RestoreIssueRequest, ());
+
 /// Returns an issue's subtask list
 #[derive(Clone)]
 pub struct GetSubTasksRequest<'a> {
@@ -1128,6 +1160,8 @@ impl<'a> GetSubTasksRequest<'a> {
     }
 }
 
+await_request!(GetSubTasksRequest, Vec<IssueRefJson>);
+
 /// Checks if a subtask can be moved
 #[derive(Clone)]
 pub struct CanMoveSubTaskRequest<'a> {
@@ -1160,6 +1194,8 @@ impl<'a> CanMoveSubTaskRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CanMoveSubTaskRequest, bool);
 
 /// Reorders an issue's subtasks by moving the subtask at index 'from' to index 'to'.
 #[derive(Clone)]
@@ -1205,6 +1241,8 @@ impl<'a> MoveSubTasksRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveSubTasksRequest, ());
 
 /// Get a list of the transitions possible for this issue by the current user, along with fields that are required and their types.
 /// Fields will only be returned if `expand=transitions.fields`.
@@ -1255,6 +1293,8 @@ impl<'a> GetTransitionsRequest<'a> {
     }
 }
 
+await_request!(GetTransitionsRequest, Transitions);
+
 /// Perform a transition on an issue.
 /// When performing the transition you can update or set other issue fields.
 /// The fields that can be set on transition, in either the fields parameter or the update parameter can be determined using the /rest/api/2/issue/{issueIdOrKey}/transitions?expand=transitions.fields resource.
@@ -1299,3 +1339,5 @@ impl<'a> DoTransitionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DoTransitionRequest, ());

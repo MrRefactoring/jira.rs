@@ -274,6 +274,8 @@ impl<'a> GetAllBoardsRequest<'a> {
     }
 }
 
+await_request!(GetAllBoardsRequest, Page<Board>);
+
 /// Creates a new board. Board name, type and filter Id is required.
 /// - name - Must be less than 255 characters.
 /// - type - Valid values: scrum, kanban
@@ -318,6 +320,8 @@ impl<'a> CreateBoardRequest<'a> {
     }
 }
 
+await_request!(CreateBoardRequest, Board);
+
 /// Returns a single board, for a given board Id.
 #[derive(Clone)]
 pub struct GetBoardRequest<'a> {
@@ -351,6 +355,8 @@ impl<'a> GetBoardRequest<'a> {
     }
 }
 
+await_request!(GetBoardRequest, Board);
+
 /// Deletes the board.
 #[derive(Clone)]
 pub struct DeleteBoardRequest<'a> {
@@ -383,6 +389,8 @@ impl<'a> DeleteBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteBoardRequest, ());
 
 /// Returns all issues from a board's backlog, for a given board Id.
 #[derive(Clone)]
@@ -523,6 +531,8 @@ impl<'a> GetIssuesForBacklogRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForBacklogRequest, SearchResults);
+
 /// Get the board configuration.
 /// The response contains the following fields:
 /// - id - Id of the board.
@@ -570,6 +580,8 @@ impl<'a> BoardGetConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(BoardGetConfigurationRequest, GetConfiguration);
 
 /// Returns all epics from the board, for the given board Id. This only includes epics that the user has permission to view. Note, if the user does not have permission to view the board, no epics will be returned at all.
 #[derive(Clone)]
@@ -661,6 +673,8 @@ impl<'a> GetEpicsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEpicsRequest, Page<Epic>);
 
 /// Returns all issues that do not belong to any epic on a board, for a given board Id.
 #[derive(Clone)]
@@ -800,6 +814,8 @@ impl<'a> GetIssuesWithoutEpicForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuesWithoutEpicForBoardRequest, SearchResults);
 
 /// Returns all issues that belong to an epic on the board, for the given epic Id and the board Id.
 #[derive(Clone)]
@@ -942,6 +958,8 @@ impl<'a> GetBoardIssuesForEpicRequest<'a> {
     }
 }
 
+await_request!(GetBoardIssuesForEpicRequest, SearchResults);
+
 /// Returns all issues from a board, for a given board Id. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
 pub struct GetIssuesForBoardRequest<'a> {
@@ -1081,6 +1099,8 @@ impl<'a> GetIssuesForBoardRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForBoardRequest, SearchResults);
+
 /// Returns all projects that are associated with the board, for the given board Id. A project is associated with a board only if the board filter explicitly filters issues by the project and guaranties that all issues will come for one of those projects e.g. board's filter with "project in (PR-1, PR-1) OR reporter = admin" jql Projects are returned only if user can browse all projects that are associated with the board. Note, if the user does not have permission to view the board, no projects will be returned at all. Returned projects are ordered by the name.
 #[derive(Clone)]
 pub struct GetProjectsRequest<'a> {
@@ -1159,6 +1179,8 @@ impl<'a> GetProjectsRequest<'a> {
     }
 }
 
+await_request!(GetProjectsRequest, Page<ProjectJson>);
+
 /// Returns the keys of all properties for the board identified by the id. The user who retrieves the property keys is required to have permissions to view the board.
 #[derive(Clone)]
 pub struct GetBoardPropertyKeysRequest<'a> {
@@ -1191,6 +1213,8 @@ impl<'a> GetBoardPropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBoardPropertyKeysRequest, PropertyKeys);
 
 /// Returns the value of the property with a given key from the board identified by the provided id. The user who retrieves the property is required to have permissions to view the board.
 #[derive(Clone)]
@@ -1229,6 +1253,8 @@ impl<'a> GetBoardPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBoardPropertyRequest, EntityProperty);
 
 /// Sets the value of the specified board's property. You can use this resource to store a custom data against the board identified by the id. The user who stores the data is required to have permissions to modify the board.
 #[derive(Clone)]
@@ -1276,6 +1302,8 @@ impl<'a> SetBoardPropertyRequest<'a> {
     }
 }
 
+await_request!(SetBoardPropertyRequest, Option<PropertyKeys>);
+
 /// Removes the property from the board identified by the id. Ths user removing the property is required to have permissions to modify the board.
 #[derive(Clone)]
 pub struct DeleteBoardPropertyRequest<'a> {
@@ -1314,6 +1342,8 @@ impl<'a> DeleteBoardPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteBoardPropertyRequest, ());
+
 /// Returns the value of the setting for refined velocity chart
 #[derive(Clone)]
 pub struct GetRefinedVelocityRequest<'a> {
@@ -1346,6 +1376,8 @@ impl<'a> GetRefinedVelocityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRefinedVelocityRequest, BooleanSetting);
 
 /// Sets the value of the specified board's refined velocity setting.
 #[derive(Clone)]
@@ -1387,6 +1419,8 @@ impl<'a> SetRefinedVelocityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetRefinedVelocityRequest, ());
 
 /// Returns all sprints from a board, for a given board Id. This only includes sprints that the user has permission to view.
 #[derive(Clone)]
@@ -1478,6 +1512,8 @@ impl<'a> GetAllSprintsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllSprintsRequest, Page<Sprint>);
 
 /// Get all issues you have access to that belong to the sprint from the board. Issue returned from this resource contains additional fields like: sprint, closedSprints, flagged and epic. Issues are returned ordered by rank. JQL order has higher priority than default rank.
 #[derive(Clone)]
@@ -1620,6 +1656,8 @@ impl<'a> GetBoardIssuesForSprintRequest<'a> {
     }
 }
 
+await_request!(GetBoardIssuesForSprintRequest, SearchResults);
+
 /// Returns all versions from a board, for a given board Id. This only includes versions that the user has permission to view. Note, if the user does not have permission to view the board, no versions will be returned at all. Returned versions are ordered by the name of the project from which they belong and then by sequence defined by user.
 #[derive(Clone)]
 pub struct GetAllVersionsRequest<'a> {
@@ -1710,3 +1748,5 @@ impl<'a> GetAllVersionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllVersionsRequest, Page<AgileVersion>);

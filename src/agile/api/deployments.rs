@@ -321,6 +321,8 @@ impl<'a> SubmitDeploymentsRequest<'a> {
     }
 }
 
+await_request!(SubmitDeploymentsRequest, SubmitDeployments);
+
 /// Bulk delete all deployments that match the given request.
 ///
 /// One or more query params must be supplied to specify the Properties to delete by. Optional param `_updateSequenceNumber` is no longer supported.
@@ -377,6 +379,8 @@ impl<'a> DeleteDeploymentsByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteDeploymentsByPropertyRequest, ());
+
 /// Retrieve the currently stored deployment data for the given `pipelineId`, `environmentId` and `deploymentSequenceNumber` combination.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -428,6 +432,8 @@ impl<'a> GetDeploymentByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDeploymentByKeyRequest, GetDeploymentByKey);
 
 /// Delete the currently stored deployment data for the given `pipelineId`, `environmentId` and `deploymentSequenceNumber` combination.
 ///
@@ -481,6 +487,8 @@ impl<'a> DeleteDeploymentByKeyRequest<'a> {
     }
 }
 
+await_request!(DeleteDeploymentByKeyRequest, ());
+
 /// Retrieve the  Deployment gating status for the given `pipelineId + environmentId + deploymentSequenceNumber` combination.
 /// Only apps that define the `jiraDeploymentInfoProvider` module can access this resource. This resource requires the 'READ' scope.
 #[derive(Clone)]
@@ -531,3 +539,5 @@ impl<'a> GetDeploymentGatingStatusByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDeploymentGatingStatusByKeyRequest, GetDeploymentGatingStatusByKey);

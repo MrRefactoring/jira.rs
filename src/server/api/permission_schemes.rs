@@ -135,6 +135,8 @@ impl<'a> GetAllPermissionSchemesRequest<'a> {
     }
 }
 
+await_request!(GetAllPermissionSchemesRequest, PermissionSchemes);
+
 /// Create a new permission scheme. This method can create schemes with a defined permission set, or without.
 #[derive(Clone)]
 pub struct CreatePermissionSchemeRequest<'a> {
@@ -181,6 +183,8 @@ impl<'a> CreatePermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(CreatePermissionSchemeRequest, PermissionScheme);
+
 /// **Experimental.** Returns the attribute for a permission scheme specified by permission scheme id and attribute key.
 #[derive(Clone)]
 pub struct GetSchemeAttributeRequest<'a> {
@@ -218,6 +222,8 @@ impl<'a> GetSchemeAttributeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSchemeAttributeRequest, PermissionSchemeAttribute);
 
 /// **Experimental.** Updates or inserts the attribute for a permission scheme specified by permission scheme id. The attribute consists of the key and the value. The value will be converted to Boolean using Boolean#valueOf.
 #[derive(Clone)]
@@ -269,6 +275,8 @@ impl<'a> SetSchemeAttributeRequest<'a> {
     }
 }
 
+await_request!(SetSchemeAttributeRequest, ());
+
 /// Returns a permission scheme identified by the given id.
 #[derive(Clone)]
 pub struct GetPermissionSchemeRequest<'a> {
@@ -314,6 +322,8 @@ impl<'a> GetPermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPermissionSchemeRequest, PermissionScheme);
 
 /// Updates a permission scheme. If the permissions list is present then it will be set in the permission scheme, which basically means it will overwrite any permission grants that existed in the permission scheme. Sending an empty list will remove all permission grants from the permission scheme. To update just the name and description, do not send permissions list at all. To add or remove a single permission grant instead of updating the whole list at once use the {schemeId}/permission/ resource.
 #[derive(Clone)]
@@ -364,6 +374,8 @@ impl<'a> UpdatePermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdatePermissionSchemeRequest, PermissionScheme);
+
 /// Deletes a permission scheme identified by the given id.
 #[derive(Clone)]
 pub struct DeletePermissionSchemeRequest<'a> {
@@ -396,6 +408,8 @@ impl<'a> DeletePermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePermissionSchemeRequest, ());
 
 /// Returns all permission grants of the given permission scheme.
 #[derive(Clone)]
@@ -442,6 +456,8 @@ impl<'a> GetPermissionSchemeGrantsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPermissionSchemeGrantsRequest, PermissionGrants);
 
 /// Creates a permission grant in a permission scheme.
 #[derive(Clone)]
@@ -492,6 +508,8 @@ impl<'a> CreatePermissionGrantRequest<'a> {
     }
 }
 
+await_request!(CreatePermissionGrantRequest, PermissionGrant);
+
 /// Returns a permission grant identified by the given id.
 #[derive(Clone)]
 pub struct GetPermissionSchemeGrantRequest<'a> {
@@ -539,6 +557,8 @@ impl<'a> GetPermissionSchemeGrantRequest<'a> {
     }
 }
 
+await_request!(GetPermissionSchemeGrantRequest, PermissionGrant);
+
 /// Deletes a permission grant from a permission scheme.
 #[derive(Clone)]
 pub struct DeletePermissionSchemeEntityRequest<'a> {
@@ -572,3 +592,5 @@ impl<'a> DeletePermissionSchemeEntityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePermissionSchemeEntityRequest, ());

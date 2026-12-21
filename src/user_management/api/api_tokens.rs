@@ -56,6 +56,8 @@ impl<'a> GetApiTokensRequest<'a> {
     }
 }
 
+await_request!(GetApiTokensRequest, Vec<ApiTokenModel>);
+
 /// Deletes a specifid API token by ID.
 #[derive(Clone)]
 pub struct DeleteApiTokenRequest<'a> {
@@ -93,3 +95,5 @@ impl<'a> DeleteApiTokenRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteApiTokenRequest, ());

@@ -271,6 +271,8 @@ impl<'a> SubmitComponentsRequest<'a> {
     }
 }
 
+await_request!(SubmitComponentsRequest, SubmitComponents);
+
 /// Bulk delete all Components that match the given request.
 ///
 /// One or more query params must be supplied to specify Properties to delete by.
@@ -330,6 +332,8 @@ impl<'a> DeleteComponentsByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteComponentsByPropertyRequest, ());
+
 /// Retrieve the currently stored Component data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -371,6 +375,8 @@ impl<'a> GetComponentByIdRequest<'a> {
     }
 }
 
+await_request!(GetComponentByIdRequest, GetComponentById);
+
 /// Delete the Component data currently stored for the given ID.
 ///
 /// Deletion is performed asynchronously. The getComponentById operation can be used to confirm that data has been deleted successfully (if needed).
@@ -411,3 +417,5 @@ impl<'a> DeleteComponentByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteComponentByIdRequest, ());

@@ -83,6 +83,8 @@ impl<'a> CreateGroupRequest<'a> {
     }
 }
 
+await_request!(CreateGroupRequest, Group);
+
 /// Deletes a group by given group parameter
 #[derive(Clone)]
 pub struct RemoveGroupRequest<'a> {
@@ -127,6 +129,8 @@ impl<'a> RemoveGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveGroupRequest, ());
 
 /// Returns a paginated list of users who are members of the specified group and its subgroups
 #[derive(Clone)]
@@ -225,6 +229,8 @@ impl<'a> GetUsersFromGroupRequest<'a> {
     }
 }
 
+await_request!(GetUsersFromGroupRequest, GetUsersFromGroup);
+
 /// Adds given user to a group
 #[derive(Clone)]
 pub struct AddUserToGroupRequest<'a> {
@@ -265,6 +271,8 @@ impl<'a> AddUserToGroupRequest<'a> {
     }
 }
 
+await_request!(AddUserToGroupRequest, Group);
+
 /// Removes given user from a group
 #[derive(Clone)]
 pub struct RemoveUserFromGroupRequest<'a> {
@@ -300,6 +308,8 @@ impl<'a> RemoveUserFromGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveUserFromGroupRequest, ());
 
 /// Returns groups with substrings matching a given query
 #[derive(Clone)]
@@ -382,3 +392,5 @@ impl<'a> FindGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindGroupsRequest, FoundGroups);

@@ -100,6 +100,8 @@ impl<'a> RemoveIssuesFromEpicRequest<'a> {
     }
 }
 
+await_request!(RemoveIssuesFromEpicRequest, ());
+
 /// Returns all issues that do not belong to any epic. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a Team Managed project, do not use this operation. Instead, search for issues that don't belong to an epic by using the [Search for issues using JQL enhanced search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/#api-rest-api-3-search-jql-get) operation in the Jira platform REST API. Build your JQL query using the `parent is empty` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
 #[derive(Clone)]
 pub struct GetIssuesWithoutEpicRequest<'a> {
@@ -250,6 +252,8 @@ impl<'a> GetIssuesWithoutEpicRequest<'a> {
     }
 }
 
+await_request!(GetIssuesWithoutEpicRequest, SoftwareIssueResults);
+
 /// Returns the epic for a given epic ID. This epic will only be returned if the user has permission to view it. **Note:** This operation does not work for epics in next-gen projects.
 #[derive(Clone)]
 pub struct GetEpicRequest<'a> {
@@ -282,6 +286,8 @@ impl<'a> GetEpicRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEpicRequest, Epic);
 
 /// Performs a partial update of the epic. A partial update means that fields not present in the request JSON will not be updated. Valid values for color are `color_1` to `color_9`. **Note:** This operation does not work for epics in next-gen projects.
 #[derive(Clone)]
@@ -323,6 +329,8 @@ impl<'a> PartiallyUpdateEpicRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PartiallyUpdateEpicRequest, Epic);
 
 /// Moves issues to an epic, for a given epic id. Issues can be only in a single epic at the same time. That means that already assigned issues to an epic, will not be assigned to the previous epic anymore. The user needs to have the edit issue permission for all issue they want to move and to the epic. The maximum number of issues that can be moved in one operation is 50. **Note:** This operation does not work for epics in next-gen projects.
 #[derive(Clone)]
@@ -372,6 +380,8 @@ impl<'a> MoveIssuesToEpicRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveIssuesToEpicRequest, ());
 
 /// Returns all issues that belong to the epic, for the given epic ID. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank. **Note:** If you are querying a Team Managed project, do not use this operation. Instead, search for issues that belong to an epic by using the [Search for issues using JQL enhanced search](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-search/#api-rest-api-3-search-jql-get) operation in the Jira platform REST API. Build your JQL query using the `parent` clause. For more information on the `parent` JQL field, see [Advanced searching](https://confluence.atlassian.com/x/dAiiLQ#Advancedsearching-fieldsreference-Parent).
 #[derive(Clone)]
@@ -527,6 +537,8 @@ impl<'a> GetIssuesForEpicRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForEpicRequest, SoftwareIssueResults);
+
 /// Moves (ranks) an epic before or after a given epic.
 ///
 /// If rankCustomFieldId is not defined, the default rank field will be used.
@@ -575,3 +587,5 @@ impl<'a> RankEpicsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RankEpicsRequest, ());

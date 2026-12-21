@@ -134,6 +134,8 @@ impl<'a> GetUserRequest<'a> {
     }
 }
 
+await_request!(GetUserRequest, ScimUser);
+
 /// Update the directory-based user information using the user attributes associated with their `userId`. User information  is replaced attribute-by-attribute, with the exception of immutable and read-only  attributes. Existing values of unspecified attributes are cleaned.
 #[derive(Clone)]
 pub struct ReplaceUserRequest<'a> {
@@ -218,6 +220,8 @@ impl<'a> ReplaceUserRequest<'a> {
     }
 }
 
+await_request!(ReplaceUserRequest, ScimUser);
+
 /// Deleting a user via the SCIM APIs will unlink the user from your identity provider and deactivate the user within Atlassian if they are managed by your organization.
 ///
 /// The deleted user is not available for future requests until created with a new `userId`. If the user is deactivated they can be activated again via [Atlassian Administration](https://admin.atlassian.com/).
@@ -259,6 +263,8 @@ impl<'a> DeleteUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteUserRequest, ());
 
 /// Updates a user's information in the directory based on their `userId` via `PATCH`. Refer to  [Service Provider Configuration APIs](https://developer.atlassian.com/cloud/admin/user-provisioning/rest/api-group-service-provider-configuration/#api-group-service-provider-configuration) for details on supported operations.
 #[derive(Clone)]
@@ -343,6 +349,8 @@ impl<'a> PatchUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PatchUserRequest, ScimUser);
 
 /// Get users from the specified directory. Filtering is supported with a single exact match  (`eq`) against the `userName` and `externalId` attributes.
 ///
@@ -479,6 +487,8 @@ impl<'a> GetUsersRequest<'a> {
     }
 }
 
+await_request!(GetUsersRequest, ScimUserListResponse);
+
 /// Creates a user in the directory.
 /// **Note:** An attempt to create an existing user will fail with a 409 (Conflict) error.
 ///
@@ -550,3 +560,5 @@ impl<'a> CreateUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateUserRequest, ScimUser);

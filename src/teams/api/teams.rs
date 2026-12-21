@@ -153,6 +153,8 @@ impl<'a> QueryTeamsRequest<'a> {
     }
 }
 
+await_request!(QueryTeamsRequest, TeamPaginationResult);
+
 /// Creates a team, and adds the requesting user as the initial member.
 #[derive(Clone)]
 pub struct CreateTeamRequest<'a> {
@@ -197,6 +199,8 @@ impl<'a> CreateTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateTeamRequest, TeamResponseWithMembers);
 
 #[derive(Clone)]
 pub struct ArchiveTeamsRequest<'a> {
@@ -245,6 +249,8 @@ impl<'a> ArchiveTeamsRequest<'a> {
     }
 }
 
+await_request!(ArchiveTeamsRequest, BulkOperationResponse);
+
 #[derive(Clone)]
 pub struct UnarchiveTeamsRequest<'a> {
     client: &'a crate::core::Client,
@@ -291,6 +297,8 @@ impl<'a> UnarchiveTeamsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnarchiveTeamsRequest, BulkOperationResponse);
 
 #[derive(Clone)]
 pub struct GetTeamRequest<'a> {
@@ -342,6 +350,8 @@ impl<'a> GetTeamRequest<'a> {
     }
 }
 
+await_request!(GetTeamRequest, TeamResponse);
+
 #[derive(Clone)]
 pub struct DeleteTeamRequest<'a> {
     client: &'a crate::core::Client,
@@ -378,6 +388,8 @@ impl<'a> DeleteTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteTeamRequest, ());
 
 /// This will only update the fields that get passed in and leave the rest as unmodified.
 #[derive(Clone)]
@@ -430,6 +442,8 @@ impl<'a> UpdateTeamRequest<'a> {
     }
 }
 
+await_request!(UpdateTeamRequest, TeamResponse);
+
 #[derive(Clone)]
 pub struct RestoreTeamRequest<'a> {
     client: &'a crate::core::Client,
@@ -466,6 +480,8 @@ impl<'a> RestoreTeamRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RestoreTeamRequest, ());
 
 /// This updates the cover photo of the team. The cover photo must be a valid image file.
 #[derive(Clone)]
@@ -517,3 +533,5 @@ impl<'a> UploadAndSetTeamCoverPhotoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UploadAndSetTeamCoverPhotoRequest, ());

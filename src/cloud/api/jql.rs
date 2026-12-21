@@ -211,6 +211,8 @@ impl<'a> GetAuditEntriesRequest<'a> {
     }
 }
 
+await_request!(GetAuditEntriesRequest, AuditPage);
+
 /// Returns reference data for JQL searches. This is a downloadable version of the documentation provided in [Advanced searching - fields reference](https://confluence.atlassian.com/x/gwORLQ) and [Advanced searching - functions reference](https://confluence.atlassian.com/x/hgORLQ), along with a list of JQL-reserved words. Use this information to assist with the programmatic creation of JQL queries or the validation of queries built in a custom query builder.
 ///
 /// To filter visible field details by project or collapse non-unique fields by field type then [Get field reference data (POST)](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-jql/#api-rest-api-3-jql-autocompletedata-post) can be used.
@@ -246,6 +248,8 @@ impl<'a> GetAutoCompleteRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAutoCompleteRequest, JQLReferenceData);
 
 /// Returns reference data for JQL searches. This is a downloadable version of the documentation provided in [Advanced searching - fields reference](https://confluence.atlassian.com/x/gwORLQ) and [Advanced searching - functions reference](https://confluence.atlassian.com/x/hgORLQ), along with a list of JQL-reserved words. Use this information to assist with the programmatic creation of JQL queries or the validation of queries built in a custom query builder.
 ///
@@ -290,6 +294,8 @@ impl<'a> GetAutoCompletePostRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAutoCompletePostRequest, JQLReferenceData);
 
 /// Returns the JQL search auto complete suggestions for a field.
 ///
@@ -406,6 +412,8 @@ impl<'a> GetFieldAutoCompleteForQueryStringRequest<'a> {
     }
 }
 
+await_request!(GetFieldAutoCompleteForQueryStringRequest, AutoCompleteSuggestions);
+
 /// Parses and validates JQL queries.
 ///
 /// Validation is performed in context of the current user.
@@ -456,6 +464,8 @@ impl<'a> ParseJqlQueriesRequest<'a> {
     }
 }
 
+await_request!(ParseJqlQueriesRequest, ParsedJqlQueries);
+
 /// Converts one or more JQL queries with user identifiers (username or user key) to equivalent JQL queries with account IDs.
 ///
 /// You may wish to use this operation if your system stores JQL queries and you want to make them GDPR-compliant. For more information about GDPR-related changes, see the [migration guide](https://developer.atlassian.com/cloud/jira/platform/deprecation-notice-user-privacy-api-migration-guide/).
@@ -500,6 +510,8 @@ impl<'a> MigrateQueriesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MigrateQueriesRequest, ConvertedJQLQueries);
 
 /// **Experimental.** Sanitizes one or more JQL queries by converting readable details into IDs where a user doesn't have permission to view the entity.
 ///
@@ -546,3 +558,5 @@ impl<'a> SanitiseJqlQueriesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SanitiseJqlQueriesRequest, SanitizedJqlQueries);

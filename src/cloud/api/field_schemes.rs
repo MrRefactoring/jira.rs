@@ -278,6 +278,8 @@ impl<'a> GetFieldAssociationSchemesRequest<'a> {
     }
 }
 
+await_request!(GetFieldAssociationSchemesRequest, Page<GetFieldAssociationSchemeResponse>);
+
 /// **Experimental.** Endpoint for creating a new field association scheme.
 ///
 /// A new scheme is **not** copied from, or based on, any existing field association scheme. Instead, it is initialised with a minimal default set of critical fields sourced from the instance's own *system* and *product* fields (the fields returned by the product's field API), rather than from a scheme you specify.
@@ -325,6 +327,8 @@ impl<'a> FieldSchemesCreateFieldAssociationSchemeRequest<'a> {
     }
 }
 
+await_request!(FieldSchemesCreateFieldAssociationSchemeRequest, CreateFieldAssociationSchemeResponse);
+
 /// **Experimental.** Update fields associated with field association schemes.
 ///
 /// **Request body limits:** a single request can update associations for at most **100 fields** (the top-level field ID keys of the request body), and each field association item may reference at most 50 field schemes. Exceeding a limit returns a 400 response with an error such as "The fieldIds must contain no more than 100 items."
@@ -364,6 +368,8 @@ impl<'a> UpdateFieldsAssociatedWithSchemesRequest<'a> {
     }
 }
 
+await_request!(UpdateFieldsAssociatedWithSchemesRequest, Option<FieldSchemeToFieldsResponse>);
+
 /// **Experimental.** Remove fields associated with field association schemes.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -400,6 +406,8 @@ impl<'a> RemoveFieldsAssociatedWithSchemesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveFieldsAssociatedWithSchemesRequest, Option<MinimalFieldSchemeToFieldsResponse>);
 
 /// **Experimental.** Update field association item parameters in field association schemes.
 ///
@@ -440,6 +448,8 @@ impl<'a> UpdateFieldAssociationSchemeItemParametersRequest<'a> {
     }
 }
 
+await_request!(UpdateFieldAssociationSchemeItemParametersRequest, Option<UpdateFieldSchemeParametersResponse>);
+
 /// **Experimental.** Remove field association parameters overrides for work types.
 ///
 /// **Request body limits:** a single request can remove at most **100 parameters**. The number of removals is counted as the sum, across every removal entry, of the number of work types multiplied by the number of parameter names in that entry. Exceeding this limit returns a 400 response with the error "Request exceeds maximum number of parameters that can be removed 100".
@@ -478,6 +488,8 @@ impl<'a> RemoveFieldAssociationSchemeItemParametersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveFieldAssociationSchemeItemParametersRequest, Option<RemoveFieldParametersResult>);
 
 /// **Experimental.** Get projects with field association schemes. This will be a temporary API but useful when transitioning from the legacy field configuration APIs to the new ones.
 ///
@@ -563,6 +575,8 @@ impl<'a> GetProjectsWithFieldSchemesRequest<'a> {
     }
 }
 
+await_request!(GetProjectsWithFieldSchemesRequest, Page<GetProjectsWithFieldSchemesResponse>);
+
 /// **Experimental.** Associate projects to field association schemes.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -600,6 +614,8 @@ impl<'a> AssociateProjectsToFieldAssociationSchemesRequest<'a> {
     }
 }
 
+await_request!(AssociateProjectsToFieldAssociationSchemesRequest, Option<FieldSchemeToProjectsResponse>);
+
 /// **Experimental.** Endpoint for fetching a field association scheme by its ID
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -634,6 +650,8 @@ impl<'a> GetFieldAssociationSchemeByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFieldAssociationSchemeByIdRequest, GetFieldAssociationSchemeByIdResponse);
 
 /// **Experimental.** Endpoint for updating an existing field association scheme.
 ///
@@ -682,6 +700,8 @@ impl<'a> FieldSchemesUpdateFieldAssociationSchemeRequest<'a> {
     }
 }
 
+await_request!(FieldSchemesUpdateFieldAssociationSchemeRequest, UpdateFieldAssociationSchemeResponse);
+
 /// **Experimental.** Delete a specified field association scheme
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -716,6 +736,8 @@ impl<'a> DeleteFieldAssociationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteFieldAssociationSchemeRequest, DeleteFieldAssociationSchemeResponse);
 
 /// **Experimental.** Endpoint for cloning an existing field association scheme into a new one.
 ///
@@ -763,6 +785,8 @@ impl<'a> CloneFieldAssociationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CloneFieldAssociationSchemeRequest, CreateFieldAssociationSchemeResponse);
 
 /// **Experimental.** Search for fields belonging to a given field association scheme.
 ///
@@ -859,6 +883,8 @@ impl<'a> SearchFieldAssociationSchemeFieldsRequest<'a> {
     }
 }
 
+await_request!(SearchFieldAssociationSchemeFieldsRequest, Page<FieldAssociationSchemeFieldSearchResult>);
+
 /// **Experimental.** Retrieve field association parameters on a field association scheme
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -898,6 +924,8 @@ impl<'a> GetFieldAssociationSchemeItemParametersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFieldAssociationSchemeItemParametersRequest, GetFieldAssociationParametersResponse);
 
 /// **Experimental.** REST Endpoint for searching for projects belonging to a given field association scheme
 ///
@@ -1005,3 +1033,5 @@ impl<'a> SearchFieldAssociationSchemeProjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SearchFieldAssociationSchemeProjectsRequest, Page<FieldAssociationSchemeProjectSearchResult>);

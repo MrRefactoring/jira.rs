@@ -155,6 +155,8 @@ impl<'a> GetWebhooksRequest<'a> {
     }
 }
 
+await_request!(GetWebhooksRequest, Vec<Webhook>);
+
 /// Registers a webhook. Requires administrator permission.
 #[derive(Clone)]
 pub struct CreateWebhookRequest<'a> {
@@ -192,6 +194,8 @@ impl<'a> CreateWebhookRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateWebhookRequest, Webhook);
 
 /// Returns a registered webhook. Requires administrator permission.
 #[derive(Clone)]
@@ -238,6 +242,8 @@ impl<'a> GetWebhookRequest<'a> {
     }
 }
 
+await_request!(GetWebhookRequest, Webhook);
+
 /// Replaces a registered webhook. Requires administrator permission.
 #[derive(Clone)]
 pub struct UpdateWebhookRequest<'a> {
@@ -279,6 +285,8 @@ impl<'a> UpdateWebhookRequest<'a> {
     }
 }
 
+await_request!(UpdateWebhookRequest, Webhook);
+
 /// Unregisters a webhook. Requires administrator permission.
 #[derive(Clone)]
 pub struct DeleteWebhookRequest<'a> {
@@ -311,6 +319,8 @@ impl<'a> DeleteWebhookRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWebhookRequest, ());
 
 /// Returns how a webhook has been delivering. Requires administrator permission.
 #[derive(Clone)]
@@ -357,6 +367,8 @@ impl<'a> GetWebhookStatisticsRequest<'a> {
     }
 }
 
+await_request!(GetWebhookStatisticsRequest, WebhookStatistics);
+
 /// Returns the delivery statistics of a webhook, one entry per event it delivers. Requires administrator permission.
 #[derive(Clone)]
 pub struct GetWebhookStatisticsSummaryRequest<'a> {
@@ -389,6 +401,8 @@ impl<'a> GetWebhookStatisticsSummaryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWebhookStatisticsSummaryRequest, GetWebhookStatisticsSummary);
 
 /// Returns the workflow transitions linked to this webhook. Requires administrator permission.
 #[derive(Clone)]
@@ -434,6 +448,8 @@ impl<'a> GetWebhookTransitionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWebhookTransitionsRequest, Vec<WebhookTransition>);
 
 /// Returns the most recent matching delivery, or undefined if none exists. Requires administrator permission.
 #[derive(Clone)]
@@ -491,3 +507,5 @@ impl<'a> GetLatestWebhookInvocationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLatestWebhookInvocationRequest, Option<WebhookInvocation>);

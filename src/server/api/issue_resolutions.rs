@@ -57,6 +57,8 @@ impl<'a> GetResolutionsRequest<'a> {
     }
 }
 
+await_request!(GetResolutionsRequest, Vec<ResolutionJson>);
+
 /// **Experimental.** Returns paginated list of filtered resolutions.
 #[derive(Clone)]
 pub struct GetPaginatedResolutionsRequest<'a> {
@@ -145,6 +147,8 @@ impl<'a> GetPaginatedResolutionsRequest<'a> {
     }
 }
 
+await_request!(GetPaginatedResolutionsRequest, Page<ResolutionJson>);
+
 /// Returns a resolution.
 #[derive(Clone)]
 pub struct GetResolutionRequest<'a> {
@@ -177,3 +181,5 @@ impl<'a> GetResolutionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetResolutionRequest, ResolutionJson);

@@ -249,6 +249,8 @@ impl<'a> SearchProjectsRequest<'a> {
     }
 }
 
+await_request!(SearchProjectsRequest, Vec<Project>);
+
 /// Creates a new project
 #[derive(Clone)]
 pub struct CreateProjectRequest<'a> {
@@ -285,6 +287,8 @@ impl<'a> CreateProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateProjectRequest, ProjectIdentifiers);
 
 /// Returns a full representation of a project in JSON format. All project keys associated with the project will only be returned if `expand=projectKeys`.
 #[derive(Clone)]
@@ -331,6 +335,8 @@ impl<'a> GetProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRequest, Project);
 
 /// Updates a project. Only non null values sent in JSON will be updated in the project. Values available for the assigneeType field are: "PROJECT_LEAD" and "UNASSIGNED".
 #[derive(Clone)]
@@ -385,6 +391,8 @@ impl<'a> UpdateProjectRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectRequest, Project);
+
 /// Deletes a project
 #[derive(Clone)]
 pub struct DeleteProjectRequest<'a> {
@@ -418,6 +426,8 @@ impl<'a> DeleteProjectRequest<'a> {
     }
 }
 
+await_request!(DeleteProjectRequest, ());
+
 /// Archives a project
 #[derive(Clone)]
 pub struct ArchiveProjectRequest<'a> {
@@ -450,6 +460,8 @@ impl<'a> ArchiveProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ArchiveProjectRequest, ());
 
 /// Converts the temporary avatar into the final one. This is step 2/3 of changing an avatar for a project:
 /// - Upload (store temporary avatar)
@@ -498,6 +510,8 @@ impl<'a> CreateProjectAvatarFromTemporaryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateProjectAvatarFromTemporaryRequest, Avatar);
 
 /// Creates temporary avatar using multipart. The response is sent back as JSON stored in a textarea. This is because
 /// the client uses remote iframing to submit avatars using multipart. So we must send them a valid HTML page back from
@@ -565,6 +579,8 @@ impl<'a> StoreTemporaryProjectAvatarUsingMultiPartRequest<'a> {
     }
 }
 
+await_request!(StoreTemporaryProjectAvatarUsingMultiPartRequest, serde_json::Value);
+
 /// Restores an archived project. In case of success restored project should be re-indexed.
 #[derive(Clone)]
 pub struct RestoreProjectRequest<'a> {
@@ -598,6 +614,8 @@ impl<'a> RestoreProjectRequest<'a> {
     }
 }
 
+await_request!(RestoreProjectRequest, ());
+
 /// Get all issue types with valid status values for a project
 #[derive(Clone)]
 pub struct GetAllStatusesRequest<'a> {
@@ -630,6 +648,8 @@ impl<'a> GetAllStatusesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllStatusesRequest, Vec<IssueTypeWithStatus>);
 
 /// Updates the type of a project
 #[derive(Clone)]
@@ -672,6 +692,8 @@ impl<'a> UpdateProjectTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateProjectTypeRequest, Project);
 
 /// Gets a notification scheme associated with the project. Follow the documentation of /notificationscheme/{id} resource for all details about returned value.
 #[derive(Clone)]
@@ -728,6 +750,8 @@ impl<'a> GetNotificationSchemeForProjectRequest<'a> {
     }
 }
 
+await_request!(GetNotificationSchemeForProjectRequest, NotificationScheme);
+
 /// **Experimental.** Gets a full representation of a priority scheme in JSON format used by specified project. User must be global administrator or project administrator. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
 pub struct GetAssignedPrioritySchemeRequest<'a> {
@@ -760,6 +784,8 @@ impl<'a> GetAssignedPrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAssignedPrioritySchemeRequest, PriorityScheme);
 
 /// **Experimental.** Assigns project with priority scheme. Priority scheme assign with migration is possible from the UI. Operation will fail if migration is needed as a result of operation eg. there are issues with priorities invalid in the destination scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
@@ -802,6 +828,8 @@ impl<'a> AssignPrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(AssignPrioritySchemeRequest, PriorityScheme);
+
 /// **Experimental.** Unassigns project from priority scheme. Operation will fail for defualt priority scheme, project is not found or project is not associated with provided priority scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
 pub struct UnassignPrioritySchemeRequest<'a> {
@@ -840,6 +868,8 @@ impl<'a> UnassignPrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(UnassignPrioritySchemeRequest, PriorityScheme);
+
 /// Returns the workflow scheme that is associated with requested project.
 #[derive(Clone)]
 pub struct GetWorkflowSchemeForProjectRequest<'a> {
@@ -872,6 +902,8 @@ impl<'a> GetWorkflowSchemeForProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorkflowSchemeForProjectRequest, WorkflowScheme);
 
 /// Returns a list of projects visible to the user where project name and/or key is matching the given query.
 /// Passing an empty (or whitespace only) query will match no projects. The project matches will
@@ -947,3 +979,5 @@ impl<'a> GetProjectsPickerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectsPickerRequest, ProjectPickerResultWrapper);

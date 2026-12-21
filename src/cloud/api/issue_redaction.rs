@@ -70,6 +70,8 @@ impl<'a> RedactRequest<'a> {
     }
 }
 
+await_request!(RedactRequest, String);
+
 /// Retrieves the current status of a redaction job ID.
 ///
 /// The jobStatus will be one of the following:
@@ -108,3 +110,5 @@ impl<'a> GetRedactionStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRedactionStatusRequest, RedactionJobStatusResponse);

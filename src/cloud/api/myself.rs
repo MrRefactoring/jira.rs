@@ -149,6 +149,8 @@ impl<'a> GetPreferenceRequest<'a> {
     }
 }
 
+await_request!(GetPreferenceRequest, String);
+
 /// Creates a preference for the user or updates a preference's value by sending a plain text string. For example, `false`. An arbitrary preference can be created with the value containing up to 255 characters. In addition, the following keys define system preferences that can be set or created:
 ///
 ///  *  *user.notifications.mimetype* The mime type used in notifications sent to the user. Defaults to `html`.
@@ -207,6 +209,8 @@ impl<'a> SetPreferenceRequest<'a> {
     }
 }
 
+await_request!(SetPreferenceRequest, ());
+
 /// Deletes a preference of the user, which restores the default value of system defined settings.
 ///
 /// Note that these keys are deprecated:
@@ -249,6 +253,8 @@ impl<'a> RemovePreferenceRequest<'a> {
     }
 }
 
+await_request!(RemovePreferenceRequest, ());
+
 /// Returns the locale for the user.
 ///
 /// If the user has no language preference set (which is the default setting) or this resource is accessed anonymous, the browser locale detected by Jira is returned. Jira detects the browser locale using the *Accept-Language* header in the request. However, if this doesn't match a locale available Jira, the site default locale is returned.
@@ -284,6 +290,8 @@ impl<'a> GetLocaleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLocaleRequest, Locale);
 
 /// Returns details for the current user.
 ///
@@ -334,3 +342,5 @@ impl<'a> GetCurrentUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCurrentUserRequest, User);

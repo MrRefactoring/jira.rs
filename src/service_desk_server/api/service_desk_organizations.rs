@@ -116,6 +116,8 @@ impl<'a> GetServiceDeskOrganizationsRequest<'a> {
     }
 }
 
+await_request!(GetServiceDeskOrganizationsRequest, Page<Organization>);
+
 /// Adds an organization to a service project for a given service project id and organization id.
 #[derive(Clone)]
 pub struct AddOrganizationRequest<'a> {
@@ -167,6 +169,8 @@ impl<'a> AddOrganizationRequest<'a> {
     }
 }
 
+await_request!(AddOrganizationRequest, ());
+
 /// Removes an organization from a service project for a given service project id and organization id.
 #[derive(Clone)]
 pub struct RemoveOrganizationRequest<'a> {
@@ -217,3 +221,5 @@ impl<'a> RemoveOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveOrganizationRequest, ());

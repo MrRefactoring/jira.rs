@@ -113,6 +113,8 @@ impl<'a> GetAssetsWorkspacesRequest<'a> {
     }
 }
 
+await_request!(GetAssetsWorkspacesRequest, Page<AssetsWorkspace>);
+
 /// This endpoint is deprecated, please use /assets/workspace/.
 #[derive(Clone)]
 pub struct GetInsightWorkspacesRequest<'a> {
@@ -191,3 +193,5 @@ impl<'a> GetInsightWorkspacesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetInsightWorkspacesRequest, Page<InsightWorkspace>);

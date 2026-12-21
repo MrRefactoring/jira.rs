@@ -195,6 +195,8 @@ impl<'a> GetQueuesRequest<'a> {
     }
 }
 
+await_request!(GetQueuesRequest, Page<Queue>);
+
 /// Creates a queue with the given properties.
 ///
 /// **Permissions:**
@@ -250,6 +252,8 @@ impl<'a> CreateQueueRequest<'a> {
     }
 }
 
+await_request!(CreateQueueRequest, Queue);
+
 /// Returns the queue for a given service project id and queue id. The returned queue will include an issue count for queue (represented in `issueCount` field) if the query param `includeCount` is set to true (defaults to false).
 ///
 /// **Permissions:**
@@ -304,6 +308,8 @@ impl<'a> GetQueueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetQueueRequest, Queue);
 
 /// Updates the queue properties with the new properties. If a property is not passed it will not be updated.
 ///
@@ -362,6 +368,8 @@ impl<'a> UpdateQueueRequest<'a> {
     }
 }
 
+await_request!(UpdateQueueRequest, Queue);
+
 /// Deletes the queue for the given queue id.
 ///
 /// **Permissions:**
@@ -403,6 +411,8 @@ impl<'a> DeleteQueueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteQueueRequest, ());
 
 /// Returns a page of issues inside a queue for a given queue ID. Only fields that the queue is configured to show are returned. For example, if a queue is configured to show only Description and Due Date, then only those two fields are returned for each issue in the queue.
 /// **Permissions:**
@@ -496,6 +506,8 @@ impl<'a> GetIssuesInQueueRequest<'a> {
     }
 }
 
+await_request!(GetIssuesInQueueRequest, Page<Issue>);
+
 /// Reorder queues for the users. This is the order in which the queues will appear in agent view. The API requires all queue ids to be passed in the new order.
 ///
 /// **Permissions:**
@@ -542,3 +554,5 @@ impl<'a> ReorderQueuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReorderQueuesRequest, Vec<Queue>);

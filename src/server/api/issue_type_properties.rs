@@ -82,6 +82,8 @@ impl<'a> GetIssueTypePropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypePropertyKeysRequest, PropertyKeys);
+
 /// **Experimental.** Returns the value of the property with a given key from the issue type identified by the id
 #[derive(Clone)]
 pub struct GetIssueTypePropertyRequest<'a> {
@@ -119,6 +121,8 @@ impl<'a> GetIssueTypePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypePropertyRequest, EntityProperty);
 
 /// **Experimental.** Sets the value of the specified issue type's property
 #[derive(Clone)]
@@ -166,6 +170,8 @@ impl<'a> SetIssueTypePropertyRequest<'a> {
     }
 }
 
+await_request!(SetIssueTypePropertyRequest, ());
+
 /// **Experimental.** Removes the property from the issue type identified by the id
 #[derive(Clone)]
 pub struct DeleteIssueTypePropertyRequest<'a> {
@@ -203,3 +209,5 @@ impl<'a> DeleteIssueTypePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueTypePropertyRequest, ());

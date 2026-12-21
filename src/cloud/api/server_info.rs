@@ -54,3 +54,5 @@ impl<'a> GetServerInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetServerInfoRequest, ServerInformation);

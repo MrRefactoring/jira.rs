@@ -63,6 +63,8 @@ impl<'a> GetAllApplicationRolesRequest<'a> {
     }
 }
 
+await_request!(GetAllApplicationRolesRequest, Vec<ApplicationRole>);
+
 /// Updates the ApplicationRoles with the passed data if the version hash is the same as the server. Only the groups and default groups setting of the role may be updated. Requests to change the key or the name of the role will be silently ignored. It is acceptable to pass only the roles that are updated as roles that are present in the server but not in data to update with, will not be deleted.
 #[derive(Clone)]
 pub struct PutBulkRequest<'a> {
@@ -115,6 +117,8 @@ impl<'a> PutBulkRequest<'a> {
     }
 }
 
+await_request!(PutBulkRequest, Vec<ApplicationRole>);
+
 /// Returns the ApplicationRole with passed key if it exists.
 #[derive(Clone)]
 pub struct GetApplicationRoleRequest<'a> {
@@ -147,6 +151,8 @@ impl<'a> GetApplicationRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApplicationRoleRequest, ApplicationRole);
 
 /// Updates the ApplicationRole with the passed data. Only the groups and default groups setting of the role may be updated. Requests to change the key or the name of the role will be silently ignored.
 #[derive(Clone)]
@@ -215,3 +221,5 @@ impl<'a> UpdateApplicationRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateApplicationRoleRequest, ApplicationRole);

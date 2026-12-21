@@ -143,6 +143,8 @@ impl<'a> GetIssueAllTypesRequest<'a> {
     }
 }
 
+await_request!(GetIssueAllTypesRequest, Vec<IssueTypeDetails>);
+
 /// Creates an issue type.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -181,6 +183,8 @@ impl<'a> CreateIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeRequest, IssueTypeDetails);
 
 /// Returns issue types for a project.
 ///
@@ -236,6 +240,8 @@ impl<'a> GetIssueTypesForProjectRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypesForProjectRequest, Vec<IssueTypeDetails>);
+
 /// Returns an issue type.
 ///
 /// This operation can be accessed anonymously.
@@ -272,6 +278,8 @@ impl<'a> GetIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypeRequest, IssueTypeDetails);
 
 /// Updates the issue type.
 ///
@@ -315,6 +323,8 @@ impl<'a> UpdateIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateIssueTypeRequest, IssueTypeDetails);
 
 /// Deletes the issue type. If the issue type is in use, all uses are updated with the alternative issue type (`alternativeIssueTypeId`). A list of alternative issue types are obtained from the [Get alternative issue types](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issuetype/#api-rest-api-3-issuetype-id-alternatives-get) resource.
 ///
@@ -364,6 +374,8 @@ impl<'a> DeleteIssueTypeRequest<'a> {
     }
 }
 
+await_request!(DeleteIssueTypeRequest, ());
+
 /// Returns a list of issue types that can be used to replace the issue type. The alternative issue types are those assigned to the same workflow scheme, field configuration scheme, and screen scheme.
 ///
 /// This operation can be accessed anonymously.
@@ -400,6 +412,8 @@ impl<'a> GetAlternativeIssueTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAlternativeIssueTypesRequest, Vec<IssueTypeDetails>);
 
 /// Loads an avatar for the issue type.
 ///
@@ -494,3 +508,5 @@ impl<'a> CreateIssueTypeAvatarRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeAvatarRequest, Avatar);

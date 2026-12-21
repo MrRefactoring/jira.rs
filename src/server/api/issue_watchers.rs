@@ -61,6 +61,8 @@ impl<'a> GetIssueWatchersRequest<'a> {
     }
 }
 
+await_request!(GetIssueWatchersRequest, Watchers);
+
 /// Adds a user to an issue's watcher list.
 #[derive(Clone)]
 pub struct AddWatcherRequest<'a> {
@@ -109,6 +111,8 @@ impl<'a> AddWatcherRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddWatcherRequest, ());
 
 /// Removes a user from an issue's watcher list.
 #[derive(Clone)]
@@ -167,3 +171,5 @@ impl<'a> RemoveWatcherRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveWatcherRequest, ());

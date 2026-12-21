@@ -80,6 +80,8 @@ impl<'a> CreateComponentRequest<'a> {
     }
 }
 
+await_request!(CreateComponentRequest, ProjectComponent);
+
 /// **Experimental.** Returns paginated list of filtered active components
 #[derive(Clone)]
 pub struct GetPaginatedComponentsRequest<'a> {
@@ -190,6 +192,8 @@ impl<'a> GetPaginatedComponentsRequest<'a> {
     }
 }
 
+await_request!(GetPaginatedComponentsRequest, PagedResults);
+
 /// Returns a project component.
 #[derive(Clone)]
 pub struct GetComponentRequest<'a> {
@@ -222,6 +226,8 @@ impl<'a> GetComponentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetComponentRequest, ProjectComponent);
 
 /// Modify a component via PUT. Any fields present in the PUT will override existing values. As a convenience, if a field is not present, it is silently ignored.
 #[derive(Clone)]
@@ -258,6 +264,8 @@ impl<'a> UpdateComponentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateComponentRequest, ProjectComponent);
 
 /// Delete a project component.
 #[derive(Clone)]
@@ -305,6 +313,8 @@ impl<'a> DeleteComponentRequest<'a> {
     }
 }
 
+await_request!(DeleteComponentRequest, ());
+
 /// Returns counts of issues related to this component.
 #[derive(Clone)]
 pub struct GetComponentRelatedIssuesRequest<'a> {
@@ -338,6 +348,8 @@ impl<'a> GetComponentRelatedIssuesRequest<'a> {
     }
 }
 
+await_request!(GetComponentRelatedIssuesRequest, ComponentIssuesCount);
+
 /// Contains a full representation of the specified project's components.
 #[derive(Clone)]
 pub struct GetProjectComponentsRequest<'a> {
@@ -370,3 +382,5 @@ impl<'a> GetProjectComponentsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectComponentsRequest, Vec<ProjectComponent>);

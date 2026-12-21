@@ -173,6 +173,8 @@ impl<'a> GetIssueSecurityLevelMembersRequest<'a> {
     }
 }
 
+await_request!(GetIssueSecurityLevelMembersRequest, Page<IssueSecurityLevelMember>);
+
 /// Returns details of an issue security level.
 ///
 /// Use [Get issue security scheme](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-security-schemes/#api-rest-api-3-issuesecurityschemes-id-get) to obtain the IDs of issue security levels associated with the issue security scheme.
@@ -211,3 +213,5 @@ impl<'a> GetIssueSecurityLevelRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueSecurityLevelRequest, SecurityLevel);

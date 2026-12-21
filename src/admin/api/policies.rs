@@ -161,6 +161,8 @@ impl<'a> GetPoliciesRequest<'a> {
     }
 }
 
+await_request!(GetPoliciesRequest, PolicyPage);
+
 /// Create a policy for an org
 #[derive(Clone)]
 pub struct CreatePolicyRequest<'a> {
@@ -209,6 +211,8 @@ impl<'a> CreatePolicyRequest<'a> {
     }
 }
 
+await_request!(CreatePolicyRequest, Policy);
+
 /// Returns information about a single policy by ID
 #[derive(Clone)]
 pub struct GetPolicyByIdRequest<'a> {
@@ -246,6 +250,8 @@ impl<'a> GetPolicyByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPolicyByIdRequest, Policy);
 
 /// Update a policy for an org
 #[derive(Clone)]
@@ -300,6 +306,8 @@ impl<'a> UpdatePolicyRequest<'a> {
     }
 }
 
+await_request!(UpdatePolicyRequest, Policy);
+
 /// Delete a policy for an org
 #[derive(Clone)]
 pub struct DeletePolicyRequest<'a> {
@@ -337,6 +345,8 @@ impl<'a> DeletePolicyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePolicyRequest, ());
 
 /// Adds a resource to an existing Policy
 #[derive(Clone)]
@@ -390,6 +400,8 @@ impl<'a> AddResourceToPolicyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddResourceToPolicyRequest, Policy);
 
 /// Update an existing Policy Resource
 #[derive(Clone)]
@@ -457,6 +469,8 @@ impl<'a> UpdatePolicyResourceRequest<'a> {
     }
 }
 
+await_request!(UpdatePolicyResourceRequest, Policy);
+
 /// Delete an existing Policy Resource
 #[derive(Clone)]
 pub struct DeletePolicyResourceRequest<'a> {
@@ -502,6 +516,8 @@ impl<'a> DeletePolicyResourceRequest<'a> {
     }
 }
 
+await_request!(DeletePolicyResourceRequest, ());
+
 /// Validate a policy based on specific requirements. For example, Trigger CDEN validation by pushing a task into the SQS dns-validation queue
 #[derive(Clone)]
 pub struct ValidatePolicyRequest<'a> {
@@ -539,3 +555,5 @@ impl<'a> ValidatePolicyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ValidatePolicyRequest, ());

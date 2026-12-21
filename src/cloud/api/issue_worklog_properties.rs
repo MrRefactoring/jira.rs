@@ -134,6 +134,8 @@ impl<'a> GetWorklogPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetWorklogPropertyKeysRequest, PropertyKeys);
+
 /// Returns the value of a worklog property.
 ///
 /// This operation can be accessed anonymously.
@@ -191,6 +193,8 @@ impl<'a> GetWorklogPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogPropertyRequest, EntityProperty);
 
 /// Sets the value of a worklog property. Use this operation to store custom data against the worklog.
 ///
@@ -258,6 +262,8 @@ impl<'a> SetWorklogPropertyRequest<'a> {
     }
 }
 
+await_request!(SetWorklogPropertyRequest, ());
+
 /// Deletes a worklog property.
 ///
 /// This operation can be accessed anonymously.
@@ -315,3 +321,5 @@ impl<'a> DeleteWorklogPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorklogPropertyRequest, ());

@@ -300,6 +300,8 @@ impl<'a> GetIssueTypeScreenSchemesRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypeScreenSchemesRequest, Page<IssueTypeScreenScheme>);
+
 /// Creates an issue type screen scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -339,6 +341,8 @@ impl<'a> CreateIssueTypeScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeScreenSchemeRequest, IssueTypeScreenSchemeId);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue type screen scheme items.
 ///
@@ -436,6 +440,8 @@ impl<'a> GetIssueTypeScreenSchemeMappingsRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypeScreenSchemeMappingsRequest, Page<IssueTypeScreenSchemeItem>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue type screen schemes and, for each issue type screen scheme, a list of the projects that use it.
 ///
 /// Only issue type screen schemes used in classic projects are returned.
@@ -520,6 +526,8 @@ impl<'a> GetIssueTypeScreenSchemeProjectAssociationsRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypeScreenSchemeProjectAssociationsRequest, Page<IssueTypeScreenSchemesProjects>);
+
 /// Assigns an issue type screen scheme to a project.
 ///
 /// Issue type screen schemes can only be assigned to classic projects.
@@ -566,6 +574,8 @@ impl<'a> AssignIssueTypeScreenSchemeToProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssignIssueTypeScreenSchemeToProjectRequest, ());
 
 /// Updates an issue type screen scheme.
 ///
@@ -621,6 +631,8 @@ impl<'a> UpdateIssueTypeScreenSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueTypeScreenSchemeRequest, ());
+
 /// Deletes an issue type screen scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -658,6 +670,8 @@ impl<'a> DeleteIssueTypeScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueTypeScreenSchemeRequest, ());
 
 /// Appends issue type to screen scheme mappings to an issue type screen scheme.
 ///
@@ -713,6 +727,8 @@ impl<'a> AppendMappingsForIssueTypeScreenSchemeRequest<'a> {
     }
 }
 
+await_request!(AppendMappingsForIssueTypeScreenSchemeRequest, ());
+
 /// Updates the default screen scheme of an issue type screen scheme. The default screen scheme is used for all unmapped issue types.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -763,6 +779,8 @@ impl<'a> UpdateDefaultScreenSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateDefaultScreenSchemeRequest, ());
+
 /// Removes issue type to screen scheme mappings from an issue type screen scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -812,6 +830,8 @@ impl<'a> RemoveMappingsFromIssueTypeScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveMappingsFromIssueTypeScreenSchemeRequest, ());
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of projects associated with an issue type screen scheme.
 ///
@@ -906,3 +926,5 @@ impl<'a> GetProjectsForIssueTypeScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectsForIssueTypeScreenSchemeRequest, Page<ProjectDetails>);

@@ -133,6 +133,8 @@ impl<'a> GetScreensRequest<'a> {
     }
 }
 
+await_request!(GetScreensRequest, Vec<Screen>);
+
 /// Moves field on the given tab.
 #[derive(Clone)]
 pub struct AddFieldToDefaultScreenRequest<'a> {
@@ -166,6 +168,8 @@ impl<'a> AddFieldToDefaultScreenRequest<'a> {
     }
 }
 
+await_request!(AddFieldToDefaultScreenRequest, ());
+
 /// Gets available fields for screen. i.e ones that haven't already been added.
 #[derive(Clone)]
 pub struct GetAvailableScreenFieldsRequest<'a> {
@@ -198,6 +202,8 @@ impl<'a> GetAvailableScreenFieldsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvailableScreenFieldsRequest, Vec<ScreenableField>);
 
 /// Update 'showWhenEmptyIndicator' for given field on screen.
 #[derive(Clone)]
@@ -246,3 +252,5 @@ impl<'a> UpdateShowWhenEmptyIndicatorRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateShowWhenEmptyIndicatorRequest, ());

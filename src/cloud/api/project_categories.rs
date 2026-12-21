@@ -80,6 +80,8 @@ impl<'a> GetAllProjectCategoriesRequest<'a> {
     }
 }
 
+await_request!(GetAllProjectCategoriesRequest, Vec<ProjectCategory>);
+
 /// Creates a project category.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -120,6 +122,8 @@ impl<'a> CreateProjectCategoryRequest<'a> {
     }
 }
 
+await_request!(CreateProjectCategoryRequest, ProjectCategory);
+
 /// Returns a project category.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -154,6 +158,8 @@ impl<'a> GetProjectCategoryByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectCategoryByIdRequest, ProjectCategory);
 
 /// Updates a project category.
 ///
@@ -193,6 +199,8 @@ impl<'a> UpdateProjectCategoryRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectCategoryRequest, UpdatedProjectCategory);
+
 /// Deletes a project category.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -227,3 +235,5 @@ impl<'a> RemoveProjectCategoryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveProjectCategoryRequest, ());

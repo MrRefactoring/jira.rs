@@ -77,6 +77,8 @@ impl<'a> UpdateProjectAvatarRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectAvatarRequest, ());
+
 /// Deletes avatar
 #[derive(Clone)]
 pub struct DeleteProjectAvatarRequest<'a> {
@@ -115,6 +117,8 @@ impl<'a> DeleteProjectAvatarRequest<'a> {
     }
 }
 
+await_request!(DeleteProjectAvatarRequest, ());
+
 /// Returns all avatars which are visible for the currently logged in user. The avatars are grouped into system and custom.
 #[derive(Clone)]
 pub struct GetAllProjectAvatarsRequest<'a> {
@@ -147,3 +151,5 @@ impl<'a> GetAllProjectAvatarsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllProjectAvatarsRequest, GetAllProjectAvatars);

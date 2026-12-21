@@ -82,6 +82,8 @@ impl<'a> CreateObjectTypeAttributeRequest<'a> {
     }
 }
 
+await_request!(CreateObjectTypeAttributeRequest, ObjectTypeAttributeWithSiteInfo);
+
 /// Update an existing object type attribute
 #[derive(Clone)]
 pub struct UpdateObjectTypeAttributeRequest<'a> {
@@ -133,6 +135,8 @@ impl<'a> UpdateObjectTypeAttributeRequest<'a> {
     }
 }
 
+await_request!(UpdateObjectTypeAttributeRequest, ObjectTypeAttributeWithSiteInfo);
+
 /// Delete an existing object type attribute
 #[derive(Clone)]
 pub struct DeleteObjectTypeAttributeRequest<'a> {
@@ -165,3 +169,5 @@ impl<'a> DeleteObjectTypeAttributeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteObjectTypeAttributeRequest, ());

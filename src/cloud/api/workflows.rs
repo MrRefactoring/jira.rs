@@ -812,6 +812,8 @@ impl<'a> ReadWorkflowFromHistoryRequest<'a> {
     }
 }
 
+await_request!(ReadWorkflowFromHistoryRequest, WorkflowHistoryReadResponseDTO);
+
 /// Returns a list of workflow history entries for a specified workflow id.
 ///
 /// **Note:** Stored workflow data expires after 365 days.
@@ -875,6 +877,8 @@ impl<'a> ListWorkflowHistoryRequest<'a> {
     }
 }
 
+await_request!(ListWorkflowHistoryRequest, WorkflowHistoryListResponseDTO);
+
 /// Deletes a workflow.
 ///
 /// The workflow cannot be deleted if it is:
@@ -916,6 +920,8 @@ impl<'a> DeleteInactiveWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteInactiveWorkflowRequest, ());
 
 /// Returns a page of issue types using a given workflow within a project.
 #[derive(Clone)]
@@ -999,6 +1005,8 @@ impl<'a> GetWorkflowProjectIssueTypeUsagesRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowProjectIssueTypeUsagesRequest, WorkflowProjectIssueTypeUsageDTO);
+
 /// Returns a page of projects using a given workflow.
 #[derive(Clone)]
 pub struct GetProjectUsagesForWorkflowRequest<'a> {
@@ -1075,6 +1083,8 @@ impl<'a> GetProjectUsagesForWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectUsagesForWorkflowRequest, WorkflowProjectUsageDTO);
 
 /// Returns a page of workflow schemes using a given workflow.
 #[derive(Clone)]
@@ -1153,6 +1163,8 @@ impl<'a> GetWorkflowSchemeUsagesForWorkflowRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeUsagesForWorkflowRequest, WorkflowSchemeUsageDTO);
+
 /// Returns a list of workflows and related statuses by providing workflow names, workflow IDs, or project and issue types.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -1194,6 +1206,8 @@ impl<'a> ReadWorkflowsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReadWorkflowsRequest, WorkflowReadResponse);
 
 /// Get the list of workflow capabilities for a specific workflow using either the workflow ID, or the project and issue type ID pair. The response includes the scope of the workflow, defined as global/project-based, and a list of project types that the workflow is scoped to. It also includes all rules organised into their broad categories (conditions, validators, actions, triggers, screens) as well as the source location (Atlassian-provided, Connect, Forge).
 ///
@@ -1814,6 +1828,8 @@ impl<'a> WorkflowCapabilitiesRequest<'a> {
     }
 }
 
+await_request!(WorkflowCapabilitiesRequest, WorkflowCapabilities);
+
 /// Copies an existing workflow, and the statuses it uses, into a new workflow with the given name. The copy is created in the same scope as the workflow it is copied from. If no description is provided, the copy is created with an empty description.
 ///
 /// Copying a workflow requires permission both to read the workflow being copied and to create the copy, which is created in the same scope as its source.
@@ -1859,6 +1875,8 @@ impl<'a> CopyWorkflowRequest<'a> {
     }
 }
 
+await_request!(CopyWorkflowRequest, WorkflowCreateResponse);
+
 /// Create workflows and related statuses.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -1901,6 +1919,8 @@ impl<'a> CreateWorkflowsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateWorkflowsRequest, WorkflowCreateResponse);
 
 /// Validate the payload for bulk create workflows.
 ///
@@ -1947,6 +1967,8 @@ impl<'a> ValidateCreateWorkflowsRequest<'a> {
     }
 }
 
+await_request!(ValidateCreateWorkflowsRequest, WorkflowValidationErrorList);
+
 /// Get the user's default workflow editor. The legacy workflow editor has been removed, so this always returns `NEW`.
 #[derive(Clone)]
 pub struct GetDefaultEditorRequest<'a> {
@@ -1976,6 +1998,8 @@ impl<'a> GetDefaultEditorRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDefaultEditorRequest, DefaultWorkflowEditorResponse);
 
 /// Returns a requested workflow within a given project. The response provides a read-only preview of the workflow, omitting full configuration details.
 ///
@@ -2018,6 +2042,8 @@ impl<'a> ReadWorkflowPreviewsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReadWorkflowPreviewsRequest, WorkflowPreviewResponse);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of global and project workflows. If workflow names are specified in the query string, details of those workflows are returned. Otherwise, all workflows are returned.
 ///
@@ -2202,6 +2228,8 @@ impl<'a> SearchWorkflowsRequest<'a> {
     }
 }
 
+await_request!(SearchWorkflowsRequest, WorkflowSearchResponse);
+
 /// Update workflows and related statuses.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -2244,6 +2272,8 @@ impl<'a> UpdateWorkflowsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateWorkflowsRequest, WorkflowUpdateResponse);
 
 /// Validate the payload for bulk update workflows.
 ///
@@ -2289,3 +2319,5 @@ impl<'a> ValidateUpdateWorkflowsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ValidateUpdateWorkflowsRequest, WorkflowValidationErrorList);

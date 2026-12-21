@@ -188,6 +188,8 @@ impl<'a> GetUserRequest<'a> {
     }
 }
 
+await_request!(GetUserRequest, User);
+
 /// Creates a user. This resource is retained for legacy compatibility. As soon as a more suitable alternative is available this resource will be deprecated.
 ///
 /// **Note:** This API does not support Forge apps.
@@ -231,6 +233,8 @@ impl<'a> CreateUserRequest<'a> {
     }
 }
 
+await_request!(CreateUserRequest, User);
+
 /// Deletes a user. If the operation completes successfully then the user is removed from Jira's user base. This operation does not delete the user's Atlassian account.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Site administration (that is, membership of the *site-admin* [group](https://confluence.atlassian.com/x/24xjL)).
@@ -264,6 +268,8 @@ impl<'a> RemoveUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveUserRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of the users specified by one or more account IDs.
 ///
@@ -343,6 +349,8 @@ impl<'a> BulkGetUsersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(BulkGetUsersRequest, Page<User>);
 
 /// **Experimental.** Returns the account IDs for the users specified in the `key` or `username` parameters. Note that multiple `key` or `username` parameters can be specified.
 ///
@@ -445,6 +453,8 @@ impl<'a> BulkGetUsersMigrationRequest<'a> {
     }
 }
 
+await_request!(BulkGetUsersMigrationRequest, Vec<UserMigration>);
+
 /// Returns the default [issue table columns](https://confluence.atlassian.com/x/XYdKLg) for the user. If `accountId` is not passed in the request, the calling user's details are returned.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -492,6 +502,8 @@ impl<'a> GetUserDefaultColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserDefaultColumnsRequest, Vec<ColumnItem>);
 
 /// Sets the default [ issue table columns](https://confluence.atlassian.com/x/XYdKLg) for the user. If an account ID is not passed, the calling user's default columns are set. If no column details are sent, then all default columns are removed.
 ///
@@ -553,6 +565,8 @@ impl<'a> SetUserColumnsRequest<'a> {
     }
 }
 
+await_request!(SetUserColumnsRequest, ());
+
 /// Resets the default [ issue table columns](https://confluence.atlassian.com/x/XYdKLg) for the user to the system default. If `accountId` is not passed, the calling user's default columns are reset.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -601,6 +615,8 @@ impl<'a> ResetUserColumnsRequest<'a> {
     }
 }
 
+await_request!(ResetUserColumnsRequest, ());
+
 /// Returns a user's email address regardless of the user's profile visibility settings. For Connect apps, this API is only available to apps approved by Atlassian, according to these [guidelines](https://community.developer.atlassian.com/t/guidelines-for-requesting-access-to-email-address/27603). For Forge apps, this API only supports access via asApp() requests.
 #[derive(Clone)]
 pub struct GetUserEmailRequest<'a> {
@@ -632,6 +648,8 @@ impl<'a> GetUserEmailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserEmailRequest, UnrestrictedUserEmail);
 
 /// Returns a user's email address regardless of the user's profile visibility settings. For Connect apps, this API is only available to apps approved by Atlassian, according to these [guidelines](https://community.developer.atlassian.com/t/guidelines-for-requesting-access-to-email-address/27603). For Forge apps, this API only supports access via asApp() requests.
 #[derive(Clone)]
@@ -665,6 +683,8 @@ impl<'a> GetUserEmailBulkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserEmailBulkRequest, UnrestrictedUserEmail);
 
 /// Returns the groups to which a user belongs.
 ///
@@ -700,6 +720,8 @@ impl<'a> GetUserGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserGroupsRequest, Vec<GroupName>);
 
 /// Returns a list of all users, including active users, inactive users and previously deleted users that have an Atlassian account.
 ///
@@ -789,6 +811,8 @@ impl<'a> GetAllUsersDefaultRequest<'a> {
     }
 }
 
+await_request!(GetAllUsersDefaultRequest, Vec<User>);
+
 /// Returns a list of all users, including active users, inactive users and previously deleted users that have an Atlassian account.
 ///
 /// Privacy controls are applied to the response based on the users' preferences. This could mean, for example, that the user's email address is hidden. See the [Profile visibility overview](https://developer.atlassian.com/cloud/jira/platform/profile-visibility/) for more details.
@@ -877,3 +901,5 @@ impl<'a> GetAllUsersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllUsersRequest, Vec<User>);

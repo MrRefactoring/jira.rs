@@ -20,7 +20,7 @@ crate::open_enum! {
     }
 }
 
-/// `too-many-rows`: More than 50 rows (batch PUT) or more than 100 account IDs (batch reads), or an empty batch.
+/// `too-many-rows`: The batch is empty or contains more than `maxRows` items.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct TooManyRowsProblem {
@@ -31,7 +31,7 @@ pub struct TooManyRowsProblem {
     pub detail: String,
     /// Request path without the internal `/api` prefix.
     pub instance: String,
-    /// Maximum accepted row count: 50 for batch PUT, 100 for batch search.
+    /// The maximum number of items the endpoint accepts in one request.
     #[serde(rename = "maxRows")]
     pub max_rows: i64,
 }

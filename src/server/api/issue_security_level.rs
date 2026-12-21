@@ -50,3 +50,5 @@ impl<'a> GetIssueSecurityLevelRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueSecurityLevelRequest, SecurityLevel);

@@ -195,6 +195,8 @@ impl<'a> GetImportSourceRequest<'a> {
     }
 }
 
+await_request!(GetImportSourceRequest, ImportSourceResponse);
+
 /// Provide object schema and mapping configuration for the external import
 #[derive(Clone)]
 pub struct SubmitSchemaAndMappingRequest<'a> {
@@ -252,6 +254,8 @@ impl<'a> SubmitSchemaAndMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitSchemaAndMappingRequest, ());
 
 /// Update object schema and mapping configuration for the external import
 #[derive(Clone)]
@@ -314,6 +318,8 @@ impl<'a> UpdateSchemaAndMappingRequest<'a> {
     }
 }
 
+await_request!(UpdateSchemaAndMappingRequest, ());
+
 /// Get the progress of an asynchronous schema and mapping operation
 #[derive(Clone)]
 pub struct GetSchemaAndMappingProgressRequest<'a> {
@@ -356,6 +362,8 @@ impl<'a> GetSchemaAndMappingProgressRequest<'a> {
     }
 }
 
+await_request!(GetSchemaAndMappingProgressRequest, ());
+
 /// Get the current status of the import configuration
 #[derive(Clone)]
 pub struct GetImportConfigurationStatusRequest<'a> {
@@ -388,6 +396,8 @@ impl<'a> GetImportConfigurationStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetImportConfigurationStatusRequest, ());
 
 /// Get the current schema and mapping of the import configuration
 #[derive(Clone)]
@@ -422,6 +432,8 @@ impl<'a> GetSchemaAndMappingRequest<'a> {
     }
 }
 
+await_request!(GetSchemaAndMappingRequest, ImportSchemaAndMapping);
+
 /// Move to the data ingestion steps of external imports
 #[derive(Clone)]
 pub struct StartImportExecutionRequest<'a> {
@@ -454,6 +466,8 @@ impl<'a> StartImportExecutionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StartImportExecutionRequest, ());
 
 /// Cancel current on-going import
 #[derive(Clone)]
@@ -496,6 +510,8 @@ impl<'a> CancelImportExecutionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CancelImportExecutionRequest, ());
 
 /// Submit progress of ingesting data
 #[derive(Clone)]
@@ -554,6 +570,8 @@ impl<'a> SubmitImportExecutionProgressRequest<'a> {
     }
 }
 
+await_request!(SubmitImportExecutionProgressRequest, ());
+
 /// Providing data to be ingested
 #[derive(Clone)]
 pub struct SubmitImportExecutionDataRequest<'a> {
@@ -611,6 +629,8 @@ impl<'a> SubmitImportExecutionDataRequest<'a> {
     }
 }
 
+await_request!(SubmitImportExecutionDataRequest, ());
+
 /// Get the status of the import
 #[derive(Clone)]
 pub struct GetImportExecutionStatusRequest<'a> {
@@ -653,6 +673,8 @@ impl<'a> GetImportExecutionStatusRequest<'a> {
     }
 }
 
+await_request!(GetImportExecutionStatusRequest, ());
+
 /// Get the status of the most recently created import execution
 #[derive(Clone)]
 pub struct GetLatestImportExecutionStatusRequest<'a> {
@@ -685,6 +707,8 @@ impl<'a> GetLatestImportExecutionStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLatestImportExecutionStatusRequest, ());
 
 /// Creates a failed import history record for the specified import source and execution with the given failure reason
 #[derive(Clone)]
@@ -738,6 +762,8 @@ impl<'a> CreateFailedImportHistoryRequest<'a> {
     }
 }
 
+await_request!(CreateFailedImportHistoryRequest, ());
+
 /// Generate a Bearer token which can be used to authenticate against Assets `/importsource/` APIs, to take actions against the specified import source.
 #[derive(Clone)]
 pub struct GenerateImportSourceTokenRequest<'a> {
@@ -771,6 +797,8 @@ impl<'a> GenerateImportSourceTokenRequest<'a> {
     }
 }
 
+await_request!(GenerateImportSourceTokenRequest, ());
+
 /// Retrieve links for import schedule operations (create, get, update, delete). Returns a createSchedule link to POST a new schedule, and if a schedule already exists, returns a schedule link that can be used with GET, PUT, or DELETE operations.
 #[derive(Clone)]
 pub struct GetImportScheduleLinksRequest<'a> {
@@ -803,6 +831,8 @@ impl<'a> GetImportScheduleLinksRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetImportScheduleLinksRequest, GetImportScheduleLinks);
 
 /// Creates a new scheduled import configuration for the specified import source. Scheduled imports allow you to automate data imports on a recurring basis (daily, weekly, monthly) or run them once at a specific time.
 #[derive(Clone)]
@@ -849,6 +879,8 @@ impl<'a> CreateImportScheduleRequest<'a> {
     }
 }
 
+await_request!(CreateImportScheduleRequest, ImportScheduleResponse);
+
 /// Retrieves a specific scheduled import configuration by ID
 #[derive(Clone)]
 pub struct GetImportScheduleRequest<'a> {
@@ -890,6 +922,8 @@ impl<'a> GetImportScheduleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetImportScheduleRequest, ImportScheduleResponse);
 
 /// Updates an existing scheduled import configuration. You can modify the start time, run interval, or callback URL.
 #[derive(Clone)]
@@ -947,6 +981,8 @@ impl<'a> UpdateImportScheduleRequest<'a> {
     }
 }
 
+await_request!(UpdateImportScheduleRequest, ImportScheduleResponse);
+
 /// Deletes a scheduled import configuration. The import source will remain, but will no longer execute on a schedule.
 #[derive(Clone)]
 pub struct DeleteImportScheduleRequest<'a> {
@@ -988,3 +1024,5 @@ impl<'a> DeleteImportScheduleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteImportScheduleRequest, ());

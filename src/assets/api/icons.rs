@@ -61,6 +61,8 @@ impl<'a> GetIconRequest<'a> {
     }
 }
 
+await_request!(GetIconRequest, Icon);
+
 /// Load a single icon PNG by id
 #[derive(Clone)]
 pub struct GetIconImageRequest<'a> {
@@ -108,6 +110,8 @@ impl<'a> GetIconImageRequest<'a> {
     }
 }
 
+await_request!(GetIconImageRequest, bytes::Bytes);
+
 /// Return all global icons i.e. icons not associated with a particular object schema
 #[derive(Clone)]
 pub struct FindGlobalIconsRequest<'a> {
@@ -136,3 +140,5 @@ impl<'a> FindGlobalIconsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindGlobalIconsRequest, Vec<Icon>);

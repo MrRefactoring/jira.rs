@@ -126,6 +126,8 @@ impl<'a> ListIndexSnapshotRequest<'a> {
     }
 }
 
+await_request!(ListIndexSnapshotRequest, Vec<IndexSnapshot>);
+
 /// Starts taking an index snapshot if no other snapshot creation process is in progress
 #[derive(Clone)]
 pub struct CreateIndexSnapshotRequest<'a> {
@@ -155,6 +157,8 @@ impl<'a> CreateIndexSnapshotRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIndexSnapshotRequest, IndexSnapshotPromise);
 
 /// Checks if index snapshot creation is currently running
 #[derive(Clone)]
@@ -187,6 +191,8 @@ impl<'a> IsIndexSnapshotRunningRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(IsIndexSnapshotRunningRequest, IndexSnapshotStatus);
 
 /// **Experimental.** Returns a summary of the index condition of the current node.
 /// The returned data consists of:
@@ -246,6 +252,8 @@ impl<'a> GetIndexSummaryRequest<'a> {
     }
 }
 
+await_request!(GetIndexSummaryRequest, IndexSummary);
+
 /// Returns information on the system reindexes. If a reindex is currently taking place then information about this reindex is returned. If there is no active index task, then returns information about the latest reindex task run, otherwise returns a 404 indicating that no reindex has taken place.
 #[derive(Clone)]
 pub struct GetReindexInfoRequest<'a> {
@@ -287,6 +295,8 @@ impl<'a> GetReindexInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetReindexInfoRequest, Reindex);
 
 /// Kicks off a reindex. Need Admin permissions to perform this reindex.
 #[derive(Clone)]
@@ -368,6 +378,8 @@ impl<'a> IndexingReindexRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(IndexingReindexRequest, Reindex);
 
 /// Reindexes one or more individual issues. Indexing is performed synchronously - the call returns when indexing of the issues has completed or a failure occurs.
 #[derive(Clone)]
@@ -451,6 +463,8 @@ impl<'a> ReindexIssuesRequest<'a> {
     }
 }
 
+await_request!(ReindexIssuesRequest, Reindex);
+
 /// Returns information on the system reindexes. If a reindex is currently taking place then information about this reindex is returned. If there is no active index task, then returns information about the latest reindex task run, otherwise returns a 404 indicating that no reindex has taken place.
 #[derive(Clone)]
 pub struct GetReindexProgressRequest<'a> {
@@ -494,6 +508,8 @@ impl<'a> GetReindexProgressRequest<'a> {
     }
 }
 
+await_request!(GetReindexProgressRequest, Reindex);
+
 /// Executes any pending reindex requests. Execution is asynchronous - progress of the returned tasks can be monitored through other REST calls.
 #[derive(Clone)]
 pub struct ProcessRequestsRequest<'a> {
@@ -523,6 +539,8 @@ impl<'a> ProcessRequestsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ProcessRequestsRequest, Vec<f64>);
 
 /// Retrieves the progress of multiple reindex requests. Only reindex requests that actually exist will be returned in the results.
 #[derive(Clone)]
@@ -567,6 +585,8 @@ impl<'a> GetProgressBulkRequest<'a> {
     }
 }
 
+await_request!(GetProgressBulkRequest, serde_json::Value);
+
 /// Retrieves the progress of a single reindex request.
 #[derive(Clone)]
 pub struct GetReindexRequestProgressRequest<'a> {
@@ -599,3 +619,5 @@ impl<'a> GetReindexRequestProgressRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetReindexRequestProgressRequest, ReindexRequest);

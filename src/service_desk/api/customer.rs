@@ -97,6 +97,8 @@ impl<'a> CreateCustomerRequest<'a> {
     }
 }
 
+await_request!(CreateCustomerRequest, User);
+
 /// Creates a customer account on behalf of jsd-nutmeg.
 ///
 /// This endpoint is restricted to jsd-nutmeg via ASAP authentication. It provides the same capability as the public `POST /servicedeskapi/customer` endpoint, but does not require a User Context Token (UCT) or Connect app user — authorization is enforced entirely via the ASAP token.
@@ -156,6 +158,8 @@ impl<'a> CreateCustomerSkippingPermissionCheckRequest<'a> {
     }
 }
 
+await_request!(CreateCustomerSkippingPermissionCheckRequest, User);
+
 /// This method revokes portal-only access for a particular user, removing their ability to log in to the Jira Service Management customer portal as a portal-only user. After revocation, the user cannot submit or view requests through the portal.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required:** Site administration (that is, member of the *site-admin* [group](https://confluence.atlassian.com/x/24xjL)).
@@ -193,3 +197,5 @@ impl<'a> RevokePortalOnlyAccessForUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RevokePortalOnlyAccessForUserRequest, ());

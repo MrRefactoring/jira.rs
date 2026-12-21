@@ -59,6 +59,8 @@ impl<'a> GetMaxAggregationBucketsRequest<'a> {
     }
 }
 
+await_request!(GetMaxAggregationBucketsRequest, f64);
+
 /// Returns the maximum number of search results that can be returned by the underlying search platform
 ///
 /// Available since Jira Data Center 11.3.
@@ -92,3 +94,5 @@ impl<'a> GetMaxResultWindowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetMaxResultWindowRequest, f64);

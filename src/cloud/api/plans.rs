@@ -215,6 +215,8 @@ impl<'a> GetPlansRequest<'a> {
     }
 }
 
+await_request!(GetPlansRequest, PageWithCursorGetPlanResponseForPage);
+
 /// **Experimental.** Creates a plan.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -268,6 +270,8 @@ impl<'a> PlansCreatePlanRequest<'a> {
     }
 }
 
+await_request!(PlansCreatePlanRequest, f64);
+
 /// **Experimental.** Returns a plan.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -315,6 +319,8 @@ impl<'a> GetPlanRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPlanRequest, GetPlanResponse);
 
 /// **Experimental.** Updates any of the following details of a plan using [JSON Patch](https://datatracker.ietf.org/doc/html/rfc6902).
 ///
@@ -418,6 +424,8 @@ impl<'a> UpdatePlanRequest<'a> {
     }
 }
 
+await_request!(UpdatePlanRequest, ());
+
 /// **Experimental.** Archives a plan.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -452,6 +460,8 @@ impl<'a> ArchivePlanRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ArchivePlanRequest, ());
 
 /// **Experimental.** Duplicates a plan.
 ///
@@ -496,6 +506,8 @@ impl<'a> PlansDuplicatePlanRequest<'a> {
     }
 }
 
+await_request!(PlansDuplicatePlanRequest, f64);
+
 /// **Experimental.** Moves a plan to trash.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -530,3 +542,5 @@ impl<'a> TrashPlanRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(TrashPlanRequest, ());

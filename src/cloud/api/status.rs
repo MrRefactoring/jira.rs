@@ -139,6 +139,8 @@ impl<'a> GetStatusesByIdRequest<'a> {
     }
 }
 
+await_request!(GetStatusesByIdRequest, Vec<JiraStatus>);
+
 /// Creates statuses for a global or project scope.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -180,6 +182,8 @@ impl<'a> CreateStatusesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateStatusesRequest, Vec<JiraStatus>);
 
 /// Updates statuses by ID.
 ///
@@ -223,6 +227,8 @@ impl<'a> UpdateStatusesRequest<'a> {
     }
 }
 
+await_request!(UpdateStatusesRequest, ());
+
 /// Deletes statuses by ID.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -260,6 +266,8 @@ impl<'a> DeleteStatusesByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteStatusesByIdRequest, ());
 
 /// Returns a list of the statuses specified by one or more status names.
 ///
@@ -312,6 +320,8 @@ impl<'a> GetStatusesByNameRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusesByNameRequest, Vec<JiraStatus>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro/#pagination) list of statuses that match a search on name or project.
 ///
@@ -459,6 +469,8 @@ impl<'a> SearchStatusesRequest<'a> {
     }
 }
 
+await_request!(SearchStatusesRequest, PageOfStatuses);
+
 /// Returns a page of issue types in a project using a given status.
 #[derive(Clone)]
 pub struct GetProjectIssueTypeUsagesForStatusRequest<'a> {
@@ -547,6 +559,8 @@ impl<'a> GetProjectIssueTypeUsagesForStatusRequest<'a> {
     }
 }
 
+await_request!(GetProjectIssueTypeUsagesForStatusRequest, StatusProjectIssueTypeUsageDTO);
+
 /// Returns a page of projects using a given status.
 #[derive(Clone)]
 pub struct GetProjectUsagesForStatusRequest<'a> {
@@ -624,6 +638,8 @@ impl<'a> GetProjectUsagesForStatusRequest<'a> {
     }
 }
 
+await_request!(GetProjectUsagesForStatusRequest, StatusProjectUsageDTO);
+
 /// Returns a page of workflows using a given status.
 #[derive(Clone)]
 pub struct GetWorkflowUsagesForStatusRequest<'a> {
@@ -700,3 +716,5 @@ impl<'a> GetWorkflowUsagesForStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorkflowUsagesForStatusRequest, StatusWorkflowUsageDTO);

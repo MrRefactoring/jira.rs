@@ -14,9 +14,9 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | stream on one side | 4 |
 | Paired operations | 302 |
 | Data Center only | 162 |
-| Cloud only | 397 |
+| Cloud only | 398 |
 | All Data Center operations | 464 |
-| All Cloud operations | 699 |
+| All Cloud operations | 700 |
 
 ## Paired operations
 
@@ -808,6 +808,7 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 
 | Accessor and method | Endpoint |
 |---|---|
+| `agents().get_repositories` | `GET /rest/api/3/issue/{…}/agents/sessions/{…}/repositories` |
 | `agents().search_agent_sessions` | `POST /rest/api/3/agents/sessions/search` |
 | `agents().start_batch` | `POST /rest/api/3/agents/bulk/invoke/batch` |
 | `agents().start_uniform` | `POST /rest/api/3/agents/bulk/invoke/uniform` |

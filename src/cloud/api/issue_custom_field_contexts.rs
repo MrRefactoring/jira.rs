@@ -323,6 +323,8 @@ impl<'a> GetContextsForFieldRequest<'a> {
     }
 }
 
+await_request!(GetContextsForFieldRequest, Page<CustomFieldContext>);
+
 /// Creates a custom field context.
 ///
 /// If `projectIds` is empty, a global context is created. A global context is one that applies to all project. If `issueTypeIds` is empty, the context applies to all issue types.
@@ -371,6 +373,8 @@ impl<'a> CreateCustomFieldContextRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateCustomFieldContextRequest, CreateCustomFieldContext);
 
 /// **Experimental.** Returns a paginated list of default values grouped by custom field context.
 ///
@@ -493,6 +497,8 @@ impl<'a> GetContextDefaultValuesRequest<'a> {
     }
 }
 
+await_request!(GetContextDefaultValuesRequest, Page<ContextDefaultValues>);
+
 /// **Experimental.** Updates default values for individual issue types in custom field contexts.
 ///
 /// Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
@@ -541,6 +547,8 @@ impl<'a> SetContextDefaultValuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetContextDefaultValuesRequest, ());
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of context to issue type mappings for a custom field. Mappings are returned for all contexts or a list of contexts. Mappings are ordered first by context ID and then by issue type ID.
 ///
@@ -634,6 +642,8 @@ impl<'a> GetIssueTypeMappingsForContextsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypeMappingsForContextsRequest, Page<IssueTypeToContextMapping>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of project and issue type mappings and, for each mapping, the ID of a [custom field context](https://confluence.atlassian.com/x/k44fOw) that applies to the project and issue type.
 ///
@@ -733,6 +743,8 @@ impl<'a> GetCustomFieldContextsForProjectsAndIssueTypesRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldContextsForProjectsAndIssueTypesRequest, Page<ContextForProjectAndIssueType>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of context to project mappings for a custom field. The result can be filtered by `contextId`. Otherwise, all mappings are returned. Invalid IDs are ignored.
 ///
 /// **Note:** Jira is adding support for multiple field contexts per project. On sites where this is enabled, a custom field can have more than one context associated with the same project, so this operation can return several mappings that share the same `projectId`, each with a different `contextId`. Do not assume that a project appears at most once in the response. See [CHANGE-3082](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3082) for more details.
@@ -828,6 +840,8 @@ impl<'a> GetProjectContextMappingRequest<'a> {
     }
 }
 
+await_request!(GetProjectContextMappingRequest, Page<CustomFieldContextProjectMapping>);
+
 /// Updates a [ custom field context](https://confluence.atlassian.com/adminjiracloud/what-are-custom-field-contexts-991923859.html).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -881,6 +895,8 @@ impl<'a> UpdateCustomFieldContextRequest<'a> {
     }
 }
 
+await_request!(UpdateCustomFieldContextRequest, ());
+
 /// Deletes a [ custom field context](https://confluence.atlassian.com/adminjiracloud/what-are-custom-field-contexts-991923859.html).
 ///
 /// This API will not allow removing the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
@@ -922,6 +938,8 @@ impl<'a> DeleteCustomFieldContextRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCustomFieldContextRequest, ());
 
 /// Adds issue types to a custom field context, appending the issue types to the issue types list.
 ///
@@ -982,6 +1000,8 @@ impl<'a> AddIssueTypesToContextRequest<'a> {
     }
 }
 
+await_request!(AddIssueTypesToContextRequest, ());
+
 /// Removes issue types from a custom field context.
 ///
 /// A custom field context without any issue types applies to all issue types.
@@ -1036,6 +1056,8 @@ impl<'a> RemoveIssueTypesFromContextRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveIssueTypesFromContextRequest, ());
 
 /// Assigns a custom field context to projects.
 ///
@@ -1094,6 +1116,8 @@ impl<'a> AssignProjectsToCustomFieldContextRequest<'a> {
     }
 }
 
+await_request!(AssignProjectsToCustomFieldContextRequest, ());
+
 /// Removes a custom field context from projects.
 ///
 /// A custom field context without any projects applies to all projects. Removing all projects from a custom field context would result in it applying to all projects.
@@ -1150,3 +1174,5 @@ impl<'a> RemoveCustomFieldContextFromProjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveCustomFieldContextFromProjectsRequest, ());

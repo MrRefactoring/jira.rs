@@ -234,6 +234,8 @@ impl<'a> BulkSetIssuesPropertiesListRequest<'a> {
     }
 }
 
+await_request!(BulkSetIssuesPropertiesListRequest, ());
+
 /// Sets or updates entity property values on issues. Up to 10 entity properties can be specified for each issue and up to 100 issues included in the request.
 ///
 /// The value of the request body must be a [valid](http://tools.ietf.org/html/rfc4627), non-empty JSON.
@@ -283,6 +285,8 @@ impl<'a> BulkSetIssuePropertiesByIssueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(BulkSetIssuePropertiesByIssueRequest, ());
 
 /// Sets a property value on multiple issues.
 ///
@@ -359,6 +363,8 @@ impl<'a> BulkSetIssuePropertyRequest<'a> {
     }
 }
 
+await_request!(BulkSetIssuePropertyRequest, ());
+
 /// Deletes a property value from multiple issues. The issues to be updated can be specified by filter criteria.
 ///
 /// The criteria the filter used to identify eligible issues are:
@@ -424,6 +430,8 @@ impl<'a> BulkDeleteIssuePropertyRequest<'a> {
     }
 }
 
+await_request!(BulkDeleteIssuePropertyRequest, ());
+
 /// Returns the URLs and keys of an issue's properties.
 ///
 /// This operation can be accessed anonymously.
@@ -463,6 +471,8 @@ impl<'a> GetIssuePropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuePropertyKeysRequest, PropertyKeys);
 
 /// Returns the key and value of an issue's property.
 ///
@@ -512,6 +522,8 @@ impl<'a> GetIssuePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuePropertyRequest, EntityProperty);
 
 /// Sets the value of an issue's property. Use this resource to store custom data against an issue.
 ///
@@ -568,6 +580,8 @@ impl<'a> SetIssuePropertyRequest<'a> {
     }
 }
 
+await_request!(SetIssuePropertyRequest, ());
+
 /// Deletes an issue's property.
 ///
 /// This operation can be accessed anonymously.
@@ -616,3 +630,5 @@ impl<'a> DeleteIssuePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssuePropertyRequest, ());

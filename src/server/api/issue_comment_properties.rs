@@ -79,6 +79,8 @@ impl<'a> GetCommentPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetCommentPropertyKeysRequest, PropertyKeys);
+
 /// **Experimental.** Returns the value of the property with a given key from the comment identified by the key or by the id. The user who retrieves the property is required to have permissions to read the comment.
 #[derive(Clone)]
 pub struct GetCommentPropertyRequest<'a> {
@@ -116,6 +118,8 @@ impl<'a> GetCommentPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCommentPropertyRequest, EntityProperty);
 
 /// **Experimental.** Sets the value of the specified comment's property.
 #[derive(Clone)]
@@ -163,6 +167,8 @@ impl<'a> SetCommentPropertyRequest<'a> {
     }
 }
 
+await_request!(SetCommentPropertyRequest, ());
+
 /// **Experimental.** Removes the property from the comment identified by the key or by the id. Ths user removing the property is required to have permissions to administer the comment.
 #[derive(Clone)]
 pub struct DeleteCommentPropertyRequest<'a> {
@@ -200,3 +206,5 @@ impl<'a> DeleteCommentPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCommentPropertyRequest, ());

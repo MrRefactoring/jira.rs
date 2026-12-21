@@ -97,6 +97,8 @@ impl<'a> GetProjectRolesRequest<'a> {
     }
 }
 
+await_request!(GetProjectRolesRequest, GetProjectRoles);
+
 /// Returns the details for a given project role in a project.
 #[derive(Clone)]
 pub struct GetProjectRoleRequest<'a> {
@@ -135,6 +137,8 @@ impl<'a> GetProjectRoleRequest<'a> {
     }
 }
 
+await_request!(GetProjectRoleRequest, ProjectRole);
+
 /// Get all the ProjectRoles available in Jira. Currently this list is global.
 #[derive(Clone)]
 pub struct GetAllProjectRolesRequest<'a> {
@@ -163,6 +167,8 @@ impl<'a> GetAllProjectRolesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllProjectRolesRequest, Vec<ProjectRole>);
 
 /// Creates a new ProjectRole to be available in Jira. The created role does not have any default actors assigned.
 #[derive(Clone)]
@@ -201,6 +207,8 @@ impl<'a> CreateProjectRoleRequest<'a> {
     }
 }
 
+await_request!(CreateProjectRoleRequest, ProjectRole);
+
 /// Get a specific ProjectRole available in Jira.
 #[derive(Clone)]
 pub struct GetProjectRoleByIdRequest<'a> {
@@ -230,6 +238,8 @@ impl<'a> GetProjectRoleByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRoleByIdRequest, ProjectRole);
 
 /// Partially updates a roles name or description.
 #[derive(Clone)]
@@ -265,6 +275,8 @@ impl<'a> PartialUpdateProjectRoleRequest<'a> {
     }
 }
 
+await_request!(PartialUpdateProjectRoleRequest, ProjectRole);
+
 /// Fully updates a roles. Both name and description must be given.
 #[derive(Clone)]
 pub struct FullyUpdateProjectRoleRequest<'a> {
@@ -298,6 +310,8 @@ impl<'a> FullyUpdateProjectRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FullyUpdateProjectRoleRequest, ProjectRole);
 
 /// Deletes a role. May return 403 in the future
 #[derive(Clone)]
@@ -342,3 +356,5 @@ impl<'a> DeleteProjectRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectRoleRequest, ());

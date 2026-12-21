@@ -149,6 +149,8 @@ impl<'a> GetIssueWorklogRequest<'a> {
     }
 }
 
+await_request!(GetIssueWorklogRequest, PageOfWorklogs);
+
 /// Adds a new worklog entry to an issue.
 #[derive(Clone)]
 pub struct AddWorklogRequest<'a> {
@@ -231,6 +233,8 @@ impl<'a> AddWorklogRequest<'a> {
     }
 }
 
+await_request!(AddWorklogRequest, Worklog);
+
 /// Returns a specific worklog. The work log won't be returned if the Log work field is hidden for the project.
 #[derive(Clone)]
 pub struct GetWorklogRequest<'a> {
@@ -268,6 +272,8 @@ impl<'a> GetWorklogRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogRequest, Worklog);
 
 /// Updates an existing worklog entry. Note that:
 /// - Fields possible for editing are: comment, visibility, started, timeSpent and timeSpentSeconds.
@@ -351,6 +357,8 @@ impl<'a> UpdateWorklogRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateWorklogRequest, Worklog);
 
 /// Deletes an existing worklog entry.
 #[derive(Clone)]
@@ -436,6 +444,8 @@ impl<'a> DeleteWorklogRequest<'a> {
     }
 }
 
+await_request!(DeleteWorklogRequest, ());
+
 /// Returns worklogs id and delete time of worklogs that was deleted since given time. The returns set of worklogs is limited to 1000 elements. This API will not return worklogs deleted during last minute.
 #[derive(Clone)]
 pub struct GetIdsOfWorklogsDeletedSinceRequest<'a> {
@@ -501,6 +511,8 @@ impl<'a> GetIdsOfWorklogsDeletedSinceRequest<'a> {
     }
 }
 
+await_request!(GetIdsOfWorklogsDeletedSinceRequest, ChangedWorklogs);
+
 /// Returns worklogs for given worklog ids. Only worklogs to which the calling user has permissions, will be included in the result. The returns set of worklogs is limited to 1000 elements.
 #[derive(Clone)]
 pub struct GetWorklogsForIdsRequest<'a> {
@@ -538,6 +550,8 @@ impl<'a> GetWorklogsForIdsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogsForIdsRequest, Vec<Worklog>);
 
 /// Returns worklogs id and update time of worklogs that was updated since given time. The returns set of worklogs is limited to 1000 elements. This API will not return worklogs updated during last minute.
 #[derive(Clone)]
@@ -603,3 +617,5 @@ impl<'a> GetIdsOfWorklogsModifiedSinceRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIdsOfWorklogsModifiedSinceRequest, ChangedWorklogs);

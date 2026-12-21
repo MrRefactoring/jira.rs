@@ -64,6 +64,8 @@ impl<'a> GetAllTerminologyEntriesRequest<'a> {
     }
 }
 
+await_request!(GetAllTerminologyEntriesRequest, Vec<TerminologyResponse>);
+
 /// **Experimental.** Change epic/sprint names from {originalName} to {newName}. The {newName} will be displayed in Jira instead of {originalName}
 /// {"originalName"} must be equal to "epic" or "sprint".
 /// There can be only one entry per unique {"originalName"}.
@@ -108,6 +110,8 @@ impl<'a> SetTerminologyEntriesRequest<'a> {
     }
 }
 
+await_request!(SetTerminologyEntriesRequest, serde_json::Value);
+
 /// **Experimental.** Returns epic or sprint name as specified in the {originalName} path param
 #[derive(Clone)]
 pub struct GetTerminologyEntryRequest<'a> {
@@ -140,3 +144,5 @@ impl<'a> GetTerminologyEntryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetTerminologyEntryRequest, TerminologyResponse);

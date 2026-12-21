@@ -157,6 +157,8 @@ impl<'a> FindSchemasRequest<'a> {
     }
 }
 
+await_request!(FindSchemasRequest, ObjectSchemaList);
+
 /// Create a new object schema
 #[derive(Clone)]
 pub struct CreateSchemaRequest<'a> {
@@ -194,6 +196,8 @@ impl<'a> CreateSchemaRequest<'a> {
     }
 }
 
+await_request!(CreateSchemaRequest, ObjectSchema);
+
 /// Find a schema by id
 #[derive(Clone)]
 pub struct LoadSchemaRequest<'a> {
@@ -226,6 +230,8 @@ impl<'a> LoadSchemaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(LoadSchemaRequest, ObjectSchema);
 
 /// Update an object schema
 #[derive(Clone)]
@@ -268,6 +274,8 @@ impl<'a> UpdateSchemaRequest<'a> {
     }
 }
 
+await_request!(UpdateSchemaRequest, ObjectSchema);
+
 /// Delete a schema
 #[derive(Clone)]
 pub struct DeleteSchemaRequest<'a> {
@@ -300,6 +308,8 @@ impl<'a> DeleteSchemaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSchemaRequest, ObjectSchema);
 
 /// Find all object type attributes for this object schema
 #[derive(Clone)]
@@ -373,6 +383,8 @@ impl<'a> FindSchemaAttributesRequest<'a> {
     }
 }
 
+await_request!(FindSchemaAttributesRequest, Vec<ObjectTypeAttributeWithSiteInfo>);
+
 /// Find all object types for this object schema
 #[derive(Clone)]
 pub struct FindSchemaObjectTypesRequest<'a> {
@@ -418,6 +430,8 @@ impl<'a> FindSchemaObjectTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindSchemaObjectTypesRequest, Vec<ObjectType>);
 
 /// Find all object types for this object schema
 #[derive(Clone)]
@@ -490,3 +504,5 @@ impl<'a> FindSchemaObjectTypesFlatRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindSchemaObjectTypesFlatRequest, Vec<ObjectType>);

@@ -114,6 +114,8 @@ impl<'a> GetAllScreenTabFieldsRequest<'a> {
     }
 }
 
+await_request!(GetAllScreenTabFieldsRequest, Vec<ScreenableField>);
+
 /// Adds a field to a screen tab.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -170,6 +172,8 @@ impl<'a> AddScreenTabFieldRequest<'a> {
     }
 }
 
+await_request!(AddScreenTabFieldRequest, ScreenableField);
+
 /// Removes a field from a screen tab.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -211,6 +215,8 @@ impl<'a> RemoveScreenTabFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveScreenTabFieldRequest, ());
 
 /// Moves a screen tab field.
 ///
@@ -269,3 +275,5 @@ impl<'a> MoveScreenTabFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveScreenTabFieldRequest, ());

@@ -68,6 +68,8 @@ impl<'a> GetProjectEmailRequest<'a> {
     }
 }
 
+await_request!(GetProjectEmailRequest, ProjectEmailAddress);
+
 /// Sets the [project's sender email address](https://confluence.atlassian.com/x/dolKLg).
 ///
 /// If `emailAddress` is an empty string, the default email address is restored.
@@ -112,3 +114,5 @@ impl<'a> UpdateProjectEmailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateProjectEmailRequest, ());

@@ -141,6 +141,8 @@ impl<'a> CreateWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(CreateWorkflowSchemeRequest, WorkflowScheme);
+
 /// Returns the requested workflow scheme to the caller.
 #[derive(Clone)]
 pub struct GetWorkflowSchemeRequest<'a> {
@@ -187,6 +189,8 @@ impl<'a> GetWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeRequest, WorkflowScheme);
+
 /// Update the passed workflow scheme. The body of the request is a representation of the workflow scheme. Values not passed are assumed to indicate no change for that field.
 /// The passed representation can have its updateDraftIfNeeded flag set to true to indicate that the draft
 /// should be created and/or updated when the actual scheme cannot be edited (e.g. when the scheme is being used by
@@ -226,6 +230,8 @@ impl<'a> UpdateWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowSchemeRequest, WorkflowScheme);
+
 /// Delete the passed workflow scheme.
 #[derive(Clone)]
 pub struct DeleteWorkflowSchemeRequest<'a> {
@@ -258,6 +264,8 @@ impl<'a> DeleteWorkflowSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeRequest, ());
 
 /// Return the default workflow from the passed workflow scheme.
 #[derive(Clone)]
@@ -305,6 +313,8 @@ impl<'a> GetDefaultWorkflowRequest<'a> {
     }
 }
 
+await_request!(GetDefaultWorkflowRequest, WorkflowScheme);
+
 /// Set the default workflow for the passed workflow scheme. The passed representation can have its
 /// updateDraftIfNeeded flag set to true to indicate that the draft should be created/updated when the actual scheme
 /// cannot be edited.
@@ -342,6 +352,8 @@ impl<'a> UpdateDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateDefaultWorkflowRequest, WorkflowScheme);
 
 /// Remove the default workflow from the passed workflow scheme.
 #[derive(Clone)]
@@ -388,6 +400,8 @@ impl<'a> DeleteDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDefaultWorkflowRequest, WorkflowScheme);
 
 /// Returns the issue type mapping for the passed workflow scheme.
 #[derive(Clone)]
@@ -440,6 +454,8 @@ impl<'a> GetWorkflowSchemeIssueTypeRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeIssueTypeRequest, IssueTypeWorkflowMapping);
+
 /// Set the issue type mapping for the passed scheme. The passed representation can have its updateDraftIfNeeded flag set to true to indicate that
 /// the draft should be created/updated when the actual scheme cannot be edited.
 #[derive(Clone)]
@@ -486,6 +502,8 @@ impl<'a> SetWorkflowSchemeIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetWorkflowSchemeIssueTypeRequest, WorkflowScheme);
 
 /// Remove the specified issue type mapping from the scheme.
 #[derive(Clone)]
@@ -537,6 +555,8 @@ impl<'a> DeleteWorkflowSchemeIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeIssueTypeRequest, WorkflowScheme);
 
 /// Returns the workflow mappings or requested mapping to the caller for the passed scheme.
 #[derive(Clone)]
@@ -597,6 +617,8 @@ impl<'a> GetWorkflowRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowRequest, GetWorkflow);
+
 /// Update the scheme to include the passed mapping. The body is a representation of the workflow mapping. Values not passed are assumed to indicate no change for that field.
 /// The passed representation can have its updateDraftIfNeeded flag set to true to indicate that the draft
 /// should be created/updated when the actual scheme cannot be edited.
@@ -652,6 +674,8 @@ impl<'a> UpdateWorkflowMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateWorkflowMappingRequest, WorkflowScheme);
 
 /// Delete the passed workflow from the workflow scheme.
 #[derive(Clone)]
@@ -711,3 +735,5 @@ impl<'a> DeleteWorkflowMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowMappingRequest, WorkflowScheme);

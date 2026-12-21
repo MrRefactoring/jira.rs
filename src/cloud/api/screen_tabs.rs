@@ -140,9 +140,34 @@ impl<'a> GetBulkScreenTabsRequest<'a> {
         Ok(config)
     }
 
+    /// Every item the request matches, one page fetched at a time.
+    ///
+    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
+    /// a known total, or an empty page.
+    /// The stream also ends without an error at an empty page even if `total` promised more, since the
+    /// listing can change while it is read.
+    /// Reading it needs `TryStreamExt`,
+    /// re-exported as [`crate::futures_util`].
+    pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<ScreenTabSummary>> {
+        let first = self.start_at.unwrap_or(0);
+
+        crate::core::stream_pages(self, first, |mut request, position| async move {
+            request.start_at = Some(position);
+            let page = request.send().await?;
+            let items = page.values.unwrap_or_default();
+            Ok(crate::core::PageStep::offset(
+                items,
+                page.start_at.unwrap_or(position),
+                page.is_last.unwrap_or(false),
+                page.total,
+                None,
+            ))
+        })
+    }
+
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<()> {
-        self.client.send_empty(&self.config()?).await
+    pub async fn send(self) -> crate::core::Result<ScreenTabPage> {
+        self.client.send(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.
@@ -150,6 +175,8 @@ impl<'a> GetBulkScreenTabsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBulkScreenTabsRequest, ScreenTabPage);
 
 /// Returns the list of tabs for a screen.
 ///
@@ -202,6 +229,8 @@ impl<'a> GetAllScreenTabsRequest<'a> {
     }
 }
 
+await_request!(GetAllScreenTabsRequest, Vec<ScreenableTab>);
+
 /// Creates a tab for a screen.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -244,6 +273,8 @@ impl<'a> AddScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddScreenTabRequest, ScreenableTab);
 
 /// Updates the name of a screen tab.
 ///
@@ -289,6 +320,8 @@ impl<'a> RenameScreenTabRequest<'a> {
     }
 }
 
+await_request!(RenameScreenTabRequest, ScreenableTab);
+
 /// Deletes a screen tab.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -324,6 +357,8 @@ impl<'a> DeleteScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteScreenTabRequest, ());
 
 /// Moves a screen tab.
 ///
@@ -361,3 +396,5 @@ impl<'a> MoveScreenTabRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveScreenTabRequest, ());

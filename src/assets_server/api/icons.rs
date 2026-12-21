@@ -58,6 +58,8 @@ impl<'a> FindGlobalIconsRequest<'a> {
     }
 }
 
+await_request!(FindGlobalIconsRequest, Vec<Icon>);
+
 /// Get all icons associated with an object schema. This resource will not include global icons.
 #[derive(Clone)]
 pub struct FindIconsRequest<'a> {
@@ -91,6 +93,8 @@ impl<'a> FindIconsRequest<'a> {
     }
 }
 
+await_request!(FindIconsRequest, Vec<Icon>);
+
 /// Get a single icon by ID.
 #[derive(Clone)]
 pub struct GetIconRequest<'a> {
@@ -123,3 +127,5 @@ impl<'a> GetIconRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIconRequest, Icon);

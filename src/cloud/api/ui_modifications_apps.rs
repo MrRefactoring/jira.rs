@@ -203,6 +203,8 @@ impl<'a> GetUiModificationsRequest<'a> {
     }
 }
 
+await_request!(GetUiModificationsRequest, Page<UiModificationDetails>);
+
 /// Creates a UI modification. UI modification can only be created by Forge apps.
 ///
 /// Each app can define up to 3000 UI modifications. Each UI modification can define up to 1000 contexts. The same context can be assigned to maximum 100 UI modifications.
@@ -265,6 +267,8 @@ impl<'a> CreateUiModificationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateUiModificationRequest, UiModificationIdentifiers);
 
 /// Updates a UI modification. UI modification can only be updated by Forge apps.
 ///
@@ -336,6 +340,8 @@ impl<'a> UpdateUiModificationRequest<'a> {
     }
 }
 
+await_request!(UpdateUiModificationRequest, ());
+
 /// Deletes a UI modification. All the contexts that belong to the UI modification are deleted too. UI modification can only be deleted by Forge apps.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -372,3 +378,5 @@ impl<'a> DeleteUiModificationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteUiModificationRequest, ());

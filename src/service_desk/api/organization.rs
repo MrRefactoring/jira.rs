@@ -261,6 +261,8 @@ impl<'a> GetOrganizationsRequest<'a> {
     }
 }
 
+await_request!(GetOrganizationsRequest, Page<Organization>);
+
 /// This method creates an organization by passing the name of the organization.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator or agent. Note: Permission to create organizations can be switched to users with the Jira administrator permission, using the **[Organization management](https://confluence.atlassian.com/servicedeskcloud/setting-up-service-desk-users-732528877.html#Settingupservicedeskusers-manageorgsManageorganizations)** feature.
@@ -301,6 +303,8 @@ impl<'a> CreateOrganizationRequest<'a> {
     }
 }
 
+await_request!(CreateOrganizationRequest, Organization);
+
 /// This method returns details of an organization. Use this method to get organization details whenever your application component is passed an organization ID but needs to display other organization details.
 ///
 /// To get organization detail field values which are visible in Jira Service Management, see the [Customer Service Management REST API](https://developer.atlassian.com/cloud/customer-service-management/rest/v1/api-group-organization/#api-group-organization).
@@ -340,6 +344,8 @@ impl<'a> GetOrganizationRequest<'a> {
     }
 }
 
+await_request!(GetOrganizationRequest, Organization);
+
 /// This method deletes an organization. Note that the organization is deleted regardless of other associations it may have. For example, associations with service desks.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Jira administrator.
@@ -374,6 +380,8 @@ impl<'a> DeleteOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteOrganizationRequest, ());
 
 /// Returns the keys of all organization properties. Organization properties are a type of entity property which are available to the API only, and not shown in Jira Service Management. [Learn more](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).
 ///
@@ -416,6 +424,8 @@ impl<'a> GetPropertiesKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPropertiesKeysRequest, PropertyKeys);
 
 /// Returns the value of an organization property. Use this method to obtain the JSON content for an organization's property. Organization properties are a type of entity property which are available to the API only, and not shown in Jira Service Management. [Learn more](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).
 ///
@@ -464,6 +474,8 @@ impl<'a> GetPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPropertyRequest, EntityProperty);
 
 /// Sets the value of an organization property. Use this resource to store custom data against an organization. Organization properties are a type of entity property which are available to the API only, and not shown in Jira Service Management. [Learn more](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).
 ///
@@ -517,6 +529,8 @@ impl<'a> SetPropertyRequest<'a> {
     }
 }
 
+await_request!(SetPropertyRequest, ());
+
 /// Removes an organization property. Organization properties are a type of entity property which are available to the API only, and not shown in Jira Service Management. [Learn more](https://developer.atlassian.com/cloud/jira/platform/jira-entity-properties/).
 ///
 /// For operations relating to organization detail field values which are visible in Jira Service Management, see the [Customer Service Management REST API](https://developer.atlassian.com/cloud/customer-service-management/rest/v1/api-group-organization/#api-group-organization).
@@ -564,6 +578,8 @@ impl<'a> DeletePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePropertyRequest, ());
 
 /// This method returns all the users associated with an organization. Use this method where you want to provide a list of users for an organization or determine if a user is associated with an organization.
 ///
@@ -649,6 +665,8 @@ impl<'a> GetUsersInOrganizationRequest<'a> {
     }
 }
 
+await_request!(GetUsersInOrganizationRequest, Page<User>);
+
 /// This method adds users to an organization.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator or agent. Note: Permission to add users to an organization can be switched to users with the Jira administrator permission, using the **[Organization management](https://confluence.atlassian.com/servicedeskcloud/setting-up-service-desk-users-732528877.html#Settingupservicedeskusers-manageorgsManageorganizations)** feature.
@@ -687,6 +705,8 @@ impl<'a> AddUsersToOrganizationRequest<'a> {
     }
 }
 
+await_request!(AddUsersToOrganizationRequest, ());
+
 /// This method removes users from an organization.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator or agent. Note: Permission to delete users from an organization can be switched to users with the Jira administrator permission, using the **[Organization management](https://confluence.atlassian.com/servicedeskcloud/setting-up-service-desk-users-732528877.html#Settingupservicedeskusers-manageorgsManageorganizations)** feature.
@@ -724,6 +744,8 @@ impl<'a> RemoveUsersFromOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveUsersFromOrganizationRequest, ());
 
 /// This method returns a list of all organizations associated with a service desk.
 ///
@@ -825,6 +847,8 @@ impl<'a> GetServiceDeskOrganizationsRequest<'a> {
     }
 }
 
+await_request!(GetServiceDeskOrganizationsRequest, Page<Organization>);
+
 /// This method adds an organization to a service desk. If the organization ID is already associated with the service desk, no change is made and the resource returns a 204 success code.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk's agent.
@@ -870,6 +894,8 @@ impl<'a> AddOrganizationRequest<'a> {
     }
 }
 
+await_request!(AddOrganizationRequest, ());
+
 /// This method removes an organization from a service desk. If the organization ID does not match an organization associated with the service desk, no change is made and the resource returns a 204 success code.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk's agent.
@@ -914,3 +940,5 @@ impl<'a> RemoveOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveOrganizationRequest, ());

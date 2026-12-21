@@ -545,6 +545,8 @@ impl<'a> StoreDevelopmentInformationRequest<'a> {
     }
 }
 
+await_request!(StoreDevelopmentInformationRequest, StoreDevelopmentInformation);
+
 /// For the specified repository ID, retrieves the repository and the most recent 400 development information entities. The result will be what is currently stored, ignoring any pending updates or deletes.
 #[derive(Clone)]
 pub struct GetRepositoryRequest<'a> {
@@ -577,6 +579,8 @@ impl<'a> GetRepositoryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRepositoryRequest, GetRepository);
 
 /// Deletes the repository data stored by the given ID and all related development information entities. Deletion is performed asynchronously.
 #[derive(Clone)]
@@ -617,6 +621,8 @@ impl<'a> DeleteRepositoryRequest<'a> {
     }
 }
 
+await_request!(DeleteRepositoryRequest, ());
+
 /// Deletes development information entities which have all the provided properties. Repositories which have properties that match ALL of the properties (i.e. treated as an AND), and all their related development information (such as commits, branches and pull requests), will be deleted. For example if request is `DELETE bulk?accountId=123&projectId=ABC` entities which have properties `accountId=123` and `projectId=ABC` will be deleted. Optional param `_updateSequenceId` is no longer supported. Deletion is performed asynchronously: specified entities will eventually be removed from Jira.
 #[derive(Clone)]
 pub struct DeleteByPropertiesRequest<'a> {
@@ -654,6 +660,8 @@ impl<'a> DeleteByPropertiesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteByPropertiesRequest, ());
 
 /// Checks if repositories which have all the provided properties exists. For example, if request is `GET existsByProperties?accountId=123&projectId=ABC` then result will be positive only if there is at least one repository with both properties `accountId=123` and `projectId=ABC`. Special property `_updateSequenceId` can be used to filter all entities with updateSequenceId less or equal than the value specified. In addition to the optional `_updateSequenceId`, one or more query params must be supplied to specify properties to search by.
 #[derive(Clone)]
@@ -699,6 +707,8 @@ impl<'a> ExistsByPropertiesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ExistsByPropertiesRequest, ExistsByProperties);
 
 /// Deletes particular development information entity. Deletion is performed asynchronously.
 #[derive(Clone)]
@@ -757,3 +767,5 @@ impl<'a> DeleteEntityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteEntityRequest, ());

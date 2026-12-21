@@ -87,6 +87,8 @@ impl<'a> GetApprovalByIdRequest<'a> {
     }
 }
 
+await_request!(GetApprovalByIdRequest, Approval);
+
 /// Answer a pending approval.
 #[derive(Clone)]
 pub struct AnswerApprovalRequest<'a> {
@@ -149,6 +151,8 @@ impl<'a> AnswerApprovalRequest<'a> {
     }
 }
 
+await_request!(AnswerApprovalRequest, Approval);
+
 /// Returns approval comment config for a given approval ID.
 #[derive(Clone)]
 pub struct GetApprovalCommentConfigRequest<'a> {
@@ -190,6 +194,8 @@ impl<'a> GetApprovalCommentConfigRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApprovalCommentConfigRequest, ApprovalCommentConfig);
 
 /// Returns all approvals on a request, for a given request Id/key.
 #[derive(Clone)]
@@ -275,3 +281,5 @@ impl<'a> GetApprovalsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApprovalsRequest, Page<Approval>);

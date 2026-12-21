@@ -82,6 +82,8 @@ impl<'a> RankIssuesRequest<'a> {
     }
 }
 
+await_request!(RankIssuesRequest, Option<PartialSuccess>);
+
 /// Returns a single issue, for a given issue Id or issue key. Issues returned from this resource include Agile fields, like sprint, closedSprints, flagged, and epic.
 #[derive(Clone)]
 pub struct IssueGetIssueRequest<'a> {
@@ -154,6 +156,8 @@ impl<'a> IssueGetIssueRequest<'a> {
     }
 }
 
+await_request!(IssueGetIssueRequest, Issue);
+
 /// Returns the estimation of the issue and a fieldId of the field that is used for it.
 /// Original time internally stores and returns the estimation as a number of seconds.
 /// The field used for estimation on the given board can be obtained from board configuration resource.
@@ -202,6 +206,8 @@ impl<'a> GetIssueEstimationForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueEstimationForBoardRequest, FieldValue);
 
 /// Updates the estimation of the issue. boardId param is required. This param determines which field will be updated on a issue.
 /// Note that this resource changes the estimation field of the issue regardless of appearance the field on the screen.
@@ -269,3 +275,5 @@ impl<'a> EstimateIssueForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(EstimateIssueForBoardRequest, FieldValue);

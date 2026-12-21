@@ -1,3 +1,5 @@
+#![expect(deprecated, reason = "This suite covers the legacy Jira Audit Records API")]
+
 use crate::harness::{cloud, is_not_entitled, rendered_option};
 
 #[tokio::test]

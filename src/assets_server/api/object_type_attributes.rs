@@ -68,6 +68,8 @@ impl<'a> DeleteObjectTypeAttributeRequest<'a> {
     }
 }
 
+await_request!(DeleteObjectTypeAttributeRequest, ());
+
 /// Store an object type attribute.
 #[derive(Clone)]
 pub struct StoreObjectTypeAttributeRequest<'a> {
@@ -116,6 +118,8 @@ impl<'a> StoreObjectTypeAttributeRequest<'a> {
     }
 }
 
+await_request!(StoreObjectTypeAttributeRequest, ObjectTypeAttribute);
+
 /// Update an object type attribute.
 #[derive(Clone)]
 pub struct UpdateObjectTypeAttributeRequest<'a> {
@@ -163,3 +167,5 @@ impl<'a> UpdateObjectTypeAttributeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateObjectTypeAttributeRequest, ObjectTypeAttribute);

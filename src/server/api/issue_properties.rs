@@ -79,6 +79,8 @@ impl<'a> GetIssuePropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetIssuePropertyKeysRequest, PropertyKeys);
+
 /// **Experimental.** Returns the value of the property with a given key from the issue identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetIssuePropertyRequest<'a> {
@@ -120,6 +122,8 @@ impl<'a> GetIssuePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuePropertyRequest, EntityProperty);
 
 /// **Experimental.** Sets the value of the specified issue's property.
 #[derive(Clone)]
@@ -167,6 +171,8 @@ impl<'a> SetIssuePropertyRequest<'a> {
     }
 }
 
+await_request!(SetIssuePropertyRequest, ());
+
 /// **Experimental.** Removes the property from the issue identified by the key or by the id.
 #[derive(Clone)]
 pub struct DeleteIssuePropertyRequest<'a> {
@@ -208,3 +214,5 @@ impl<'a> DeleteIssuePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssuePropertyRequest, ());

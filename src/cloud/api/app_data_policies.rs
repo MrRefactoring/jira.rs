@@ -52,6 +52,8 @@ impl<'a> GetPolicyRequest<'a> {
     }
 }
 
+await_request!(GetPolicyRequest, WorkspaceDataPolicy);
+
 /// Returns data policies for the projects specified in the request.
 #[derive(Clone)]
 pub struct GetPoliciesRequest<'a> {
@@ -94,3 +96,5 @@ impl<'a> GetPoliciesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPoliciesRequest, ProjectDataPolicies);

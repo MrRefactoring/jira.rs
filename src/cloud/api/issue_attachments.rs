@@ -181,6 +181,8 @@ impl<'a> GetAttachmentContentRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentContentRequest, bytes::Bytes);
+
 /// Returns the attachment settings, that is, whether attachments are enabled and the maximum attachment size allowed.
 ///
 /// Note that there are also [project permissions](https://confluence.atlassian.com/x/yodKLg) that restrict whether users can create and delete attachments.
@@ -216,6 +218,8 @@ impl<'a> GetAttachmentMetaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAttachmentMetaRequest, AttachmentSettings);
 
 /// Returns the thumbnail of an attachment.
 ///
@@ -312,6 +316,8 @@ impl<'a> GetAttachmentThumbnailRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentThumbnailRequest, bytes::Bytes);
+
 /// Returns the metadata for an attachment. Note that the attachment itself is not returned.
 ///
 /// This operation can be accessed anonymously.
@@ -353,6 +359,8 @@ impl<'a> GetAttachmentRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentRequest, AttachmentMetadata);
+
 /// Deletes an attachment from an issue.
 ///
 /// This operation can be accessed anonymously.
@@ -392,6 +400,8 @@ impl<'a> RemoveAttachmentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveAttachmentRequest, ());
 
 /// **Experimental.** Returns the metadata for the contents of an attachment, if it is an archive, and metadata for the attachment itself. For example, if the attachment is a ZIP archive, then information about the files in the archive is returned and metadata for the ZIP archive. Currently, only the ZIP archive format is supported.
 ///
@@ -436,6 +446,8 @@ impl<'a> ExpandAttachmentForHumansRequest<'a> {
     }
 }
 
+await_request!(ExpandAttachmentForHumansRequest, AttachmentArchiveMetadataReadable);
+
 /// **Experimental.** Returns the metadata for the contents of an attachment, if it is an archive. For example, if the attachment is a ZIP archive, then information about the files in the archive is returned. Currently, only the ZIP archive format is supported.
 ///
 /// Use this operation if you are processing the data without presenting it to the user, as this operation only returns the metadata for the contents of the attachment. Otherwise, to retrieve data to present to the user, use [ Get all metadata for an expanded attachment](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-attachment/#api-rest-api-3-attachment-id-expand-human-get) which also returns the metadata for the attachment itself, such as the attachment's ID and name.
@@ -478,6 +490,8 @@ impl<'a> ExpandAttachmentForMachinesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ExpandAttachmentForMachinesRequest, AttachmentArchiveImpl);
 
 /// Adds one or more attachments to an issue.
 ///
@@ -544,3 +558,5 @@ impl<'a> AddAttachmentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddAttachmentRequest, Vec<Attachment>);

@@ -105,6 +105,8 @@ impl<'a> FetchMigrationTaskRequest<'a> {
     }
 }
 
+await_request!(FetchMigrationTaskRequest, TaskProgress);
+
 /// Submits a request to trigger migration of connect issue field to its Forge custom field counterpart.
 ///
 /// When migrating a Connect app to Forge, [Issue Field](https://developer.atlassian.com/cloud/jira/software/modules/issue-field/) modules
@@ -176,3 +178,5 @@ impl<'a> SubmitTaskRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitTaskRequest, ());

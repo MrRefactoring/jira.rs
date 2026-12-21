@@ -60,6 +60,8 @@ impl<'a> LinkIssuesRequest<'a> {
     }
 }
 
+await_request!(LinkIssuesRequest, ());
+
 /// Returns an issue link with the specified id.
 #[derive(Clone)]
 pub struct GetIssueLinkRequest<'a> {
@@ -93,6 +95,8 @@ impl<'a> GetIssueLinkRequest<'a> {
     }
 }
 
+await_request!(GetIssueLinkRequest, IssueLink);
+
 /// Deletes an issue link with the specified id.
 #[derive(Clone)]
 pub struct DeleteIssueLinkRequest<'a> {
@@ -125,3 +129,5 @@ impl<'a> DeleteIssueLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueLinkRequest, ());

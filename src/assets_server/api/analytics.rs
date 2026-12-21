@@ -47,3 +47,5 @@ impl<'a> GetSchemaAnalyticsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSchemaAnalyticsRequest, Vec<SchemaStats>);

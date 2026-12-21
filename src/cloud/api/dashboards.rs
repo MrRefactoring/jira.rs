@@ -385,6 +385,8 @@ impl<'a> GetAllDashboardsRequest<'a> {
     }
 }
 
+await_request!(GetAllDashboardsRequest, PageOfDashboards);
+
 /// **Experimental.** Creates a dashboard.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -439,6 +441,8 @@ impl<'a> CreateDashboardRequest<'a> {
     }
 }
 
+await_request!(CreateDashboardRequest, Dashboard);
+
 /// **Experimental.** Bulk edit dashboards. Maximum number of dashboards to be edited at the same time is 100.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
@@ -484,6 +488,8 @@ impl<'a> BulkEditDashboardsRequest<'a> {
     }
 }
 
+await_request!(BulkEditDashboardsRequest, BulkEditShareableEntityResponse);
+
 /// **Experimental.** Gets a list of all available gadgets that can be added to all dashboards.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -515,6 +521,8 @@ impl<'a> GetAllAvailableDashboardGadgetsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllAvailableDashboardGadgetsRequest, AvailableDashboardGadgetsResponse);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of dashboards. This operation is similar to [Get dashboards](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-dashboard/#api-rest-api-3-dashboard-get) except that the results can be refined to include dashboards that have specific attributes. For example, dashboards with a particular name. When multiple attributes are specified only filters matching all attributes are returned.
 ///
@@ -739,6 +747,8 @@ impl<'a> GetDashboardsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetDashboardsPaginatedRequest, Page<Dashboard>);
+
 /// **Experimental.** Returns a list of dashboard gadgets on a dashboard.
 ///
 /// This operation returns:
@@ -822,6 +832,8 @@ impl<'a> GetAllGadgetsRequest<'a> {
     }
 }
 
+await_request!(GetAllGadgetsRequest, DashboardGadgetResponse);
+
 /// **Experimental.** Adds a gadget to a dashboard.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None.
@@ -868,6 +880,8 @@ impl<'a> AddGadgetRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddGadgetRequest, DashboardGadget);
 
 /// **Experimental.** Changes the title, position, and color of the gadget on a dashboard.
 ///
@@ -918,6 +932,8 @@ impl<'a> UpdateGadgetRequest<'a> {
     }
 }
 
+await_request!(UpdateGadgetRequest, ());
+
 /// **Experimental.** Removes a dashboard gadget from a dashboard.
 ///
 /// When a gadget is removed from a dashboard, other gadgets in the same column are moved up to fill the emptied position.
@@ -955,6 +971,8 @@ impl<'a> RemoveGadgetRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveGadgetRequest, ());
 
 /// Returns the keys of all properties for a dashboard item.
 ///
@@ -997,6 +1015,8 @@ impl<'a> GetDashboardItemPropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardItemPropertyKeysRequest, PropertyKeys);
 
 /// Returns the key and value of a dashboard item property.
 ///
@@ -1052,6 +1072,8 @@ impl<'a> GetDashboardItemPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardItemPropertyRequest, EntityProperty);
 
 /// Sets the value of a dashboard item property. Use this resource in apps to store custom data against a dashboard item.
 ///
@@ -1120,6 +1142,8 @@ impl<'a> SetDashboardItemPropertyRequest<'a> {
     }
 }
 
+await_request!(SetDashboardItemPropertyRequest, ());
+
 /// Deletes a dashboard item property.
 ///
 /// This operation can be accessed anonymously.
@@ -1169,6 +1193,8 @@ impl<'a> DeleteDashboardItemPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteDashboardItemPropertyRequest, ());
+
 /// Returns a dashboard.
 ///
 /// This operation can be accessed anonymously.
@@ -1207,6 +1233,8 @@ impl<'a> GetDashboardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDashboardRequest, Dashboard);
 
 /// **Experimental.** Updates a dashboard, replacing all the dashboard details with those provided.
 ///
@@ -1268,6 +1296,8 @@ impl<'a> UpdateDashboardRequest<'a> {
     }
 }
 
+await_request!(UpdateDashboardRequest, Dashboard);
+
 /// **Experimental.** Deletes a dashboard.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None
@@ -1304,6 +1334,8 @@ impl<'a> DeleteDashboardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDashboardRequest, ());
 
 /// **Experimental.** Copies a dashboard. Any values provided in the `dashboard` parameter replace those in the copied dashboard.
 ///
@@ -1364,3 +1396,5 @@ impl<'a> CopyDashboardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CopyDashboardRequest, Dashboard);

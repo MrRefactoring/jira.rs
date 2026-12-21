@@ -88,3 +88,5 @@ impl<'a> FindObjectTicketsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectTicketsRequest, Tickets);

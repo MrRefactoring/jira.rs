@@ -55,3 +55,5 @@ impl<'a> ReleaseRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReleaseRequest, ());

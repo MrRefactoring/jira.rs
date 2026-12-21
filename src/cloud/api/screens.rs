@@ -187,6 +187,8 @@ impl<'a> GetScreensForFieldRequest<'a> {
     }
 }
 
+await_request!(GetScreensForFieldRequest, Page<ScreenWithTab>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of all screens or those specified by one or more screen IDs.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -318,6 +320,8 @@ impl<'a> GetScreensRequest<'a> {
     }
 }
 
+await_request!(GetScreensRequest, Page<Screen>);
+
 /// **Experimental.** Creates a screen with a default field tab.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -357,6 +361,8 @@ impl<'a> CreateScreenRequest<'a> {
     }
 }
 
+await_request!(CreateScreenRequest, Screen);
+
 /// Adds a field to the default tab of the default screen.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -391,6 +397,8 @@ impl<'a> AddFieldToDefaultScreenRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddFieldToDefaultScreenRequest, ());
 
 /// **Experimental.** Updates a screen. Only screens used in classic projects can be updated.
 ///
@@ -435,6 +443,8 @@ impl<'a> UpdateScreenRequest<'a> {
     }
 }
 
+await_request!(UpdateScreenRequest, Screen);
+
 /// **Experimental.** Deletes a screen. A screen cannot be deleted if it is used in a screen scheme, workflow, or workflow draft.
 ///
 /// Only screens used in classic projects can be deleted.
@@ -470,6 +480,8 @@ impl<'a> DeleteScreenRequest<'a> {
     }
 }
 
+await_request!(DeleteScreenRequest, ());
+
 /// Returns the fields that can be added to a tab on a screen.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -504,3 +516,5 @@ impl<'a> GetAvailableScreenFieldsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvailableScreenFieldsRequest, Vec<ScreenableField>);

@@ -120,6 +120,8 @@ impl<'a> GetPrioritySchemesRequest<'a> {
     }
 }
 
+await_request!(GetPrioritySchemesRequest, PrioritySchemeList);
+
 /// **Experimental.** Creates new priority scheme.
 #[derive(Clone)]
 pub struct CreatePrioritySchemeRequest<'a> {
@@ -158,6 +160,8 @@ impl<'a> CreatePrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(CreatePrioritySchemeRequest, PriorityScheme);
+
 /// **Experimental.** Gets a full representation of a priority scheme in JSON format.
 #[derive(Clone)]
 pub struct GetPrioritySchemeRequest<'a> {
@@ -190,6 +194,8 @@ impl<'a> GetPrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPrioritySchemeRequest, PriorityScheme);
 
 /// **Experimental.** Updates a priority scheme. Update will be rejected if issue migration would be needed as a result of scheme update. Priority scheme update with migration is possible from the UI.
 #[derive(Clone)]
@@ -232,6 +238,8 @@ impl<'a> UpdatePrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(UpdatePrioritySchemeRequest, PriorityScheme);
+
 /// **Experimental.** Deletes a priority scheme. All projects using deleted scheme will use default priority scheme afterwards.
 #[derive(Clone)]
 pub struct DeletePrioritySchemeRequest<'a> {
@@ -264,3 +272,5 @@ impl<'a> DeletePrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePrioritySchemeRequest, ());

@@ -138,6 +138,8 @@ impl<'a> GetRequestTypeFieldsRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypeFieldsRequest, CustomerRequestCreateMeta);
+
 /// Returns all request type groups from a service project, for a given service project Id. The groups will be in the same order as the order in which they appear on the customer portal
 #[derive(Clone)]
 pub struct GetRequestTypeGroupsRequest<'a> {
@@ -222,6 +224,8 @@ impl<'a> GetRequestTypeGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestTypeGroupsRequest, Page<RequestTypeGroup>);
 
 /// Returns all request types from a service project, for a given service project Id.
 #[derive(Clone)]
@@ -341,6 +345,8 @@ impl<'a> GetRequestTypesRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypesRequest, Page<RequestType>);
+
 /// Creates a new request type for a given service project. Certain fields cannot be specified on creation. These fields are given default values instead, as shown below.
 ///
 /// Request Type icon - Question mark icon
@@ -408,6 +414,8 @@ impl<'a> CreateRequestTypeRequest<'a> {
     }
 }
 
+await_request!(CreateRequestTypeRequest, RequestType);
+
 /// Updates a request type for a given service project. Note Issue Type cannot be changed.
 ///
 ///
@@ -464,6 +472,8 @@ impl<'a> UpdateRequestTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateRequestTypeRequest, RequestType);
 
 /// Returns a request type for a given request type Id.
 #[derive(Clone)]
@@ -525,6 +535,8 @@ impl<'a> GetRequestTypeByIdRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypeByIdRequest, RequestType);
+
 /// Deletes a request type for a given service project.
 ///
 ///
@@ -572,3 +584,5 @@ impl<'a> DeleteRequestTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRequestTypeRequest, ());

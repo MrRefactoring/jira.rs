@@ -90,6 +90,8 @@ impl<'a> GetOrgsRequest<'a> {
     }
 }
 
+await_request!(GetOrgsRequest, OrgPage);
+
 /// Returns information about a single organization by ID
 ///
 /// #### Scopes
@@ -125,3 +127,5 @@ impl<'a> GetOrgByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetOrgByIdRequest, Org);

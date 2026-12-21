@@ -238,6 +238,8 @@ impl<'a> GetFieldsRequest<'a> {
     }
 }
 
+await_request!(GetFieldsRequest, Vec<FieldDetails>);
+
 /// Creates a custom field.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -276,6 +278,8 @@ impl<'a> IssueFieldsCreateCustomFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(IssueFieldsCreateCustomFieldRequest, FieldDetails);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of fields for Classic Jira projects. The list can include:
 ///
@@ -465,6 +469,8 @@ impl<'a> GetFieldsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetFieldsPaginatedRequest, Page<Field>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of fields in the trash. The list may be restricted to fields whose field name or description partially match a string.
 ///
 /// Only custom fields can be queried, `type` must be set to `custom`.
@@ -598,6 +604,8 @@ impl<'a> GetTrashedFieldsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetTrashedFieldsPaginatedRequest, Page<Field>);
+
 /// Updates a custom field.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -644,6 +652,8 @@ impl<'a> UpdateCustomFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateCustomFieldRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of project associations for the given custom field. Each association contains the ID of a project the field is associated with.
 ///
@@ -725,6 +735,8 @@ impl<'a> GetFieldProjectAssociationsRequest<'a> {
     }
 }
 
+await_request!(GetFieldProjectAssociationsRequest, Page<FieldProjectAssociation>);
+
 /// Deletes a custom field. The custom field is deleted whether it is in the trash or not. See [Edit or delete a custom field](https://confluence.atlassian.com/x/Z44fOw) for more information on trashing and deleting custom fields.
 ///
 /// This operation is [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
@@ -762,6 +774,8 @@ impl<'a> DeleteCustomFieldRequest<'a> {
     }
 }
 
+await_request!(DeleteCustomFieldRequest, TaskProgressObject);
+
 /// Restores a custom field from trash. See [Edit or delete a custom field](https://confluence.atlassian.com/x/Z44fOw) for more information on trashing and deleting custom fields.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -797,6 +811,8 @@ impl<'a> RestoreCustomFieldRequest<'a> {
     }
 }
 
+await_request!(RestoreCustomFieldRequest, ());
+
 /// Moves a custom field to trash. See [Edit or delete a custom field](https://confluence.atlassian.com/x/Z44fOw) for more information on trashing and deleting custom fields.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -831,6 +847,8 @@ impl<'a> TrashCustomFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(TrashCustomFieldRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of fields for the requested projects and work types.
 ///
@@ -940,3 +958,5 @@ impl<'a> GetProjectFieldsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectFieldsRequest, Page<ProjectField>);

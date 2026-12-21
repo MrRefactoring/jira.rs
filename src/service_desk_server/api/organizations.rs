@@ -146,6 +146,8 @@ impl<'a> GetUsersInOrganizationRequest<'a> {
     }
 }
 
+await_request!(GetUsersInOrganizationRequest, Page<User>);
+
 /// Adds users to an organization.
 #[derive(Clone)]
 pub struct AddUsersToOrganizationRequest<'a> {
@@ -197,6 +199,8 @@ impl<'a> AddUsersToOrganizationRequest<'a> {
     }
 }
 
+await_request!(AddUsersToOrganizationRequest, ());
+
 /// Removes users from an organization.
 #[derive(Clone)]
 pub struct RemoveUsersFromOrganizationRequest<'a> {
@@ -247,6 +251,8 @@ impl<'a> RemoveUsersFromOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveUsersFromOrganizationRequest, ());
 
 /// Preview the cleanup of empty organizations, with the same support parameters.
 #[derive(Clone)]
@@ -313,6 +319,8 @@ impl<'a> PreviewCleanUpOrganizationsRequest<'a> {
     }
 }
 
+await_request!(PreviewCleanUpOrganizationsRequest, Vec<CustomerOrganization>);
+
 /// Deletes empty organizations, optionally delete organizations that have no active users, or are not attached to any projects.
 #[derive(Clone)]
 pub struct CleanUpOrganizationsRequest<'a> {
@@ -375,6 +383,8 @@ impl<'a> CleanUpOrganizationsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CleanUpOrganizationsRequest, f64);
 
 /// Returns a list of organizations in the Jira instance.If the user is not an agent, the resource returns a list of organizations the user is a member of.
 #[derive(Clone)]
@@ -455,6 +465,8 @@ impl<'a> GetOrganizationsRequest<'a> {
     }
 }
 
+await_request!(GetOrganizationsRequest, Page<Organization>);
+
 /// To create an organization Jira administrator global permission or agent permission is required depending on the settings
 #[derive(Clone)]
 pub struct CreateOrganizationRequest<'a> {
@@ -500,6 +512,8 @@ impl<'a> CreateOrganizationRequest<'a> {
     }
 }
 
+await_request!(CreateOrganizationRequest, Organization);
+
 /// Returns an organization for a given organization ID.
 #[derive(Clone)]
 pub struct GetOrganizationRequest<'a> {
@@ -533,6 +547,8 @@ impl<'a> GetOrganizationRequest<'a> {
     }
 }
 
+await_request!(GetOrganizationRequest, Organization);
+
 /// Deletes an organization for a given organization ID.
 #[derive(Clone)]
 pub struct DeleteOrganizationRequest<'a> {
@@ -565,3 +581,5 @@ impl<'a> DeleteOrganizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteOrganizationRequest, ());

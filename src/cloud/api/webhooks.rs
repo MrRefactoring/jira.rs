@@ -140,6 +140,8 @@ impl<'a> GetDynamicWebhooksForAppRequest<'a> {
     }
 }
 
+await_request!(GetDynamicWebhooksForAppRequest, Page<Webhook>);
+
 /// Registers webhooks.
 ///
 /// **NOTE:** for non-public OAuth apps, webhooks are delivered only if there is a match between the app owner and the user who registered a dynamic webhook.
@@ -181,6 +183,8 @@ impl<'a> RegisterDynamicWebhooksRequest<'a> {
     }
 }
 
+await_request!(RegisterDynamicWebhooksRequest, ContainerForRegisteredWebhooks);
+
 /// Removes webhooks by ID. Only webhooks registered by the calling app are removed. If webhooks created by other apps are specified, they are ignored.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/#connect-apps) and [OAuth 2.0](https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps) apps can use this operation.
@@ -219,6 +223,8 @@ impl<'a> DeleteWebhookByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWebhookByIdRequest, ());
 
 /// **Experimental.** Returns webhooks that have recently failed to be delivered to the requesting app after the maximum number of retries.
 ///
@@ -284,6 +290,8 @@ impl<'a> GetFailedWebhooksRequest<'a> {
     }
 }
 
+await_request!(GetFailedWebhooksRequest, FailedWebhooks);
+
 /// Extends the life of webhook. Webhooks registered through the REST API expire after 30 days. Call this operation to keep them alive.
 ///
 /// Unrecognized webhook IDs (those that are not found or belong to other apps) are ignored.
@@ -325,3 +333,5 @@ impl<'a> RefreshWebhooksRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RefreshWebhooksRequest, WebhooksExpirationDate);

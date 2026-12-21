@@ -108,6 +108,8 @@ impl<'a> AddActorUsersRequest<'a> {
     }
 }
 
+await_request!(AddActorUsersRequest, ProjectRole);
+
 /// Updates a project role to include the specified actors (users or groups). Can be also used to clear roles to not include any users or groups. For user actors, their usernames should be used.
 #[derive(Clone)]
 pub struct SetActorsRequest<'a> {
@@ -153,6 +155,8 @@ impl<'a> SetActorsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetActorsRequest, ProjectRole);
 
 /// Deletes actors (users or groups) from a project role.
 #[derive(Clone)]
@@ -218,6 +222,8 @@ impl<'a> DeleteActorRequest<'a> {
     }
 }
 
+await_request!(DeleteActorRequest, ());
+
 /// Gets default actors for the given role.
 #[derive(Clone)]
 pub struct GetProjectRoleActorsForRoleRequest<'a> {
@@ -248,6 +254,8 @@ impl<'a> GetProjectRoleActorsForRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRoleActorsForRoleRequest, ProjectRoleActors);
 
 /// Adds default actors to the given role. The request data should contain a list of usernames or a list of groups to add.
 #[derive(Clone)]
@@ -282,6 +290,8 @@ impl<'a> AddProjectRoleActorsToRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddProjectRoleActorsToRoleRequest, ProjectRoleActors);
 
 /// Removes default actor from the given role.
 #[derive(Clone)]
@@ -341,3 +351,5 @@ impl<'a> DeleteProjectRoleActorsFromRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectRoleActorsFromRoleRequest, ProjectRoleActors);

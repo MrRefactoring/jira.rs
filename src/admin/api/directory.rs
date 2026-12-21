@@ -151,3 +151,5 @@ impl<'a> GetDirectoriesForOrgRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDirectoriesForOrgRequest, MultiDirectoryUserDirectoryPage);

@@ -200,6 +200,8 @@ impl<'a> GetAllIssueFieldOptionsRequest<'a> {
     }
 }
 
+await_request!(GetAllIssueFieldOptionsRequest, Page<IssueFieldOption>);
+
 /// Creates an option for a select list issue field.
 ///
 /// Note that this operation **only works for issue field select list options added by Connect apps**, it cannot be used with issue field select list options created in Jira or using operations from the [Issue custom field options](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#api-group-Issue-custom-field-options) resource.
@@ -250,6 +252,8 @@ impl<'a> CreateIssueFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueFieldOptionRequest, IssueFieldOption);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of options for a select list issue field that can be viewed and selected by the user.
 ///
@@ -345,6 +349,8 @@ impl<'a> GetSelectableIssueFieldOptionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSelectableIssueFieldOptionsRequest, Page<IssueFieldOption>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of options for a select list issue field that can be viewed by the user.
 ///
@@ -444,6 +450,8 @@ impl<'a> GetVisibleIssueFieldOptionsRequest<'a> {
     }
 }
 
+await_request!(GetVisibleIssueFieldOptionsRequest, Page<IssueFieldOption>);
+
 /// Returns an option from a select list issue field.
 ///
 /// Note that this operation **only works for issue field select list options added by Connect apps**, it cannot be used with issue field select list options created in Jira or using operations from the [Issue custom field options](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#api-group-Issue-custom-field-options) resource.
@@ -485,6 +493,8 @@ impl<'a> GetIssueFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueFieldOptionRequest, IssueFieldOption);
 
 /// Updates or creates an option for a select list issue field. This operation requires that the option ID is provided when creating an option, therefore, the option ID needs to be specified as a path and body parameter. The option ID provided in the path and body must be identical.
 ///
@@ -541,6 +551,8 @@ impl<'a> UpdateIssueFieldOptionRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueFieldOptionRequest, IssueFieldOption);
+
 /// Deletes an option from a select list issue field.
 ///
 /// Note that this operation **only works for issue field select list options added by Connect apps**, it cannot be used with issue field select list options created in Jira or using operations from the [Issue custom field options](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#api-group-Issue-custom-field-options) resource.
@@ -582,6 +594,8 @@ impl<'a> DeleteIssueFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueFieldOptionRequest, ());
 
 /// Deselects an issue-field select-list option from all issues where it is selected. A different option can be selected to replace the deselected option. The update can also be limited to a smaller set of issues by using a JQL query.
 ///
@@ -690,3 +704,5 @@ impl<'a> ReplaceIssueFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReplaceIssueFieldOptionRequest, TaskProgressRemoveOptionFromIssuesResult);

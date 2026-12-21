@@ -65,6 +65,8 @@ impl<'a> GetAttachmentsRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentsRequest, Vec<Attachment>);
+
 /// Add an attachment to an object by object ID.
 #[derive(Clone)]
 pub struct AddAttachmentsRequest<'a> {
@@ -119,6 +121,8 @@ impl<'a> AddAttachmentsRequest<'a> {
     }
 }
 
+await_request!(AddAttachmentsRequest, Vec<UploadedAttachment>);
+
 /// Delete an attachment by attachment ID.
 #[derive(Clone)]
 pub struct DeleteAttachmentRequest<'a> {
@@ -151,3 +155,5 @@ impl<'a> DeleteAttachmentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteAttachmentRequest, Attachment);

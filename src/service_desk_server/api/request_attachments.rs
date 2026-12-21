@@ -102,6 +102,8 @@ impl<'a> CreateAttachmentRequest<'a> {
     }
 }
 
+await_request!(CreateAttachmentRequest, AttachmentCreateResult);
+
 /// Create one or more temporary attachments, which can later be converted into permanent attachments on Create attachment.
 ///
 /// On successful execution, this resource will return a list of temporary attachment IDs, which are used in subsequent calls to convert the attachments into permanent attachments.
@@ -169,3 +171,5 @@ impl<'a> AttachTemporaryFileRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AttachTemporaryFileRequest, CreateTemporaryWebAttachmentResult);

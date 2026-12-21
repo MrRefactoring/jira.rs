@@ -96,6 +96,8 @@ impl<'a> GetAllScreenTabFieldsRequest<'a> {
     }
 }
 
+await_request!(GetAllScreenTabFieldsRequest, Vec<ScreenableField>);
+
 /// Adds field to the given tab.
 #[derive(Clone)]
 pub struct AddScreenTabFieldRequest<'a> {
@@ -132,6 +134,8 @@ impl<'a> AddScreenTabFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddScreenTabFieldRequest, ScreenableField);
 
 /// Removes field from given tab.
 #[derive(Clone)]
@@ -172,6 +176,8 @@ impl<'a> RemoveScreenTabFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveScreenTabFieldRequest, ());
 
 /// Moves field on the given tab.
 #[derive(Clone)]
@@ -221,3 +227,5 @@ impl<'a> MoveScreenTabFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveScreenTabFieldRequest, ());

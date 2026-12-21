@@ -50,3 +50,5 @@ impl<'a> GetCustomFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCustomFieldOptionRequest, CustomFieldOption);

@@ -94,6 +94,8 @@ impl<'a> LoadObjectRequest<'a> {
     }
 }
 
+await_request!(LoadObjectRequest, AssetObject);
+
 /// Update an existing object in Assets
 #[derive(Clone)]
 pub struct UpdateObjectRequest<'a> {
@@ -135,6 +137,8 @@ impl<'a> UpdateObjectRequest<'a> {
     }
 }
 
+await_request!(UpdateObjectRequest, AssetObject);
+
 /// Delete the referenced object
 #[derive(Clone)]
 pub struct DeleteObjectRequest<'a> {
@@ -168,6 +172,8 @@ impl<'a> DeleteObjectRequest<'a> {
     }
 }
 
+await_request!(DeleteObjectRequest, AssetObject);
+
 /// List all attributes for the given object
 #[derive(Clone)]
 pub struct FindObjectAttributesRequest<'a> {
@@ -200,6 +206,8 @@ impl<'a> FindObjectAttributesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectAttributesRequest, Vec<ObjectAttribute>);
 
 /// Retrieve the history entries for this object
 #[derive(Clone)]
@@ -247,6 +255,8 @@ impl<'a> FindObjectHistoryRequest<'a> {
     }
 }
 
+await_request!(FindObjectHistoryRequest, Vec<ObjectHistory>);
+
 /// Find all references for an object
 #[derive(Clone)]
 pub struct FindObjectReferenceInfoRequest<'a> {
@@ -279,6 +289,8 @@ impl<'a> FindObjectReferenceInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectReferenceInfoRequest, Vec<ObjectReferenceTypeInfo>);
 
 /// Create a new object in Assets
 #[derive(Clone)]
@@ -316,6 +328,8 @@ impl<'a> CreateObjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateObjectRequest, AssetObject);
 
 /// Fetch Objects by AQL
 #[derive(Clone)]
@@ -410,6 +424,8 @@ impl<'a> FindObjectsByAqlRequest<'a> {
     }
 }
 
+await_request!(FindObjectsByAqlRequest, ObjectListInclTypeAttributesEntryResult);
+
 /// This API provides the total count of objects that match a specified AQL query. Please note that this operation may incur performance latency.
 #[derive(Clone)]
 pub struct CountObjectsByAqlRequest<'a> {
@@ -447,3 +463,5 @@ impl<'a> CountObjectsByAqlRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CountObjectsByAqlRequest, ObjectAQLTotalCountResult);

@@ -95,6 +95,8 @@ impl<'a> GetUserPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetUserPropertyKeysRequest, PropertyKeys);
+
 /// Returns the value of the property with a given key from the user identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetUserPropertyRequest<'a> {
@@ -153,6 +155,8 @@ impl<'a> GetUserPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserPropertyRequest, EntityProperty);
 
 /// Sets the value of the specified user's property.
 /// You can use this resource to store a custom data against the user identified by the key or by the id. The user
@@ -222,6 +226,8 @@ impl<'a> SetUserPropertyRequest<'a> {
     }
 }
 
+await_request!(SetUserPropertyRequest, ());
+
 /// Removes the property from the user identified by the key or by the id. The user who removes the property is required to have permissions to administer the user.
 #[derive(Clone)]
 pub struct DeleteUserPropertyRequest<'a> {
@@ -280,3 +286,5 @@ impl<'a> DeleteUserPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteUserPropertyRequest, ());

@@ -133,6 +133,8 @@ impl<'a> CreateWorkflowSchemeDraftFromParentRequest<'a> {
     }
 }
 
+await_request!(CreateWorkflowSchemeDraftFromParentRequest, WorkflowScheme);
+
 /// Returns the requested draft workflow scheme to the caller.
 #[derive(Clone)]
 pub struct GetWorkflowSchemeDraftRequest<'a> {
@@ -165,6 +167,8 @@ impl<'a> GetWorkflowSchemeDraftRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorkflowSchemeDraftRequest, WorkflowScheme);
 
 /// Update a draft workflow scheme. The draft will created if necessary. The body of the request is a representation of the workflow scheme. Values not passed are assumed to indicate no change for that field.
 #[derive(Clone)]
@@ -202,6 +206,8 @@ impl<'a> UpdateWorkflowSchemeDraftRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowSchemeDraftRequest, WorkflowScheme);
+
 /// Delete the passed draft workflow scheme.
 #[derive(Clone)]
 pub struct DeleteWorkflowSchemeDraftRequest<'a> {
@@ -235,6 +241,8 @@ impl<'a> DeleteWorkflowSchemeDraftRequest<'a> {
     }
 }
 
+await_request!(DeleteWorkflowSchemeDraftRequest, ());
+
 /// Return the default workflow from the passed draft workflow scheme to the caller.
 #[derive(Clone)]
 pub struct GetDraftDefaultWorkflowRequest<'a> {
@@ -267,6 +275,8 @@ impl<'a> GetDraftDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDraftDefaultWorkflowRequest, WorkflowScheme);
 
 /// Set the default workflow for the passed draft workflow scheme.
 #[derive(Clone)]
@@ -304,6 +314,8 @@ impl<'a> UpdateDraftDefaultWorkflowRequest<'a> {
     }
 }
 
+await_request!(UpdateDraftDefaultWorkflowRequest, WorkflowScheme);
+
 /// Remove the default workflow from the passed draft workflow scheme.
 #[derive(Clone)]
 pub struct DeleteDraftDefaultWorkflowRequest<'a> {
@@ -336,6 +348,8 @@ impl<'a> DeleteDraftDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDraftDefaultWorkflowRequest, WorkflowScheme);
 
 /// Returns the issue type mapping for the passed draft workflow scheme.
 #[derive(Clone)]
@@ -374,6 +388,8 @@ impl<'a> GetWorkflowSchemeDraftIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorkflowSchemeDraftIssueTypeRequest, IssueTypeWorkflowMapping);
 
 /// Set the issue type mapping for the passed draft scheme. The passed representation can have its updateDraftIfNeeded flag set to true to indicate that
 /// the draft should be created/updated when the actual scheme cannot be edited.
@@ -422,6 +438,8 @@ impl<'a> SetWorkflowSchemeDraftIssueTypeRequest<'a> {
     }
 }
 
+await_request!(SetWorkflowSchemeDraftIssueTypeRequest, WorkflowScheme);
+
 /// Remove the specified issue type mapping from the draft scheme.
 #[derive(Clone)]
 pub struct DeleteWorkflowSchemeDraftIssueTypeRequest<'a> {
@@ -459,6 +477,8 @@ impl<'a> DeleteWorkflowSchemeDraftIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeDraftIssueTypeRequest, WorkflowScheme);
 
 /// Returns the draft workflow mappings or requested mapping to the caller.
 #[derive(Clone)]
@@ -505,6 +525,8 @@ impl<'a> GetDraftWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDraftWorkflowRequest, WorkflowScheme);
 
 /// Update the draft scheme to include the passed mapping. The body is a representation of the workflow mapping. Values not passed are assumed to indicate no change for that field.
 #[derive(Clone)]
@@ -560,6 +582,8 @@ impl<'a> UpdateDraftWorkflowMappingRequest<'a> {
     }
 }
 
+await_request!(UpdateDraftWorkflowMappingRequest, WorkflowScheme);
+
 /// Delete the passed workflow from the draft workflow scheme.
 #[derive(Clone)]
 pub struct DeleteDraftWorkflowMappingRequest<'a> {
@@ -605,3 +629,5 @@ impl<'a> DeleteDraftWorkflowMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDraftWorkflowMappingRequest, WorkflowScheme);

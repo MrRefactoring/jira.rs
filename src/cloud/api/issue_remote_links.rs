@@ -177,6 +177,8 @@ impl<'a> GetRemoteIssueLinksRequest<'a> {
     }
 }
 
+await_request!(GetRemoteIssueLinksRequest, GetRemoteIssueLinks);
+
 /// Creates or updates a remote issue link for an issue.
 ///
 /// If a `globalId` is provided and a remote issue link with that global ID is found it is updated. Any fields without values in the request are set to null. Otherwise, the remote issue link is created.
@@ -233,6 +235,8 @@ impl<'a> CreateOrUpdateRemoteIssueLinkRequest<'a> {
     }
 }
 
+await_request!(CreateOrUpdateRemoteIssueLinkRequest, RemoteIssueLinkIdentifies);
+
 /// Deletes the remote issue link from the issue using the link's global ID. Where the global ID includes reserved URL characters these must be escaped in the request. For example, pass `system=http://www.mycompany.com/support&id=1` as `system%3Dhttp%3A%2F%2Fwww.mycompany.com%2Fsupport%26id%3D1`.
 ///
 /// This operation requires [issue linking to be active](https://confluence.atlassian.com/x/yoXKM).
@@ -277,6 +281,8 @@ impl<'a> DeleteRemoteIssueLinkByGlobalIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteIssueLinkByGlobalIdRequest, ());
 
 /// Returns a remote issue link for an issue.
 ///
@@ -324,6 +330,8 @@ impl<'a> GetRemoteIssueLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteIssueLinkByIdRequest, RemoteIssueLink);
 
 /// Updates a remote issue link for an issue.
 ///
@@ -387,6 +395,8 @@ impl<'a> UpdateRemoteIssueLinkRequest<'a> {
     }
 }
 
+await_request!(UpdateRemoteIssueLinkRequest, ());
+
 /// Deletes a remote issue link from an issue.
 ///
 /// This operation requires [issue linking to be active](https://confluence.atlassian.com/x/yoXKM).
@@ -433,3 +443,5 @@ impl<'a> DeleteRemoteIssueLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteIssueLinkByIdRequest, ());

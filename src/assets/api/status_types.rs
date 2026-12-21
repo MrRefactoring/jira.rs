@@ -80,6 +80,8 @@ impl<'a> FindStatusTypesRequest<'a> {
     }
 }
 
+await_request!(FindStatusTypesRequest, Vec<Status>);
+
 /// Create a new status
 #[derive(Clone)]
 pub struct CreateStatusTypeRequest<'a> {
@@ -117,6 +119,8 @@ impl<'a> CreateStatusTypeRequest<'a> {
     }
 }
 
+await_request!(CreateStatusTypeRequest, Status);
+
 /// Find a status by id
 #[derive(Clone)]
 pub struct GetStatusTypeRequest<'a> {
@@ -149,6 +153,8 @@ impl<'a> GetStatusTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusTypeRequest, Status);
 
 /// Update an existing status
 #[derive(Clone)]
@@ -191,6 +197,8 @@ impl<'a> UpdateStatusTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateStatusTypeRequest, Status);
+
 /// Delete an existing status
 #[derive(Clone)]
 pub struct DeleteStatusTypeRequest<'a> {
@@ -223,3 +231,5 @@ impl<'a> DeleteStatusTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteStatusTypeRequest, ());
