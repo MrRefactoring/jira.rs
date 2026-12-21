@@ -27,7 +27,7 @@ impl<'a> IndexingService<'a> {
         IsIndexSnapshotRunningRequest::new(self.client)
     }
 
-    /// Returns a summary of the index condition of the current node.
+    /// **Experimental.** Returns a summary of the index condition of the current node.
     /// The returned data consists of:
     /// - `nodeId` - Node identifier.
     /// - `reportTime` - Time of this report creation.
@@ -188,7 +188,7 @@ impl<'a> IsIndexSnapshotRunningRequest<'a> {
     }
 }
 
-/// Returns a summary of the index condition of the current node.
+/// **Experimental.** Returns a summary of the index condition of the current node.
 /// The returned data consists of:
 /// - `nodeId` - Node identifier.
 /// - `reportTime` - Time of this report creation.

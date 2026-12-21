@@ -44,6 +44,13 @@ impl<'a> IssuesService<'a> {
         GetBulkChangelogsRequest::new(self.client, bulk_changelog_request)
     }
 
+    /// **Experimental.** Returns all issue events.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_events(&self) -> GetEventsRequest<'a> {
+        GetEventsRequest::new(self.client)
+    }
+
     /// Creates an issue or, where the option to create subtasks is enabled in Jira, a subtask. A transition may be applied, to move the issue or subtask to a workflow step other than the default start step, and issue properties set.
     ///
     /// The content of the issue or subtask is defined using `update` and `fields`. The fields that can be set in the issue or subtask are determined using the [ Get create issue metadata](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-createmeta-get). These are the same fields that appear on the issue's create screen. Note that the `description`, `environment`, and any `textarea` type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (`textfield`) accept a string and don't handle Atlassian Document Format content.
@@ -58,6 +65,49 @@ impl<'a> IssuesService<'a> {
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Browse projects* and *Create issues* [project permissions](https://confluence.atlassian.com/x/yodKLg) for the project in which the issue or subtask is created.
     pub fn create_issue(&self, issue_update_details: IssueUpdateDetails) -> CreateIssueRequest<'a> {
         CreateIssueRequest::new(self.client, issue_update_details)
+    }
+
+    /// **Experimental.** Enables admins to archive up to 100,000 issues in a single request using JQL, returning the URL to check the status of the submitted request.
+    ///
+    /// You can use the [get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-get) and [cancel task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-cancel-post) APIs to manage the request.
+    ///
+    /// **Note that:**
+    ///
+    ///  *  you can't archive subtasks directly, only through their parent issues
+    ///  *  you can only archive issues from software, service management, and business projects
+    ///
+    /// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    ///
+    /// **License required:** Premium or Enterprise
+    ///
+    /// **Signed-in users only:** This API can't be accessed anonymously.
+    ///
+    /// **Rate limiting:** Only a single request per jira instance can be active at any given time.
+    pub fn archive_issues_async(
+        &self,
+        archive_issue_async_request: ArchiveIssueAsyncRequest,
+    ) -> ArchiveIssuesAsyncRequest<'a> {
+        ArchiveIssuesAsyncRequest::new(self.client, archive_issue_async_request)
+    }
+
+    /// **Experimental.** Enables admins to archive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) archived in the process and the errors encountered, if any.
+    ///
+    /// **Note that:**
+    ///
+    ///  *  you can't archive subtasks directly, only through their parent issues
+    ///  *  you can only archive issues from software, service management, and business projects
+    ///
+    /// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    ///
+    /// **License required:** Premium or Enterprise
+    ///
+    /// **Signed-in users only:** This API can't be accessed anonymously.
+    pub fn archive_issues(&self, issue_archival_sync_request: IssueArchivalSyncRequest) -> ArchiveIssuesRequest<'a> {
+        ArchiveIssuesRequest::new(self.client, issue_archival_sync_request)
     }
 
     /// Creates upto **50** issues and, where the option to create subtasks is enabled in Jira, subtasks. Transitions may be applied, to move the issues or subtasks to a workflow step other than the default start step, and issue properties set.
@@ -122,6 +172,49 @@ impl<'a> IssuesService<'a> {
         issue_type_id: impl Into<String>,
     ) -> GetCreateIssueMetaIssueTypeIdRequest<'a> {
         GetCreateIssueMetaIssueTypeIdRequest::new(self.client, project_id_or_key, issue_type_id)
+    }
+
+    /// **Experimental.** Returns all issues whose ADF (rich text) field data breaches the universal ADF size limit.
+    ///
+    /// Unlike the issue limit report, which reports issues breaching per-issue entity *count* limits, this endpoint reports issues whose ADF field *byte size* exceeds that limit. The reported ADF field types are `comment_adf`, `worklog_adf`, `customfield_adf`, `description_adf` and `environment_adf`. The reported value for each issue is the number of breaching entities for that field (always 1 for the single-value description and environment fields).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) is required for the project the issues are in. Results may be incomplete otherwise
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_issue_adf_limit_report(&self) -> GetIssueAdfLimitReportRequest<'a> {
+        GetIssueAdfLimitReportRequest::new(self.client)
+    }
+
+    /// **Experimental.** Returns all issues breaching and approaching per-issue limits.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) is required for the project the issues are in. Results may be incomplete otherwise
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_issue_limit_report(&self) -> GetIssueLimitReportRequest<'a> {
+        GetIssueLimitReportRequest::new(self.client)
+    }
+
+    /// **Experimental.** Enables admins to unarchive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) unarchived in the process and the errors encountered, if any.
+    ///
+    /// **Note that:**
+    ///
+    ///  *  you can't unarchive subtasks directly, only through their parent issues
+    ///  *  you can only unarchive issues from software, service management, and business projects
+    ///
+    /// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    ///
+    /// **License required:** Premium or Enterprise
+    ///
+    /// **Signed-in users only:** This API can't be accessed anonymously.
+    pub fn unarchive_issues(
+        &self,
+        issue_archival_sync_request: IssueArchivalSyncRequest,
+    ) -> UnarchiveIssuesRequest<'a> {
+        UnarchiveIssuesRequest::new(self.client, issue_archival_sync_request)
     }
 
     /// Returns the details for an issue.
@@ -301,6 +394,24 @@ impl<'a> IssuesService<'a> {
     ) -> DoTransitionRequest<'a> {
         DoTransitionRequest::new(self.client, issue_id_or_key, issue_update_details)
     }
+
+    /// **Experimental.** Enables admins to retrieve details of all archived issues. Upon a successful request, the admin who submitted it will receive an email with a link to download a CSV file with the issue details.
+    ///
+    /// Note that this API only exports the values of system fields and archival-specific fields (`ArchivedBy` and `ArchivedDate`). Custom fields aren't supported.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+    ///
+    /// **License required:** Premium or Enterprise
+    ///
+    /// **Signed-in users only:** This API can't be accessed anonymously.
+    ///
+    /// **Rate limiting:** Only a single request can be active at any given time.
+    pub fn export_archived_issues(
+        &self,
+        archived_issues_filter_request: ArchivedIssuesFilterRequest,
+    ) -> ExportArchivedIssuesRequest<'a> {
+        ExportArchivedIssuesRequest::new(self.client, archived_issues_filter_request)
+    }
 }
 
 /// Bulk fetch changelogs for multiple issues and filter by fields
@@ -367,6 +478,37 @@ impl<'a> GetBulkChangelogsRequest<'a> {
     }
 }
 
+/// **Experimental.** Returns all issue events.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetEventsRequest<'a> {
+    client: &'a crate::core::Client,
+}
+
+impl<'a> GetEventsRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let config = crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/events".to_owned());
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<Vec<IssueEvent>> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
 /// Creates an issue or, where the option to create subtasks is enabled in Jira, a subtask. A transition may be applied, to move the issue or subtask to a workflow step other than the default start step, and issue properties set.
 ///
 /// The content of the issue or subtask is defined using `update` and `fields`. The fields that can be set in the issue or subtask are determined using the [ Get create issue metadata](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-createmeta-get). These are the same fields that appear on the issue's create screen. Note that the `description`, `environment`, and any `textarea` type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (`textfield`) accept a string and don't handle Atlassian Document Format content.
@@ -383,12 +525,13 @@ impl<'a> GetBulkChangelogsRequest<'a> {
 pub struct CreateIssueRequest<'a> {
     client: &'a crate::core::Client,
     update_history: Option<bool>,
+    prefer_field_associated_errors: Option<bool>,
     issue_update_details: IssueUpdateDetails,
 }
 
 impl<'a> CreateIssueRequest<'a> {
     fn new(client: &'a crate::core::Client, issue_update_details: IssueUpdateDetails) -> Self {
-        Self { client, issue_update_details, update_history: None }
+        Self { client, issue_update_details, update_history: None, prefer_field_associated_errors: None }
     }
 
     /// Whether the project in which the issue is created is added to the user's **Recently viewed** project list, as shown under **Projects** in Jira. When provided, the issue type and request type are added to the user's history for a project. These values are then used to provide defaults on the issue create screen.
@@ -399,12 +542,26 @@ impl<'a> CreateIssueRequest<'a> {
         self
     }
 
+    /// **Experimental.** EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+    #[must_use]
+    pub fn prefer_field_associated_errors(mut self, value: bool) -> Self {
+        self.prefer_field_associated_errors = Some(value);
+
+        self
+    }
+
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
         let mut config = crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/issue".to_owned());
 
         if let Some(value) = &self.update_history {
             config.query.push(("updateHistory".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.prefer_field_associated_errors {
+            config
+                .query
+                .push(("preferFieldAssociatedErrors".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         let body = match serde_json::to_value(&self.issue_update_details)? {
@@ -432,6 +589,112 @@ impl<'a> CreateIssueRequest<'a> {
             return self.client.send(&write).await;
         }
 
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Enables admins to archive up to 100,000 issues in a single request using JQL, returning the URL to check the status of the submitted request.
+///
+/// You can use the [get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-get) and [cancel task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-cancel-post) APIs to manage the request.
+///
+/// **Note that:**
+///
+///  *  you can't archive subtasks directly, only through their parent issues
+///  *  you can only archive issues from software, service management, and business projects
+///
+/// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+///
+/// **License required:** Premium or Enterprise
+///
+/// **Signed-in users only:** This API can't be accessed anonymously.
+///
+/// **Rate limiting:** Only a single request per jira instance can be active at any given time.
+#[derive(Clone)]
+pub struct ArchiveIssuesAsyncRequest<'a> {
+    client: &'a crate::core::Client,
+    archive_issue_async_request: ArchiveIssueAsyncRequest,
+}
+
+impl<'a> ArchiveIssuesAsyncRequest<'a> {
+    fn new(client: &'a crate::core::Client, archive_issue_async_request: ArchiveIssueAsyncRequest) -> Self {
+        Self { client, archive_issue_async_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/issue/archive".to_owned());
+
+        let body = match serde_json::to_value(&self.archive_issue_async_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<String> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Enables admins to archive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) archived in the process and the errors encountered, if any.
+///
+/// **Note that:**
+///
+///  *  you can't archive subtasks directly, only through their parent issues
+///  *  you can only archive issues from software, service management, and business projects
+///
+/// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+///
+/// **License required:** Premium or Enterprise
+///
+/// **Signed-in users only:** This API can't be accessed anonymously.
+#[derive(Clone)]
+pub struct ArchiveIssuesRequest<'a> {
+    client: &'a crate::core::Client,
+    issue_archival_sync_request: IssueArchivalSyncRequest,
+}
+
+impl<'a> ArchiveIssuesRequest<'a> {
+    fn new(client: &'a crate::core::Client, issue_archival_sync_request: IssueArchivalSyncRequest) -> Self {
+        Self { client, issue_archival_sync_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::PUT, "/rest/api/3/issue/archive".to_owned());
+
+        let body = match serde_json::to_value(&self.issue_archival_sync_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<IssueArchivalSyncResponse> {
         self.client.send(&self.config()?).await
     }
 
@@ -719,6 +982,176 @@ impl<'a> GetCreateIssueMetaIssueTypeIdRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<PageOfCreateMetaIssueTypeWithField> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns all issues whose ADF (rich text) field data breaches the universal ADF size limit.
+///
+/// Unlike the issue limit report, which reports issues breaching per-issue entity *count* limits, this endpoint reports issues whose ADF field *byte size* exceeds that limit. The reported ADF field types are `comment_adf`, `worklog_adf`, `customfield_adf`, `description_adf` and `environment_adf`. The reported value for each issue is the number of breaching entities for that field (always 1 for the single-value description and environment fields).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) is required for the project the issues are in. Results may be incomplete otherwise
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetIssueAdfLimitReportRequest<'a> {
+    client: &'a crate::core::Client,
+    is_returning_keys: Option<bool>,
+    field_type: Option<Vec<String>>,
+}
+
+impl<'a> GetIssueAdfLimitReportRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client, is_returning_keys: None, field_type: None }
+    }
+
+    /// Return issue keys instead of issue ids in the response.
+    ///
+    /// Usage: Add `?isReturningKeys=true` to the end of the path to request issue keys.
+    #[must_use]
+    pub fn is_returning_keys(mut self, value: bool) -> Self {
+        self.is_returning_keys = Some(value);
+
+        self
+    }
+
+    /// Restrict the report to the given ADF field types. Defaults to every ADF field type.
+    ///
+    /// For sites with a high issue volume, consider requesting field types individually to avoid timeouts.
+    ///
+    /// Usage: Add `?fieldType=comment_adf&fieldType=worklog_adf` to the end of the path to report on comments and worklogs only.
+    #[must_use]
+    pub fn field_type(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
+        self.field_type = Some(value.into_iter().map(Into::into).collect());
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/issue/limit/adf/report".to_owned());
+
+        if let Some(value) = &self.is_returning_keys {
+            config.query.push(("isReturningKeys".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.field_type {
+            config.query.push(("fieldType".to_owned(), crate::core::QueryValue::List(value.clone())));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<IssueLimitReportResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Returns all issues breaching and approaching per-issue limits.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Browse projects* [project permission](https://confluence.atlassian.com/x/yodKLg) is required for the project the issues are in. Results may be incomplete otherwise
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetIssueLimitReportRequest<'a> {
+    client: &'a crate::core::Client,
+    is_returning_keys: Option<bool>,
+}
+
+impl<'a> GetIssueLimitReportRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client, is_returning_keys: None }
+    }
+
+    /// Return issue keys instead of issue ids in the response.
+    ///
+    /// Usage: Add `?isReturningKeys=true` to the end of the path to request issue keys.
+    #[must_use]
+    pub fn is_returning_keys(mut self, value: bool) -> Self {
+        self.is_returning_keys = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/issue/limit/report".to_owned());
+
+        if let Some(value) = &self.is_returning_keys {
+            config.query.push(("isReturningKeys".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<IssueLimitReportResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Enables admins to unarchive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) unarchived in the process and the errors encountered, if any.
+///
+/// **Note that:**
+///
+///  *  you can't unarchive subtasks directly, only through their parent issues
+///  *  you can only unarchive issues from software, service management, and business projects
+///
+/// To check whether an issue is archived, and who archived it, use the `softArchived` field returned by [Get issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueidorkey-get) and [Bulk fetch issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulkfetch-post).
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+///
+/// **License required:** Premium or Enterprise
+///
+/// **Signed-in users only:** This API can't be accessed anonymously.
+#[derive(Clone)]
+pub struct UnarchiveIssuesRequest<'a> {
+    client: &'a crate::core::Client,
+    issue_archival_sync_request: IssueArchivalSyncRequest,
+}
+
+impl<'a> UnarchiveIssuesRequest<'a> {
+    fn new(client: &'a crate::core::Client, issue_archival_sync_request: IssueArchivalSyncRequest) -> Self {
+        Self { client, issue_archival_sync_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::PUT, "/rest/api/3/issue/unarchive".to_owned());
+
+        let body = match serde_json::to_value(&self.issue_archival_sync_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<IssueArchivalSyncResponse> {
         self.client.send(&self.config()?).await
     }
 
@@ -1564,6 +1997,7 @@ impl<'a> GetTransitionsRequest<'a> {
 pub struct DoTransitionRequest<'a> {
     client: &'a crate::core::Client,
     issue_id_or_key: String,
+    prefer_field_associated_errors: Option<bool>,
     issue_update_details: IssueUpdateDetails,
 }
 
@@ -1573,7 +2007,20 @@ impl<'a> DoTransitionRequest<'a> {
         issue_id_or_key: impl Into<String>,
         issue_update_details: IssueUpdateDetails,
     ) -> Self {
-        Self { client, issue_id_or_key: issue_id_or_key.into(), issue_update_details }
+        Self {
+            client,
+            issue_id_or_key: issue_id_or_key.into(),
+            issue_update_details,
+            prefer_field_associated_errors: None,
+        }
+    }
+
+    /// **Experimental.** EXPERIMENTAL. Whether you prefer errors that relate to a field to be returned as field errors (`errors`) rather than as general errors (`errorMessages`). A response can contain both kinds of error, regardless of what this is set to. When this is `true`, more errors are returned as field errors, and which errors are field errors and which are general errors isn't part of the contract and can change without notice.
+    #[must_use]
+    pub fn prefer_field_associated_errors(mut self, value: bool) -> Self {
+        self.prefer_field_associated_errors = Some(value);
+
+        self
     }
 
     /// The request as the transport will send it.
@@ -1582,6 +2029,12 @@ impl<'a> DoTransitionRequest<'a> {
             crate::core::Method::POST,
             format!("/rest/api/3/issue/{}/transitions", crate::core::encode_path_segment(&self.issue_id_or_key)),
         );
+
+        if let Some(value) = &self.prefer_field_associated_errors {
+            config
+                .query
+                .push(("preferFieldAssociatedErrors".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
 
         let body = match serde_json::to_value(&self.issue_update_details)? {
             serde_json::Value::Object(object) => object,
@@ -1595,7 +2048,69 @@ impl<'a> DoTransitionRequest<'a> {
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<()> {
+        let described_in_markup = self.issue_update_details.fields.as_ref().is_some_and(|fields| {
+            matches!(fields.description, Some(IssueFieldsDescription::Variant1(_)))
+                || matches!(fields.environment, Some(IssueFieldsEnvironment::Variant1(_)))
+        });
+
+        if described_in_markup {
+            let mut write = self.config()?;
+
+            write.url =
+                format!("/rest/api/2/issue/{}/transitions", crate::core::encode_path_segment(&self.issue_id_or_key));
+
+            return self.client.send_empty(&write).await;
+        }
+
         self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+/// **Experimental.** Enables admins to retrieve details of all archived issues. Upon a successful request, the admin who submitted it will receive an email with a link to download a CSV file with the issue details.
+///
+/// Note that this API only exports the values of system fields and archival-specific fields (`ArchivedBy` and `ArchivedDate`). Custom fields aren't supported.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Jira admin or site admin: [global permission](https://confluence.atlassian.com/x/x4dKLg)
+///
+/// **License required:** Premium or Enterprise
+///
+/// **Signed-in users only:** This API can't be accessed anonymously.
+///
+/// **Rate limiting:** Only a single request can be active at any given time.
+#[derive(Clone)]
+pub struct ExportArchivedIssuesRequest<'a> {
+    client: &'a crate::core::Client,
+    archived_issues_filter_request: ArchivedIssuesFilterRequest,
+}
+
+impl<'a> ExportArchivedIssuesRequest<'a> {
+    fn new(client: &'a crate::core::Client, archived_issues_filter_request: ArchivedIssuesFilterRequest) -> Self {
+        Self { client, archived_issues_filter_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::PUT, "/rest/api/3/issues/archive/export".to_owned());
+
+        let body = match serde_json::to_value(&self.archived_issues_filter_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<ExportArchivedIssuesTaskProgressResponse> {
+        self.client.send(&self.config()?).await
     }
 
     /// Sends the request and hands back the body unmodelled.

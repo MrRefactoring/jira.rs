@@ -105,7 +105,7 @@ impl<'a> ProjectsService<'a> {
         GetNotificationSchemeForProjectRequest::new(self.client, project_key_or_id)
     }
 
-    /// Gets a full representation of a priority scheme in JSON format used by specified project. User must be global administrator or project administrator. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+    /// **Experimental.** Gets a full representation of a priority scheme in JSON format used by specified project. User must be global administrator or project administrator. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
     pub fn get_assigned_priority_scheme(
         &self,
         project_key_or_id: impl Into<String>,
@@ -113,7 +113,7 @@ impl<'a> ProjectsService<'a> {
         GetAssignedPrioritySchemeRequest::new(self.client, project_key_or_id)
     }
 
-    /// Assigns project with priority scheme. Priority scheme assign with migration is possible from the UI. Operation will fail if migration is needed as a result of operation eg. there are issues with priorities invalid in the destination scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+    /// **Experimental.** Assigns project with priority scheme. Priority scheme assign with migration is possible from the UI. Operation will fail if migration is needed as a result of operation eg. there are issues with priorities invalid in the destination scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
     pub fn assign_priority_scheme(
         &self,
         project_key_or_id: impl Into<String>,
@@ -122,7 +122,7 @@ impl<'a> ProjectsService<'a> {
         AssignPrioritySchemeRequest::new(self.client, project_key_or_id, id)
     }
 
-    /// Unassigns project from priority scheme. Operation will fail for defualt priority scheme, project is not found or project is not associated with provided priority scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+    /// **Experimental.** Unassigns project from priority scheme. Operation will fail for defualt priority scheme, project is not found or project is not associated with provided priority scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
     pub fn unassign_priority_scheme(
         &self,
         project_key_or_id: impl Into<String>,
@@ -728,7 +728,7 @@ impl<'a> GetNotificationSchemeForProjectRequest<'a> {
     }
 }
 
-/// Gets a full representation of a priority scheme in JSON format used by specified project. User must be global administrator or project administrator. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+/// **Experimental.** Gets a full representation of a priority scheme in JSON format used by specified project. User must be global administrator or project administrator. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
 pub struct GetAssignedPrioritySchemeRequest<'a> {
     client: &'a crate::core::Client,
@@ -761,7 +761,7 @@ impl<'a> GetAssignedPrioritySchemeRequest<'a> {
     }
 }
 
-/// Assigns project with priority scheme. Priority scheme assign with migration is possible from the UI. Operation will fail if migration is needed as a result of operation eg. there are issues with priorities invalid in the destination scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+/// **Experimental.** Assigns project with priority scheme. Priority scheme assign with migration is possible from the UI. Operation will fail if migration is needed as a result of operation eg. there are issues with priorities invalid in the destination scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
 pub struct AssignPrioritySchemeRequest<'a> {
     client: &'a crate::core::Client,
@@ -802,7 +802,7 @@ impl<'a> AssignPrioritySchemeRequest<'a> {
     }
 }
 
-/// Unassigns project from priority scheme. Operation will fail for defualt priority scheme, project is not found or project is not associated with provided priority scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
+/// **Experimental.** Unassigns project from priority scheme. Operation will fail for defualt priority scheme, project is not found or project is not associated with provided priority scheme. All project keys associated with the priority scheme will only be returned if additional query parameter is provided expand=projectKeys.
 #[derive(Clone)]
 pub struct UnassignPrioritySchemeRequest<'a> {
     client: &'a crate::core::Client,

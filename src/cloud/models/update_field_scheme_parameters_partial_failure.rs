@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Result of updating field scheme parameters for a specific field, scheme, and optional work type.
+/// **Experimental.** Result of updating field scheme parameters for a specific field, scheme, and optional work type.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct UpdateFieldSchemeParametersPartialFailure {

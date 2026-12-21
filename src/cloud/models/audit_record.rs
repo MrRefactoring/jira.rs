@@ -17,16 +17,16 @@ pub struct AuditRecord {
     #[serde(rename = "changedValues", default, skip_serializing_if = "Option::is_none")]
     pub changed_values: Option<Vec<ChangedValue>>,
     /// The date and time on which the audit record was created.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
+    pub created: Option<jiff::Timestamp>,
     /// The date and time on which the audit record was created.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
     /// The description of the audit record.

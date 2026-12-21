@@ -12,12 +12,12 @@ impl<'a> IssueCommentPropertiesService<'a> {
         Self { client }
     }
 
-    /// Returns the keys of all properties for the comment identified by the key or by the id.
+    /// **Experimental.** Returns the keys of all properties for the comment identified by the key or by the id.
     pub fn get_comment_property_keys(&self, comment_id: impl Into<String>) -> GetCommentPropertyKeysRequest<'a> {
         GetCommentPropertyKeysRequest::new(self.client, comment_id)
     }
 
-    /// Returns the value of the property with a given key from the comment identified by the key or by the id. The user who retrieves the property is required to have permissions to read the comment.
+    /// **Experimental.** Returns the value of the property with a given key from the comment identified by the key or by the id. The user who retrieves the property is required to have permissions to read the comment.
     pub fn get_comment_property(
         &self,
         comment_id: impl Into<String>,
@@ -26,7 +26,7 @@ impl<'a> IssueCommentPropertiesService<'a> {
         GetCommentPropertyRequest::new(self.client, comment_id, property_key)
     }
 
-    /// Sets the value of the specified comment's property.
+    /// **Experimental.** Sets the value of the specified comment's property.
     pub fn set_comment_property(
         &self,
         comment_id: impl Into<String>,
@@ -36,7 +36,7 @@ impl<'a> IssueCommentPropertiesService<'a> {
         SetCommentPropertyRequest::new(self.client, comment_id, property_key, body)
     }
 
-    /// Removes the property from the comment identified by the key or by the id. Ths user removing the property is required to have permissions to administer the comment.
+    /// **Experimental.** Removes the property from the comment identified by the key or by the id. Ths user removing the property is required to have permissions to administer the comment.
     pub fn delete_comment_property(
         &self,
         comment_id: impl Into<String>,
@@ -46,7 +46,7 @@ impl<'a> IssueCommentPropertiesService<'a> {
     }
 }
 
-/// Returns the keys of all properties for the comment identified by the key or by the id.
+/// **Experimental.** Returns the keys of all properties for the comment identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetCommentPropertyKeysRequest<'a> {
     client: &'a crate::core::Client,
@@ -79,7 +79,7 @@ impl<'a> GetCommentPropertyKeysRequest<'a> {
     }
 }
 
-/// Returns the value of the property with a given key from the comment identified by the key or by the id. The user who retrieves the property is required to have permissions to read the comment.
+/// **Experimental.** Returns the value of the property with a given key from the comment identified by the key or by the id. The user who retrieves the property is required to have permissions to read the comment.
 #[derive(Clone)]
 pub struct GetCommentPropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -117,7 +117,7 @@ impl<'a> GetCommentPropertyRequest<'a> {
     }
 }
 
-/// Sets the value of the specified comment's property.
+/// **Experimental.** Sets the value of the specified comment's property.
 #[derive(Clone)]
 pub struct SetCommentPropertyRequest<'a> {
     client: &'a crate::core::Client,
@@ -163,7 +163,7 @@ impl<'a> SetCommentPropertyRequest<'a> {
     }
 }
 
-/// Removes the property from the comment identified by the key or by the id. Ths user removing the property is required to have permissions to administer the comment.
+/// **Experimental.** Removes the property from the comment identified by the key or by the id. Ths user removing the property is required to have permissions to administer the comment.
 #[derive(Clone)]
 pub struct DeleteCommentPropertyRequest<'a> {
     client: &'a crate::core::Client,

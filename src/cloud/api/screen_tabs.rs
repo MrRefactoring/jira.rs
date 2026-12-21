@@ -12,6 +12,15 @@ impl<'a> ScreenTabsService<'a> {
         Self { client }
     }
 
+    /// **Experimental.** Returns the list of tabs for a bulk of screens.
+    ///
+    /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+    ///
+    ///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    pub fn get_bulk_screen_tabs(&self) -> GetBulkScreenTabsRequest<'a> {
+        GetBulkScreenTabsRequest::new(self.client)
+    }
+
     /// Returns the list of tabs for a screen.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -53,6 +62,92 @@ impl<'a> ScreenTabsService<'a> {
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn move_screen_tab(&self, screen_id: i64, tab_id: i64, pos: i64) -> MoveScreenTabRequest<'a> {
         MoveScreenTabRequest::new(self.client, screen_id, tab_id, pos)
+    }
+}
+
+/// **Experimental.** Returns the list of tabs for a bulk of screens.
+///
+/// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
+///
+///  *  *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+#[derive(Clone)]
+pub struct GetBulkScreenTabsRequest<'a> {
+    client: &'a crate::core::Client,
+    screen_id: Option<Vec<i64>>,
+    tab_id: Option<Vec<i64>>,
+    start_at: Option<i64>,
+    max_result: Option<i64>,
+}
+
+impl<'a> GetBulkScreenTabsRequest<'a> {
+    fn new(client: &'a crate::core::Client) -> Self {
+        Self { client, screen_id: None, tab_id: None, start_at: None, max_result: None }
+    }
+
+    /// The list of screen IDs. To include multiple screen IDs, provide an ampersand-separated list. For example, `screenId=10000&screenId=10001`.
+    #[must_use]
+    pub fn screen_id(mut self, value: impl IntoIterator<Item = i64>) -> Self {
+        self.screen_id = Some(value.into_iter().collect());
+
+        self
+    }
+
+    /// The list of tab IDs. To include multiple tab IDs, provide an ampersand-separated list. For example, `tabId=10000&tabId=10001`.
+    #[must_use]
+    pub fn tab_id(mut self, value: impl IntoIterator<Item = i64>) -> Self {
+        self.tab_id = Some(value.into_iter().collect());
+
+        self
+    }
+
+    /// The index of the first item to return in a page of results (page offset).
+    #[must_use]
+    pub fn start_at(mut self, value: i64) -> Self {
+        self.start_at = Some(value);
+
+        self
+    }
+
+    /// The maximum number of items to return per page. The maximum number is 100,
+    #[must_use]
+    pub fn max_result(mut self, value: i64) -> Self {
+        self.max_result = Some(value);
+
+        self
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config =
+            crate::core::RequestConfig::new(crate::core::Method::GET, "/rest/api/3/screens/tabs".to_owned());
+
+        if let Some(value) = &self.screen_id {
+            config.query.push(("screenId".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        if let Some(value) = &self.tab_id {
+            config.query.push(("tabId".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+        }
+
+        if let Some(value) = &self.start_at {
+            config.query.push(("startAt".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.max_result {
+            config.query.push(("maxResult".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<()> {
+        self.client.send_empty(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
     }
 }
 

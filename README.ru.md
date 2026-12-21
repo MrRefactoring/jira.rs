@@ -33,6 +33,8 @@ cargo add jira
 
 Нужен Rust 1.91 или новее и рантайм Tokio.
 
+Экспериментальные методы помечены в rustdoc. Их сигнатуры могут измениться вместе с API Atlassian без периода устаревания. Для таких запросов JSM клиент сам добавляет `X-ExperimentalApi`.
+
 ## Быстрый пример
 
 ```rust,no_run
@@ -87,19 +89,23 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 
 ## Поиск по JQL
 
-`jira::jql` собирает запрос, в котором каждое значение взято в кавычки и экранировано, поэтому пользовательский ввод
-не может изменить его структуру.
+Передайте в `.jql()` строку, результат макроса `jql!` или запрос, собранный через `fields` и `functions`.
+Для стандартных полей IDE подсказывает доступные операции. Значения строк экранируются.
+
+[Примеры JQL](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Поля и функции](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Переход с 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
-use jira::jql::{field, func};
+use jira::jql;
 
 async fn my_open_issues(jira: &CloudClient, typed: &str) -> jira::Result<SearchAndReconcileResults> {
-    let query = field("project").eq("PROJ")
-        .and(field("summary").contains(typed))
-        .and(field("status").not_in(["Done", "Closed"]))
-        .and(field("assignee").eq(func("currentUser")))
-        .order_by_desc("created");
+    let query = jql! {
+        project: "PROJ",
+        summary: { contains: typed },
+        status: { not_in: ["Done", "Closed"] },
+        assignee: current_user(),
+        order_by: { created: desc },
+    };
 
     jira.issue_search().search_issues().jql(query).fields(["summary", "status"]).send().await
 }
@@ -375,11 +381,11 @@ fn proxied_client() -> Result<Client, Box<dyn std::error::Error>> {
 
 | Фича | Что добавляет |
 |---|---|
-| `chrono` | Каждое поле `date-time` становится `Option<chrono::DateTime<Utc>>`; нераспознанное значение становится `None` |
+| `jiff` | Каждое поле `date-time` становится `Option<jiff::Timestamp>`; нераспознанное значение становится `None` |
 | `tracing` | Спан уровня `DEBUG` на каждый запрос и событие на каждую попытку; учётные данные и тела не записываются |
 | `audit` | Собирает поля ответа, которые сгенерированные типы не описывают |
 
-`chrono` меняет типы полей, а cargo объединяет фичи во всей сборке, поэтому включайте её в приложениях, а не в
+`jiff` меняет типы полей, а cargo объединяет фичи во всей сборке, поэтому включайте её в приложениях, а не в
 библиотеках.
 
 ## Другие продукты

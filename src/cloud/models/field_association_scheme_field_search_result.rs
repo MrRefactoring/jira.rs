@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Field association scheme field search results.
+/// **Experimental.** Field association scheme field search results.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldAssociationSchemeFieldSearchResult {

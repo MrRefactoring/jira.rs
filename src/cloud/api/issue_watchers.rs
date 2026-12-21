@@ -41,6 +41,8 @@ impl<'a> IssueWatchersService<'a> {
 
     /// Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.
     ///
+    /// This operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it.
+    ///
     /// This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -159,6 +161,8 @@ impl<'a> GetIssueWatchersRequest<'a> {
 }
 
 /// Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.
+///
+/// This operation is idempotent. If the user is already a watcher of the issue, the request succeeds and makes no change, so there is no need to check the watcher list before calling it.
 ///
 /// This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
 ///

@@ -27,16 +27,16 @@ pub struct FieldLastUsed {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<FieldLastUsedType>,
     /// The date when the value of the field last changed.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub value: Option<chrono::DateTime<chrono::Utc>>,
+    pub value: Option<jiff::Timestamp>,
     /// The date when the value of the field last changed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub value: Option<String>,
 }

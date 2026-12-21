@@ -11,7 +11,7 @@ pub struct ServerInformation {
     #[serde(rename = "baseUrl", default, skip_serializing_if = "Option::is_none")]
     pub base_url: Option<String>,
     /// The timestamp when the Jira version was built.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "buildDate",
         default,
@@ -19,9 +19,9 @@ pub struct ServerInformation {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub build_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub build_date: Option<jiff::Timestamp>,
     /// The timestamp when the Jira version was built.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "buildDate",
         default,
@@ -38,6 +38,9 @@ pub struct ServerInformation {
     /// The display URL of the Jira instance.
     #[serde(rename = "displayUrl", default, skip_serializing_if = "Option::is_none")]
     pub display_url: Option<String>,
+    /// The display URL of the CSM support site.
+    #[serde(rename = "displayUrlCSMHelpSeeker", default, skip_serializing_if = "Option::is_none")]
+    pub display_url_csm_help_seeker: Option<String>,
     /// The display URL of Confluence.
     #[serde(rename = "displayUrlConfluence", default, skip_serializing_if = "Option::is_none")]
     pub display_url_confluence: Option<String>,
@@ -52,7 +55,7 @@ pub struct ServerInformation {
     #[serde(rename = "scmInfo", default, skip_serializing_if = "Option::is_none")]
     pub scm_info: Option<String>,
     /// The time in Jira when this request was responded to.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "serverTime",
         default,
@@ -60,9 +63,9 @@ pub struct ServerInformation {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub server_time: Option<chrono::DateTime<chrono::Utc>>,
+    pub server_time: Option<jiff::Timestamp>,
     /// The time in Jira when this request was responded to.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "serverTime",
         default,
@@ -84,6 +87,4 @@ pub struct ServerInformation {
     pub version_numbers: Option<Vec<i64>>,
     #[serde(rename = "defaultLocale", default, skip_serializing_if = "Option::is_none")]
     pub default_locale: Option<std::collections::HashMap<String, serde_json::Value>>,
-    #[serde(rename = "displayUrlCSMHelpSeeker", default, skip_serializing_if = "Option::is_none")]
-    pub display_url_csm_help_seeker: Option<String>,
 }

@@ -58,8 +58,6 @@ impl<'a> WorkflowTransitionRulesService<'a> {
     ///
     /// Rules are enabled if the `disabled` parameter is not provided.
     ///
-    /// **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-    ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.
     pub fn update_workflow_transition_rule_configurations(
         &self,
@@ -75,8 +73,6 @@ impl<'a> WorkflowTransitionRulesService<'a> {
     ///  *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)
     ///
     /// Only rules created by the calling Connect app can be deleted.
-    ///
-    /// **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only Connect apps can use this operation.
     pub fn delete_workflow_transition_rule_configurations(
@@ -106,7 +102,6 @@ pub struct GetWorkflowTransitionRuleConfigurationsRequest<'a> {
     keys: Option<Vec<String>>,
     workflow_names: Option<Vec<String>>,
     with_tags: Option<Vec<String>>,
-    draft: Option<bool>,
     expand: Option<Vec<GetWorkflowTransitionRuleConfigurationsRequestExpandValue>>,
 }
 
@@ -123,7 +118,6 @@ impl<'a> GetWorkflowTransitionRuleConfigurationsRequest<'a> {
             keys: None,
             workflow_names: None,
             with_tags: None,
-            draft: None,
             expand: None,
         }
     }
@@ -168,15 +162,6 @@ impl<'a> GetWorkflowTransitionRuleConfigurationsRequest<'a> {
         self
     }
 
-    /// **Deprecated:** Whether draft or published workflows are returned. If not provided, both workflow types are returned. The 'draft' parameter will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-    #[deprecated(note = "**Deprecated:** Whether draft or published workflows are returned.")]
-    #[must_use]
-    pub fn draft(mut self, value: bool) -> Self {
-        self.draft = Some(value);
-
-        self
-    }
-
     /// Use [expand](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#expansion) to include additional information in the response. This parameter accepts `transition`, which, for each rule, returns information about the transition the rule is assigned to.
     #[must_use]
     pub fn expand(
@@ -213,10 +198,6 @@ impl<'a> GetWorkflowTransitionRuleConfigurationsRequest<'a> {
 
         if let Some(value) = &self.with_tags {
             config.query.push(("withTags".to_owned(), crate::core::QueryValue::List(value.clone())));
-        }
-
-        if let Some(value) = &self.draft {
-            config.query.push(("draft".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         if let Some(value) = &self.expand {
@@ -274,8 +255,6 @@ impl<'a> GetWorkflowTransitionRuleConfigurationsRequest<'a> {
 ///
 /// Rules are enabled if the `disabled` parameter is not provided.
 ///
-/// **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
-///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only [Connect](https://developer.atlassian.com/cloud/jira/platform/index/#connect-apps) or [Forge](https://developer.atlassian.com/cloud/jira/platform/index/#forge-apps) apps can use this operation.
 #[derive(Clone)]
 pub struct UpdateWorkflowTransitionRuleConfigurationsRequest<'a> {
@@ -321,8 +300,6 @@ impl<'a> UpdateWorkflowTransitionRuleConfigurationsRequest<'a> {
 ///  *  [validators](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-validator/)
 ///
 /// Only rules created by the calling Connect app can be deleted.
-///
-/// **Note:** The `draft` parameter in the request body WorkflowId is deprecated and will be removed from this API on [November 2, 2026](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3147).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only Connect apps can use this operation.
 #[derive(Clone)]

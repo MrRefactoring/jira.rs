@@ -278,7 +278,7 @@ impl<'a> FindObjectTypeAttributesRequest<'a> {
     }
 
     /// Sends the request.
-    pub async fn send(self) -> crate::core::Result<Vec<ObjectTypeAttribute>> {
+    pub async fn send(self) -> crate::core::Result<Vec<ObjectTypeAttributeWithSiteInfo>> {
         self.client.send(&self.config()?).await
     }
 

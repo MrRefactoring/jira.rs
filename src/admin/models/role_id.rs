@@ -25,5 +25,6 @@ crate::open_enum! {
         AtlassianOrgAdmin => "atlassian/org-admin",
         AtlassianSiteAdmin => "atlassian/site-admin",
         AtlassianAiAccess => "atlassian/ai-access",
+        AtlassianUnitAdmin => "atlassian/unit-admin",
     }
 }

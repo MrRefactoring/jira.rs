@@ -37,24 +37,26 @@ impl<'a> IssueCustomFieldContextsService<'a> {
         CreateCustomFieldContextRequest::new(self.client, field_id, create_custom_field_context)
     }
 
-    /// Returns a paginated list of default values grouped by custom field context.
+    /// **Experimental.** Returns a paginated list of default values grouped by custom field context.
     ///
-    /// Each returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.
+    /// Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.
     ///
-    /// For contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.
+    /// The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.
     ///
-    /// The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint).
+    /// Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    ///
+    /// Jira returns HTTP 403 if the caller lacks the required permissions or the feature is unavailable for the tenant.
     pub fn get_context_default_values(&self, field_id: impl Into<String>) -> GetContextDefaultValuesRequest<'a> {
         GetContextDefaultValuesRequest::new(self.client, field_id)
     }
 
-    /// Updates default values for individual issue types in custom field contexts.
+    /// **Experimental.** Updates default values for individual issue types in custom field contexts.
     ///
     /// Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
     ///
-    /// Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. A null value removes the default for that target. Entries not included in the request are left unchanged.
+    /// Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.
     pub fn set_context_default_values(
         &self,
         field_id: impl Into<String>,
@@ -126,9 +128,9 @@ impl<'a> IssueCustomFieldContextsService<'a> {
 
     /// Adds issue types to a custom field context, appending the issue types to the issue types list.
     ///
-    /// A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. A supplied `defaultValue` applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.
+    /// A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.
     ///
-    /// If any of the issue types exists in the custom field context, the operation fails and no issue types are added.
+    /// If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.
     ///
     /// This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
     ///
@@ -370,15 +372,17 @@ impl<'a> CreateCustomFieldContextRequest<'a> {
     }
 }
 
-/// Returns a paginated list of default values grouped by custom field context.
+/// **Experimental.** Returns a paginated list of default values grouped by custom field context.
 ///
-/// Each returned `ContextDefaultValuesBean` has a `contextId` and a `defaultValues` list of `IssueTypeDefaultValueBean` entries - one per issue-type-scoped default value configured for the context. An entry with `"isAnyIssueType": true` represents the catch-all default that applies to every issue type covered by the context that is not covered by a more specific entry; a non-null `issueTypeId` represents a default that only applies to that issue type.
+/// Each context includes its base default with `isAnyIssueType=true`, even in a restricted context or when unset (`value: null`). Additional entries are explicitly stored issue-type overrides. Inherited defaults are not duplicated. Pagination is by context. Filtering by `issueTypeId` limits only the returned overrides; each returned context still includes its base default, even when none of its overrides match the filter.
 ///
-/// For contexts that have not been converted to the multiple-contexts data model, exactly one entry is returned per context with `isAnyIssueType=true`. For converted contexts, one entry is returned per configured per-issue-type default.
+/// The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint). The response omits the picker settings `versionOrder` and `userFilter`.
 ///
-/// The value object on each entry is the same polymorphic `CustomFieldContextDefaultValueBean` exposed by the deprecated `GET /defaultValue` endpoint - its concrete subtype depends on the custom field's type (see the list of supported types on that endpoint).
+/// Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+///
+/// Jira returns HTTP 403 if the caller lacks the required permissions or the feature is unavailable for the tenant.
 #[derive(Clone)]
 pub struct GetContextDefaultValuesRequest<'a> {
     client: &'a crate::core::Client,
@@ -409,7 +413,7 @@ impl<'a> GetContextDefaultValuesRequest<'a> {
         self
     }
 
-    /// The IDs of the issue types to restrict the returned per-issue-type default values to. If omitted, default values for every issue type are returned. This filter never removes the catch-all `isAnyIssueType` entry of a context.
+    /// The IDs of the issue types whose stored overrides are returned. If omitted, all stored overrides are returned. Each returned context includes its base default regardless of this filter.
     #[must_use]
     pub fn issue_type_id(mut self, value: impl IntoIterator<Item = impl Into<String>>) -> Self {
         self.issue_type_id = Some(value.into_iter().map(Into::into).collect());
@@ -489,11 +493,11 @@ impl<'a> GetContextDefaultValuesRequest<'a> {
     }
 }
 
-/// Updates default values for individual issue types in custom field contexts.
+/// **Experimental.** Updates default values for individual issue types in custom field contexts.
 ///
 /// Only tenants enrolled in the early access program (EAP) can access this resource. See the [EAP announcement](https://ecosystem.atlassian.net/browse/CHANGE-3082) for details.
 ///
-/// Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. A null value removes the default for that target. Entries not included in the request are left unchanged.
+/// Each entry targets either one issue type through `issueTypeId`, or the catch-all configuration through `isAnyIssueType=true`. Null clears the base default. The value may omit `versionOrder` and `userFilter` or supply null. A non-null setting rejects the entire request with HTTP 400. Each context group requires defaultValues. In merge mode (the default), omitted defaults are preserved. In replace mode, omitted defaults are cleared and removeOverride is invalid. Each scope may appear only once. The operation defaults to `set`, which requires a value. `operation="removeOverride"` requires issueTypeId and allows the value property to be omitted or null. The contextId belongs on the context group; setting contextId inside the value object is invalid.
 #[derive(Clone)]
 pub struct SetContextDefaultValuesRequest<'a> {
     client: &'a crate::core::Client,
@@ -921,9 +925,9 @@ impl<'a> DeleteCustomFieldContextRequest<'a> {
 
 /// Adds issue types to a custom field context, appending the issue types to the issue types list.
 ///
-/// A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. A supplied `defaultValue` applies to newly added mappings. If omitted, the default value of the first existing issue type mapping is copied. Existing mappings retain their defaults.
+/// A custom field context without any issue types applies to all issue types. Adding issue types replaces the any-issue-type mapping unless `isAnyIssueType` is true. Specific IDs and `isAnyIssueType=true` are mutually exclusive.
 ///
-/// If any of the issue types exists in the custom field context, the operation fails and no issue types are added.
+/// If any of the issue types exists in the custom field context, the operation fails and no issue types are added. Requesting `isAnyIssueType=true` when the context already applies to all issue types also returns HTTP 400.
 ///
 /// This API will not allow adding issue types to the global context from April 2026. Instead, an HTTP 400 response will be returned. See [CHANGE-3019](https://developer.atlassian.com/changelog/#CHANGE-3019)
 ///

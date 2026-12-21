@@ -11,8 +11,8 @@ crate::open_enum! {
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct CreateIssueSourceRequest {
     /// The issue source type. This must be "Board", "Project" or "Filter".
     pub r#type: CreateIssueSourceRequestType,

@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Experimental. A warning returned alongside successful search results.
+/// **Experimental.** Experimental. A warning returned alongside successful search results.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SearchWarning {

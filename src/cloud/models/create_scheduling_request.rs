@@ -21,16 +21,17 @@ crate::open_enum! {
 }
 
 crate::open_enum! {
-    /// The inferred dates for the plan. This must be "None", "SprintDates" or "ReleaseDates".
+    /// The inferred dates for the plan.
     pub enum CreateSchedulingRequestInferredDates {
         None => "None",
         SprintDates => "SprintDates",
         ReleaseDates => "ReleaseDates",
+        AnySprintDates => "AnySprintDates",
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct CreateSchedulingRequest {
     /// The dependencies for the plan. This must be "Sequential" or "Concurrent".
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -39,7 +40,7 @@ pub struct CreateSchedulingRequest {
     pub end_date: Option<CreateDateFieldRequest>,
     /// The estimation unit for the plan. This must be "StoryPoints", "Days" or "Hours".
     pub estimation: CreateSchedulingRequestEstimation,
-    /// The inferred dates for the plan. This must be "None", "SprintDates" or "ReleaseDates".
+    /// The inferred dates for the plan.
     #[serde(rename = "inferredDates", default, skip_serializing_if = "Option::is_none")]
     pub inferred_dates: Option<CreateSchedulingRequestInferredDates>,
     #[serde(rename = "startDate", default, skip_serializing_if = "Option::is_none")]

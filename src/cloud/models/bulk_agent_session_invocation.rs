@@ -2,9 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// One agent-session invocation for an issue.
+/// **Experimental.** One agent-session invocation for an issue.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct BulkAgentSessionInvocation {
     /// Rovo agent ID.
     #[serde(rename = "agentId")]

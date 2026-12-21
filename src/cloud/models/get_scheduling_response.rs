@@ -21,14 +21,16 @@ crate::open_enum! {
 }
 
 crate::open_enum! {
-    /// The inferred dates for the plan. This is "None", "SprintDates" or "ReleaseDates".
+    /// The inferred dates for the plan.
     pub enum GetSchedulingResponseInferredDates {
         None => "None",
         SprintDates => "SprintDates",
         ReleaseDates => "ReleaseDates",
+        AnySprintDates => "AnySprintDates",
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetSchedulingResponse {
@@ -38,7 +40,7 @@ pub struct GetSchedulingResponse {
     pub end_date: GetDateFieldResponse,
     /// The estimation unit for the plan. This is "StoryPoints", "Days" or "Hours".
     pub estimation: GetSchedulingResponseEstimation,
-    /// The inferred dates for the plan. This is "None", "SprintDates" or "ReleaseDates".
+    /// The inferred dates for the plan.
     #[serde(rename = "inferredDates")]
     pub inferred_dates: GetSchedulingResponseInferredDates,
     #[serde(rename = "startDate")]

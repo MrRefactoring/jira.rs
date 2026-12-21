@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// The response for status request for a running/completed export task.
+/// **Experimental.** The response for status request for a running/completed export task.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ExportArchivedIssuesTaskProgressResponse {
@@ -14,7 +14,7 @@ pub struct ExportArchivedIssuesTaskProgressResponse {
     pub progress: Option<i64>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub status: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "submittedTime",
         default,
@@ -22,8 +22,8 @@ pub struct ExportArchivedIssuesTaskProgressResponse {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub submitted_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub submitted_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "submittedTime",
         default,

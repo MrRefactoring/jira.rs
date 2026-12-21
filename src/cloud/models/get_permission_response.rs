@@ -11,6 +11,7 @@ crate::open_enum! {
     }
 }
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetPermissionResponse {

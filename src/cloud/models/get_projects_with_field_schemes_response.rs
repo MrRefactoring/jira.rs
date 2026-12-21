@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Response item returned from get projects with field schemes.
+/// **Experimental.** Response item returned from get projects with field schemes.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GetProjectsWithFieldSchemesResponse {

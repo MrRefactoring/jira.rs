@@ -11,7 +11,7 @@ pub struct UpgradeResult {
     pub message: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub outcome: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startTime",
         default,
@@ -19,8 +19,8 @@ pub struct UpgradeResult {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub start_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub start_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startTime",
         default,

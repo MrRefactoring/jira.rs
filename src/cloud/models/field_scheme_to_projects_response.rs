@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Response for updating field scheme to projects associations.
+/// **Experimental.** Response for updating field scheme to projects associations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldSchemeToProjectsResponse {

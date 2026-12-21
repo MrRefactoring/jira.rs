@@ -22,7 +22,7 @@ impl<'a> IssueTypesService<'a> {
         CreateIssueTypeRequest::new(self.client, issue_type_create)
     }
 
-    /// Returns paginated list of filtered issue types
+    /// **Experimental.** Returns paginated list of filtered issue types
     pub fn get_paginated_issue_types(&self) -> GetPaginatedIssueTypesRequest<'a> {
         GetPaginatedIssueTypesRequest::new(self.client)
     }
@@ -145,7 +145,7 @@ impl<'a> CreateIssueTypeRequest<'a> {
     }
 }
 
-/// Returns paginated list of filtered issue types
+/// **Experimental.** Returns paginated list of filtered issue types
 #[derive(Clone)]
 pub struct GetPaginatedIssueTypesRequest<'a> {
     client: &'a crate::core::Client,

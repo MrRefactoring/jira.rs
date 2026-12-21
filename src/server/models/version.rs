@@ -22,7 +22,7 @@ pub struct Version {
     pub project: Option<String>,
     #[serde(rename = "projectId", default, skip_serializing_if = "Option::is_none")]
     pub project_id: Option<i64>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "releaseDate",
         default,
@@ -30,8 +30,8 @@ pub struct Version {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub release_date: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub release_date: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "releaseDate",
         default,
@@ -45,7 +45,7 @@ pub struct Version {
     pub released: Option<bool>,
     #[serde(rename = "self", default, skip_serializing_if = "Option::is_none")]
     pub self_: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startDate",
         default,
@@ -53,8 +53,8 @@ pub struct Version {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub start_date: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub start_date: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startDate",
         default,

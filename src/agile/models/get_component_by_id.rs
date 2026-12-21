@@ -77,7 +77,7 @@ pub struct GetComponentById {
     /// The last-updated timestamp to present to the user the last time the DevOps Component was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -85,11 +85,11 @@ pub struct GetComponentById {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user the last time the DevOps Component was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
 }

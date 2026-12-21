@@ -73,7 +73,7 @@ pub struct GetFeatureFlagByIdSummary {
     /// Providers may choose to supply the last-updated timestamp from a specific environment, or the 'most recent' last-updated timestamp across all environments - whatever makes sense in the Provider system.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -81,13 +81,13 @@ pub struct GetFeatureFlagByIdSummary {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user as a summary of the state of the Feature Flag.
     ///
     /// Providers may choose to supply the last-updated timestamp from a specific environment, or the 'most recent' last-updated timestamp across all environments - whatever makes sense in the Provider system.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
 }
@@ -167,7 +167,7 @@ pub struct GetFeatureFlagByIdDetails {
     /// The last-updated timestamp for this Feature Flag, in this environment.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -175,11 +175,11 @@ pub struct GetFeatureFlagByIdDetails {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp for this Feature Flag, in this environment.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
     /// Details of a single environment.

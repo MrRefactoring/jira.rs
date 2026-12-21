@@ -17,7 +17,7 @@ impl<'a> ProjectComponentsService<'a> {
         CreateComponentRequest::new(self.client, project_component)
     }
 
-    /// Returns paginated list of filtered active components
+    /// **Experimental.** Returns paginated list of filtered active components
     pub fn get_paginated_components(&self) -> GetPaginatedComponentsRequest<'a> {
         GetPaginatedComponentsRequest::new(self.client)
     }
@@ -80,7 +80,7 @@ impl<'a> CreateComponentRequest<'a> {
     }
 }
 
-/// Returns paginated list of filtered active components
+/// **Experimental.** Returns paginated list of filtered active components
 #[derive(Clone)]
 pub struct GetPaginatedComponentsRequest<'a> {
     client: &'a crate::core::Client,

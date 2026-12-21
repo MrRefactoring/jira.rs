@@ -95,7 +95,7 @@ pub struct GetIncidentById {
     /// The timestamp to present to the user that shows when the Incident was raised.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "createdDate",
         default,
@@ -103,17 +103,17 @@ pub struct GetIncidentById {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub created_date: Option<jiff::Timestamp>,
     /// The timestamp to present to the user that shows when the Incident was raised.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "createdDate", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub created_date: String,
     /// The last-updated timestamp to present to the user the last time the Incident was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -121,11 +121,11 @@ pub struct GetIncidentById {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user the last time the Incident was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
     /// Severity information for a single Incident.

@@ -21,7 +21,7 @@ pub struct ScimMetadata {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub location: Option<String>,
     /// The most recent DateTime that the details of this resource were updated. This  is a read-only field.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastModified",
         default,
@@ -29,9 +29,9 @@ pub struct ScimMetadata {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_modified: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_modified: Option<jiff::Timestamp>,
     /// The most recent DateTime that the details of this resource were updated. This  is a read-only field.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastModified",
         default,
@@ -40,16 +40,16 @@ pub struct ScimMetadata {
     )]
     pub last_modified: Option<String>,
     /// The DateTime that the resource was added to Atlassian SCIM service. This is a read-only field.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
+    pub created: Option<jiff::Timestamp>,
     /// The DateTime that the resource was added to Atlassian SCIM service. This is a read-only field.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
 }

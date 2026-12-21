@@ -14,7 +14,7 @@ pub struct JiraExpressionAnalysis {
     pub errors: Option<Vec<JiraExpressionValidationError>>,
     /// The analysed expression.
     pub expression: String,
-    /// EXPERIMENTAL. The inferred type of the expression.
+    /// **Experimental.** EXPERIMENTAL. The inferred type of the expression.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
     /// Whether the expression is valid and the interpreter will evaluate it. Note that the expression may fail at runtime (for example, if it executes too many expensive operations).

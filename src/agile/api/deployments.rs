@@ -120,7 +120,7 @@ pub struct SubmitDeploymentsRequestDeployments {
     /// A short description of the deployment
     pub description: String,
     /// The last-updated timestamp to present to the user as a summary of the state of the deployment.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -128,9 +128,9 @@ pub struct SubmitDeploymentsRequestDeployments {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user as a summary of the state of the deployment.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
     /// An (optional) additional label that may be displayed with deployment information. Can be used to display version information etc. for the deployment.

@@ -152,7 +152,7 @@ pub struct GetBuildByKey {
     /// * `unknown` - The build is in an unknown state.
     pub state: GetBuildByKeyState,
     /// The last-updated timestamp to present to the user as a summary of the state of the build.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -160,9 +160,9 @@ pub struct GetBuildByKey {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user as a summary of the state of the build.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
     /// The Jira issue keys or IDs to associate the build with.

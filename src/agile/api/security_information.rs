@@ -155,7 +155,7 @@ pub struct SubmitVulnerabilitiesRequestVulnerabilities {
     /// The timestamp to present to the user that shows when the Vulnerability was introduced.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "introducedDate",
         default,
@@ -163,17 +163,17 @@ pub struct SubmitVulnerabilitiesRequestVulnerabilities {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub introduced_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub introduced_date: Option<jiff::Timestamp>,
     /// The timestamp to present to the user that shows when the Vulnerability was introduced.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "introducedDate", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub introduced_date: String,
     /// The last-updated timestamp to present to the user the last time the Vulnerability was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdated",
         default,
@@ -181,11 +181,11 @@ pub struct SubmitVulnerabilitiesRequestVulnerabilities {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_updated: Option<jiff::Timestamp>,
     /// The last-updated timestamp to present to the user the last time the Vulnerability was updated.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "lastUpdated", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub last_updated: String,
     /// Severity information for a single Vulnerability.
@@ -209,7 +209,7 @@ pub struct SubmitVulnerabilitiesRequestVulnerabilities {
     /// An ISO-8601 Date-time string representing the last time the provider updated associations on this entity.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "associationsLastUpdated",
         default,
@@ -217,11 +217,11 @@ pub struct SubmitVulnerabilitiesRequestVulnerabilities {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub associations_last_updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub associations_last_updated: Option<jiff::Timestamp>,
     /// An ISO-8601 Date-time string representing the last time the provider updated associations on this entity.
     ///
     /// Expected format is an RFC3339 formatted string.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "associationsLastUpdated",
         default,

@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Details of the sanitized JQL query.
+/// **Experimental.** Details of the sanitized JQL query.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SanitizedJqlQuery {

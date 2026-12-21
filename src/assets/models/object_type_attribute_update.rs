@@ -19,6 +19,7 @@ pub struct ObjectTypeAttributeUpdate {
     /// | 1 | Object reference|
     /// | 2 | User|
     /// | 4 | Group |
+    /// | 6 | Project |
     /// | 7 | Status |
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<i64>,
@@ -40,6 +41,8 @@ pub struct ObjectTypeAttributeUpdate {
     #[serde(rename = "defaultTypeId", default, skip_serializing_if = "Option::is_none")]
     pub default_type_id: Option<i64>,
     /// It is mandatory for Type = Object reference and should point to the referenced object type id
+    ///
+    /// For a Project attribute (type = 6), the cloud ID of the site used to resolve project values. This reuses typeValue; do not send a separate cloud_id or sitePickerEntry request property. Omit this property to preserve the existing site. Do not rely on a blank string to clear or reset the site.
     #[serde(rename = "typeValue", default, skip_serializing_if = "Option::is_none")]
     pub type_value: Option<String>,
     /// Valid for Type User. The Jira groups to restrict selection to

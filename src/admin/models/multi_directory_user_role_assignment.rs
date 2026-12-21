@@ -11,7 +11,7 @@ pub struct MultiDirectoryUserRoleAssignment {
     pub resource_id: Option<ResourceId>,
     #[serde(rename = "resourceOwner", default, skip_serializing_if = "Option::is_none")]
     pub resource_owner: Option<ResourceOwner>,
-    /// Deprecated. Use `roleAssignments` instead. The roles assigned to the resource ID.
+    /// Deprecated. This field will be removed on May 15, 2027. Use `roleAssignments[].role` instead to read the roles assigned to the resource ID.
     #[deprecated(note = "Deprecated.")]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub roles: Option<Vec<String>>,

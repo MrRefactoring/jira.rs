@@ -17,7 +17,7 @@ impl<'a> WorkflowStatusesService<'a> {
         GetStatusesRequest::new(self.client)
     }
 
-    /// Returns paginated list of filtered statuses
+    /// **Experimental.** Returns paginated list of filtered statuses
     pub fn get_paginated_statuses(&self) -> GetPaginatedStatusesRequest<'a> {
         GetPaginatedStatusesRequest::new(self.client)
     }
@@ -57,7 +57,7 @@ impl<'a> GetStatusesRequest<'a> {
     }
 }
 
-/// Returns paginated list of filtered statuses
+/// **Experimental.** Returns paginated list of filtered statuses
 #[derive(Clone)]
 pub struct GetPaginatedStatusesRequest<'a> {
     client: &'a crate::core::Client,

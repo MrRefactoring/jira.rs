@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Error during remove field parameters operation.
+/// **Experimental.** Error during remove field parameters operation.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct RemoveFieldParametersResultError {

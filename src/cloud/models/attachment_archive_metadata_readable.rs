@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Metadata for an archive (for example a zip) and its contents.
+/// **Experimental.** Metadata for an archive (for example a zip) and its contents.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct AttachmentArchiveMetadataReadable {

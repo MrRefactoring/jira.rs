@@ -2,6 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IssueIndexSummary {
@@ -13,7 +14,7 @@ pub struct IssueIndexSummary {
     pub count_in_index: Option<i64>,
     #[serde(rename = "indexReadable", default, skip_serializing_if = "Option::is_none")]
     pub index_readable: Option<bool>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdatedInDatabase",
         default,
@@ -21,8 +22,8 @@ pub struct IssueIndexSummary {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated_in_database: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub last_updated_in_database: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastUpdatedInDatabase",
         default,
@@ -30,7 +31,7 @@ pub struct IssueIndexSummary {
         deserialize_with = "crate::core::deserialize_timestamp"
     )]
     pub last_updated_in_database: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastUpdatedInIndex",
         default,
@@ -38,8 +39,8 @@ pub struct IssueIndexSummary {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_updated_in_index: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub last_updated_in_index: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastUpdatedInIndex",
         default,

@@ -32,7 +32,7 @@ pub enum SchemaDrift {
     },
     /// A `date-time` written in a spelling the reader does not know.
     ///
-    /// Only ever recorded under the `chrono` feature, where a timestamp becomes an instant rather than the text it
+    /// Only ever recorded under the `jiff` feature, where a timestamp becomes an instant rather than the text it
     /// arrived as: without the feature there is nothing to fail at, because the text is kept whatever it says.
     UnreadableTimestamp {
         /// The value the API sent, as JSON.
@@ -113,7 +113,7 @@ pub fn record_undocumented_key(endpoint: &str, path: &str) {
 }
 
 /// A timestamp none of the spellings the reader knows could make sense of.
-#[cfg(feature = "chrono")]
+#[cfg(feature = "jiff")]
 pub fn record_unreadable_timestamp(value: &serde_json::Value) {
     record(SchemaDrift::UnreadableTimestamp { value: value.to_string() });
 }

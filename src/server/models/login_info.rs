@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 pub struct LoginInfo {
     #[serde(rename = "failedLoginCount", default, skip_serializing_if = "Option::is_none")]
     pub failed_login_count: Option<i64>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastFailedLoginTime",
         default,
@@ -15,8 +15,8 @@ pub struct LoginInfo {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_failed_login_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub last_failed_login_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastFailedLoginTime",
         default,
@@ -26,7 +26,7 @@ pub struct LoginInfo {
     pub last_failed_login_time: Option<String>,
     #[serde(rename = "loginCount", default, skip_serializing_if = "Option::is_none")]
     pub login_count: Option<i64>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "previousLoginTime",
         default,
@@ -34,8 +34,8 @@ pub struct LoginInfo {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub previous_login_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub previous_login_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "previousLoginTime",
         default,

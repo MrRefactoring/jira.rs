@@ -21,7 +21,7 @@ pub struct CustomField {
     pub issue_type_ids: Option<Vec<String>>,
     #[serde(rename = "issuesWithValue", default, skip_serializing_if = "Option::is_none")]
     pub issues_with_value: Option<i64>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastValueUpdate",
         default,
@@ -29,8 +29,8 @@ pub struct CustomField {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_value_update: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub last_value_update: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastValueUpdate",
         default,

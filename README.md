@@ -33,6 +33,8 @@ cargo add jira
 
 Requires Rust 1.91 or newer, and a Tokio runtime.
 
+Rustdoc marks experimental methods. Their signatures can change with the Atlassian API without a deprecation period. The client sets `X-ExperimentalApi` for JSM operations that require it.
+
 ## Quick example
 
 ```rust,no_run
@@ -87,18 +89,23 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 
 ## Searching with JQL
 
-`jira::jql` builds a query with every value quoted and escaped, so user input cannot change its structure.
+Pass a string, a `jql!` expression or a query built with `fields` and `functions` to `.jql()`.
+Your editor can suggest operators for each built-in field. Both builders escape string values.
+
+[JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Migration from 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
-use jira::jql::{field, func};
+use jira::jql;
 
 async fn my_open_issues(jira: &CloudClient, typed: &str) -> jira::Result<SearchAndReconcileResults> {
-    let query = field("project").eq("PROJ")
-        .and(field("summary").contains(typed))
-        .and(field("status").not_in(["Done", "Closed"]))
-        .and(field("assignee").eq(func("currentUser")))
-        .order_by_desc("created");
+    let query = jql! {
+        project: "PROJ",
+        summary: { contains: typed },
+        status: { not_in: ["Done", "Closed"] },
+        assignee: current_user(),
+        order_by: { created: desc },
+    };
 
     jira.issue_search().search_issues().jql(query).fields(["summary", "status"]).send().await
 }
@@ -374,11 +381,11 @@ Other features, all off by default:
 
 | Feature | What it adds |
 |---|---|
-| `chrono` | Every `date-time` field becomes `Option<chrono::DateTime<Utc>>`; a value that does not parse becomes `None` |
+| `jiff` | Every `date-time` field becomes `Option<jiff::Timestamp>`; a value that does not parse becomes `None` |
 | `tracing` | A `DEBUG` span per request with an event per attempt; no credentials or bodies are recorded |
 | `audit` | Collects the response fields the generated types do not describe |
 
-`chrono` changes field types, and cargo unifies features across a build, so enable it in applications, not libraries.
+`jiff` changes field types, and cargo unifies features across a build, so enable it in applications, not libraries.
 
 ## Other products
 

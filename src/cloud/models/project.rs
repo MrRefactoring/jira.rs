@@ -39,7 +39,7 @@ pub struct Project {
     #[serde(rename = "archivedBy", default, skip_serializing_if = "Option::is_none")]
     pub archived_by: Option<User>,
     /// The date when the project was archived.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "archivedDate",
         default,
@@ -47,9 +47,9 @@ pub struct Project {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub archived_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub archived_date: Option<jiff::Timestamp>,
     /// The date when the project was archived.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "archivedDate",
         default,
@@ -71,7 +71,7 @@ pub struct Project {
     #[serde(rename = "deletedBy", default, skip_serializing_if = "Option::is_none")]
     pub deleted_by: Option<User>,
     /// The date when the project was marked as deleted.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "deletedDate",
         default,
@@ -79,9 +79,9 @@ pub struct Project {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub deleted_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub deleted_date: Option<jiff::Timestamp>,
     /// The date when the project was marked as deleted.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "deletedDate",
         default,
@@ -135,7 +135,7 @@ pub struct Project {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub properties: Option<std::collections::HashMap<String, serde_json::Value>>,
     /// The date when the project is deleted permanently.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "retentionTillDate",
         default,
@@ -143,9 +143,9 @@ pub struct Project {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub retention_till_date: Option<chrono::DateTime<chrono::Utc>>,
+    pub retention_till_date: Option<jiff::Timestamp>,
     /// The date when the project is deleted permanently.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "retentionTillDate",
         default,
@@ -176,4 +176,6 @@ pub struct Project {
     pub versions: Option<Vec<Version>>,
     #[serde(rename = "entityId", default, skip_serializing_if = "Option::is_none")]
     pub entity_id: Option<String>,
+    #[serde(rename = "isLiveTemplate", default, skip_serializing_if = "Option::is_none")]
+    pub is_live_template: Option<bool>,
 }

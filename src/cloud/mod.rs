@@ -26,19 +26,24 @@ impl CloudClient {
         &self.client
     }
 
+    /// The Agents operations.
+    pub fn agents(&self) -> AgentsService<'_> {
+        AgentsService::new(&self.client)
+    }
+
     /// The AnnouncementBanner operations.
     pub fn announcement_banner(&self) -> AnnouncementBannerService<'_> {
         AnnouncementBannerService::new(&self.client)
     }
 
-    /// The IssueCustomFieldValuesApps operations.
-    pub fn issue_custom_field_values_apps(&self) -> IssueCustomFieldValuesAppsService<'_> {
-        IssueCustomFieldValuesAppsService::new(&self.client)
-    }
-
     /// The IssueCustomFieldConfigurationApps operations.
     pub fn issue_custom_field_configuration_apps(&self) -> IssueCustomFieldConfigurationAppsService<'_> {
         IssueCustomFieldConfigurationAppsService::new(&self.client)
+    }
+
+    /// The IssueCustomFieldValuesApps operations.
+    pub fn issue_custom_field_values_apps(&self) -> IssueCustomFieldValuesAppsService<'_> {
+        IssueCustomFieldValuesAppsService::new(&self.client)
     }
 
     /// The JiraSettings operations.
@@ -76,6 +81,11 @@ impl CloudClient {
         IssuesService::new(&self.client)
     }
 
+    /// The ClassificationLevels operations.
+    pub fn classification_levels(&self) -> ClassificationLevelsService<'_> {
+        ClassificationLevelsService::new(&self.client)
+    }
+
     /// The IssueComments operations.
     pub fn issue_comments(&self) -> IssueCommentsService<'_> {
         IssueCommentsService::new(&self.client)
@@ -89,6 +99,11 @@ impl CloudClient {
     /// The ProjectComponents operations.
     pub fn project_components(&self) -> ProjectComponentsService<'_> {
         ProjectComponentsService::new(&self.client)
+    }
+
+    /// The FieldSchemes operations.
+    pub fn field_schemes(&self) -> FieldSchemesService<'_> {
+        FieldSchemesService::new(&self.client)
     }
 
     /// The TimeTracking operations.
@@ -166,6 +181,16 @@ impl CloudClient {
         GroupAndUserPickerService::new(&self.client)
     }
 
+    /// The LicenseMetrics operations.
+    pub fn license_metrics(&self) -> LicenseMetricsService<'_> {
+        LicenseMetricsService::new(&self.client)
+    }
+
+    /// The JQL operations.
+    pub fn jql(&self) -> JQLService<'_> {
+        JQLService::new(&self.client)
+    }
+
     /// The IssueSearch operations.
     pub fn issue_search(&self) -> IssueSearchService<'_> {
         IssueSearchService::new(&self.client)
@@ -241,11 +266,6 @@ impl CloudClient {
         IssueTypeScreenSchemesService::new(&self.client)
     }
 
-    /// The JQL operations.
-    pub fn jql(&self) -> JQLService<'_> {
-        JQLService::new(&self.client)
-    }
-
     /// The JQLFunctionsApps operations.
     pub fn jql_functions_apps(&self) -> JQLFunctionsAppsService<'_> {
         JQLFunctionsAppsService::new(&self.client)
@@ -276,9 +296,29 @@ impl CloudClient {
         PermissionSchemesService::new(&self.client)
     }
 
+    /// The Plans operations.
+    pub fn plans(&self) -> PlansService<'_> {
+        PlansService::new(&self.client)
+    }
+
+    /// The TeamsInPlan operations.
+    pub fn teams_in_plan(&self) -> TeamsInPlanService<'_> {
+        TeamsInPlanService::new(&self.client)
+    }
+
+    /// The Policies operations.
+    pub fn policies(&self) -> PoliciesService<'_> {
+        PoliciesService::new(&self.client)
+    }
+
     /// The IssuePriorities operations.
     pub fn issue_priorities(&self) -> IssuePrioritiesService<'_> {
         IssuePrioritiesService::new(&self.client)
+    }
+
+    /// The PrioritySchemes operations.
+    pub fn priority_schemes(&self) -> PrioritySchemesService<'_> {
+        PrioritySchemesService::new(&self.client)
     }
 
     /// The Projects operations.
@@ -299,6 +339,11 @@ impl CloudClient {
     /// The ProjectAvatars operations.
     pub fn project_avatars(&self) -> ProjectAvatarsService<'_> {
         ProjectAvatarsService::new(&self.client)
+    }
+
+    /// The ProjectClassificationLevels operations.
+    pub fn project_classification_levels(&self) -> ProjectClassificationLevelsService<'_> {
+        ProjectClassificationLevelsService::new(&self.client)
     }
 
     /// The ProjectFeatures operations.
@@ -469,6 +514,11 @@ impl CloudClient {
     /// The MigrationOfConnectModulesToForge operations.
     pub fn migration_of_connect_modules_to_forge(&self) -> MigrationOfConnectModulesToForgeService<'_> {
         MigrationOfConnectModulesToForgeService::new(&self.client)
+    }
+
+    /// The ServiceRegistry operations.
+    pub fn service_registry(&self) -> ServiceRegistryService<'_> {
+        ServiceRegistryService::new(&self.client)
     }
 
     /// The Api operations.

@@ -27,12 +27,12 @@ impl<'a> IssueAttachmentsService<'a> {
         RemoveAttachmentRequest::new(self.client, id)
     }
 
-    /// Tries to expand an attachment. Output is human-readable and subject to change.
+    /// **Experimental.** Tries to expand an attachment. Output is human-readable and subject to change.
     pub fn expand_for_humans(&self, id: impl Into<String>) -> ExpandForHumansRequest<'a> {
         ExpandForHumansRequest::new(self.client, id)
     }
 
-    /// Tries to expand an attachment. Output is raw and should be backwards-compatible through the course of time.
+    /// **Experimental.** Tries to expand an attachment. Output is raw and should be backwards-compatible through the course of time.
     pub fn expand_for_machines(&self, id: impl Into<String>) -> ExpandForMachinesRequest<'a> {
         ExpandForMachinesRequest::new(self.client, id)
     }
@@ -149,7 +149,7 @@ impl<'a> RemoveAttachmentRequest<'a> {
     }
 }
 
-/// Tries to expand an attachment. Output is human-readable and subject to change.
+/// **Experimental.** Tries to expand an attachment. Output is human-readable and subject to change.
 #[derive(Clone)]
 pub struct ExpandForHumansRequest<'a> {
     client: &'a crate::core::Client,
@@ -182,7 +182,7 @@ impl<'a> ExpandForHumansRequest<'a> {
     }
 }
 
-/// Tries to expand an attachment. Output is raw and should be backwards-compatible through the course of time.
+/// **Experimental.** Tries to expand an attachment. Output is raw and should be backwards-compatible through the course of time.
 #[derive(Clone)]
 pub struct ExpandForMachinesRequest<'a> {
     client: &'a crate::core::Client,

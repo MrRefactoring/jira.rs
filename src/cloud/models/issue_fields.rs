@@ -29,6 +29,13 @@ pub enum IssueFieldsEnvironment {
 
 crate::core::untagged::untagged!(IssueFieldsEnvironment { Document, Variant1, Other });
 
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct IssueFieldsSoftArchived {
+    #[serde(rename = "isArchived", default, skip_serializing_if = "Option::is_none")]
+    pub is_archived: Option<bool>,
+}
+
 /// The fields of an issue: the system fields by name, and every custom field by its `customfield_` key alongside them. Reading one, the fields the request did not ask for are absent; writing one, the fields left out are left as they were.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct IssueFields {
@@ -49,6 +56,8 @@ pub struct IssueFields {
     pub status: Option<StatusDetails>,
     #[serde(rename = "statusCategory", default, skip_serializing_if = "Option::is_none")]
     pub status_category: Option<StatusCategory>,
+    #[serde(rename = "softArchived", default, skip_serializing_if = "Option::is_none")]
+    pub soft_archived: Option<IssueFieldsSoftArchived>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub priority: Option<Priority>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -60,59 +69,59 @@ pub struct IssueFields {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator: Option<UserDetails>,
     /// When the issue was created.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub created: Option<chrono::DateTime<chrono::Utc>>,
+    pub created: Option<jiff::Timestamp>,
     /// When the issue was created.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub created: Option<String>,
     /// When the issue last changed.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub updated: Option<chrono::DateTime<chrono::Utc>>,
+    pub updated: Option<jiff::Timestamp>,
     /// When the issue last changed.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub updated: Option<String>,
     /// When the issue was resolved.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub resolutiondate: Option<chrono::DateTime<chrono::Utc>>,
+    pub resolutiondate: Option<jiff::Timestamp>,
     /// When the issue was resolved.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub resolutiondate: Option<String>,
     /// When the issue last moved between status categories.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub statuscategorychangedate: Option<chrono::DateTime<chrono::Utc>>,
+    pub statuscategorychangedate: Option<jiff::Timestamp>,
     /// When the issue last moved between status categories.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub statuscategorychangedate: Option<String>,
     /// When the current user last opened the issue.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastViewed",
         default,
@@ -120,9 +129,9 @@ pub struct IssueFields {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_viewed: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_viewed: Option<jiff::Timestamp>,
     /// When the current user last opened the issue.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastViewed",
         default,
@@ -201,6 +210,7 @@ impl crate::core::Extensible for IssueFields {
         "project",
         "status",
         "statusCategory",
+        "softArchived",
         "priority",
         "resolution",
         "assignee",

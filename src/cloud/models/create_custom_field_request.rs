@@ -2,8 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct CreateCustomFieldRequest {
     /// The custom field ID.
     #[serde(rename = "customFieldId")]

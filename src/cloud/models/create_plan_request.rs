@@ -3,8 +3,8 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct CreatePlanRequest {
     /// The cross-project releases to include in the plan.
     #[serde(rename = "crossProjectReleases", default, skip_serializing_if = "Option::is_none")]

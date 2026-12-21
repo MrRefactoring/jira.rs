@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Partial failure result when updating field scheme to projects associations.
+/// **Experimental.** Partial failure result when updating field scheme to projects associations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldSchemeToProjectsPartialFailure {

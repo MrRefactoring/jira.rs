@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct ProjectInsight {
     /// The last issue update time.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "lastIssueUpdateTime",
         default,
@@ -14,9 +14,9 @@ pub struct ProjectInsight {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_issue_update_time: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_issue_update_time: Option<jiff::Timestamp>,
     /// The last issue update time.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "lastIssueUpdateTime",
         default,

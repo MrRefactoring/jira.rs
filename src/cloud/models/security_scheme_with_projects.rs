@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Details about an issue security scheme.
+/// **Experimental.** Details about an issue security scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SecuritySchemeWithProjects {

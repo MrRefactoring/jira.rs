@@ -1,9 +1,6 @@
-core_gate! { rfc3339_datetime_serialization { use chrono::SecondsFormat; } }
-use chrono::{DateTime, NaiveDate, NaiveDateTime, TimeZone, Utc};
+use jiff::Timestamp;
 core_gate! { optional_dates { use serde::{Deserialize, Deserializer, Serialize, Serializer}; } }
 use serde_json::Value;
-
-const LAYOUTS: &[&str] = &["%Y-%m-%dT%H:%M:%S%.f%z", "%Y-%m-%dT%H:%M:%S%.f%:z"];
 
 /// A `date-time` as an instant, or nothing when it was written in a way this does not read.
 ///
@@ -11,37 +8,28 @@ const LAYOUTS: &[&str] = &["%Y-%m-%dT%H:%M:%S%.f%z", "%Y-%m-%dT%H:%M:%S%.f%:z"];
 /// come from falls behind the API it describes, and a format Atlassian starts sending should cost the one field it
 /// is on rather than the whole response. Under the `audit` feature the miss is reported, so a new format is
 /// something the suite can find rather than something a caller has to notice.
-pub fn parse(value: &Value) -> Option<DateTime<Utc>> {
+pub fn parse(value: &Value) -> Option<Timestamp> {
     match value {
-        Value::Number(number) => number.as_i64().and_then(|millis| Utc.timestamp_millis_opt(millis).single()),
+        Value::Number(number) => number.as_i64().and_then(|millis| Timestamp::from_millisecond(millis).ok()),
         Value::String(text) => parse_text(text),
         _ => None,
     }
 }
 
-fn parse_text(text: &str) -> Option<DateTime<Utc>> {
-    if let Ok(parsed) = DateTime::parse_from_rfc3339(text) {
-        return Some(parsed.with_timezone(&Utc));
+fn parse_text(text: &str) -> Option<Timestamp> {
+    if let Ok(instant) = text.parse::<Timestamp>() {
+        return Some(instant);
     }
 
-    for layout in LAYOUTS {
-        if let Ok(parsed) = DateTime::parse_from_str(text, layout) {
-            return Some(parsed.with_timezone(&Utc));
-        }
+    match text.len() {
+        10 => format!("{text}T00:00:00Z").parse().ok(),
+        19.. if text.as_bytes().get(10) == Some(&b'T') => format!("{text}Z").parse().ok(),
+        _ => None,
     }
-
-    if let Ok(naive) = NaiveDateTime::parse_from_str(text, "%Y-%m-%dT%H:%M:%S%.f") {
-        return Some(Utc.from_utc_datetime(&naive));
-    }
-
-    NaiveDate::parse_from_str(text, "%Y-%m-%d")
-        .ok()
-        .and_then(|date| date.and_hms_opt(0, 0, 0))
-        .map(|naive| Utc.from_utc_datetime(&naive))
 }
 
 core_gate! { optional_dates {
-pub fn deserialize_datetime<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<DateTime<Utc>>, D::Error> {
+pub fn deserialize_datetime<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<Timestamp>, D::Error> {
     let Some(value) = Option::<Value>::deserialize(deserializer)? else {
         return Ok(None);
     };
@@ -62,9 +50,9 @@ pub fn deserialize_datetime<'de, D: Deserializer<'de>>(deserializer: D) -> Resul
 } }
 
 core_gate! { jira_datetime_serialization {
-pub fn serialize_datetime<S: Serializer>(value: &Option<DateTime<Utc>>, serializer: S) -> Result<S::Ok, S::Error> {
+pub fn serialize_datetime<S: Serializer>(value: &Option<Timestamp>, serializer: S) -> Result<S::Ok, S::Error> {
     match value {
-        Some(instant) => instant.format("%Y-%m-%dT%H:%M:%S%.3f%z").to_string().serialize(serializer),
+        Some(instant) => instant.strftime("%Y-%m-%dT%H:%M:%S%.3f%z").to_string().serialize(serializer),
         None => serializer.serialize_none(),
     }
 }
@@ -72,11 +60,11 @@ pub fn serialize_datetime<S: Serializer>(value: &Option<DateTime<Utc>>, serializ
 
 core_gate! { rfc3339_datetime_serialization {
 pub fn serialize_datetime_rfc3339<S: Serializer>(
-    value: &Option<DateTime<Utc>>,
+    value: &Option<Timestamp>,
     serializer: S,
 ) -> Result<S::Ok, S::Error> {
     match value {
-        Some(instant) => instant.to_rfc3339_opts(SecondsFormat::Millis, true).serialize(serializer),
+        Some(instant) => format!("{instant:.3}").serialize(serializer),
         None => serializer.serialize_none(),
     }
 }
@@ -86,7 +74,7 @@ pub fn serialize_datetime_rfc3339<S: Serializer>(
 mod tests {
     use super::*;
 
-    fn at(text: &str) -> Option<DateTime<Utc>> {
+    fn at(text: &str) -> Option<Timestamp> {
         parse(&Value::String(text.to_owned()))
     }
 
@@ -94,37 +82,37 @@ mod tests {
     fn reads_the_format_atlassian_documents() {
         let parsed = at("2024-01-15T10:30:00.000+0000").expect("Jira's own spelling is readable");
 
-        assert_eq!(parsed.to_rfc3339(), "2024-01-15T10:30:00+00:00");
+        assert_eq!(parsed.to_string(), "2024-01-15T10:30:00Z");
     }
 
     #[test]
     fn reads_an_offset_that_is_not_utc() {
         let parsed = at("2024-01-15T10:30:00.000+0300").expect("an offset is readable");
 
-        assert_eq!(parsed.to_rfc3339(), "2024-01-15T07:30:00+00:00");
+        assert_eq!(parsed.to_string(), "2024-01-15T07:30:00Z");
     }
 
     #[test]
     fn reads_rfc_3339_as_well() {
-        assert_eq!(at("2024-01-15T10:30:00Z").unwrap().to_rfc3339(), "2024-01-15T10:30:00+00:00");
-        assert_eq!(at("2024-01-15T10:30:00.123456+03:00").unwrap().to_rfc3339(), "2024-01-15T07:30:00.123456+00:00");
+        assert_eq!(at("2024-01-15T10:30:00Z").unwrap().to_string(), "2024-01-15T10:30:00Z");
+        assert_eq!(at("2024-01-15T10:30:00.123456+03:00").unwrap().to_string(), "2024-01-15T07:30:00.123456Z");
     }
 
     #[test]
     fn reads_an_instant_without_an_offset_as_utc() {
-        assert_eq!(at("2024-01-15T10:30:00").unwrap().to_rfc3339(), "2024-01-15T10:30:00+00:00");
+        assert_eq!(at("2024-01-15T10:30:00").unwrap().to_string(), "2024-01-15T10:30:00Z");
     }
 
     #[test]
     fn reads_a_bare_date_as_midnight() {
-        assert_eq!(at("2024-01-15").unwrap().to_rfc3339(), "2024-01-15T00:00:00+00:00");
+        assert_eq!(at("2024-01-15").unwrap().to_string(), "2024-01-15T00:00:00Z");
     }
 
     #[test]
     fn reads_the_epoch_milliseconds_the_bulk_queue_sends() {
         let parsed = parse(&Value::Number(1_787_521_555_310_i64.into())).expect("a number is a timestamp too");
 
-        assert_eq!(parsed.timestamp_millis(), 1_787_521_555_310);
+        assert_eq!(parsed.as_millisecond(), 1_787_521_555_310);
     }
 
     #[test]
@@ -146,7 +134,7 @@ mod tests {
         #[derive(Serialize)]
         struct Wrapper {
             #[serde(serialize_with = "serialize_datetime")]
-            at: Option<DateTime<Utc>>,
+            at: Option<Timestamp>,
         }
     } }
 
@@ -162,7 +150,7 @@ mod tests {
         #[derive(Serialize)]
         struct Rfc3339Wrapper {
             #[serde(serialize_with = "serialize_datetime_rfc3339")]
-            at: Option<DateTime<Utc>>,
+            at: Option<Timestamp>,
         }
     } }
 }

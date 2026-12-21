@@ -10,7 +10,7 @@ pub struct GetLinkedWorkspaceById {
     #[serde(rename = "workspaceId")]
     pub workspace_id: String,
     /// Latest date and time that the Security Workspace was updated in Jira.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "updatedAt",
         default,
@@ -18,9 +18,9 @@ pub struct GetLinkedWorkspaceById {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub updated_at: Option<chrono::DateTime<chrono::Utc>>,
+    pub updated_at: Option<jiff::Timestamp>,
     /// Latest date and time that the Security Workspace was updated in Jira.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "updatedAt", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub updated_at: String,
 }

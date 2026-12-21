@@ -17,7 +17,7 @@ impl<'a> IssueResolutionsService<'a> {
         GetResolutionsRequest::new(self.client)
     }
 
-    /// Returns paginated list of filtered resolutions.
+    /// **Experimental.** Returns paginated list of filtered resolutions.
     pub fn get_paginated_resolutions(&self) -> GetPaginatedResolutionsRequest<'a> {
         GetPaginatedResolutionsRequest::new(self.client)
     }
@@ -57,7 +57,7 @@ impl<'a> GetResolutionsRequest<'a> {
     }
 }
 
-/// Returns paginated list of filtered resolutions.
+/// **Experimental.** Returns paginated list of filtered resolutions.
 #[derive(Clone)]
 pub struct GetPaginatedResolutionsRequest<'a> {
     client: &'a crate::core::Client,

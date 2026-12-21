@@ -3,8 +3,8 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct SecuritySchemeLevel {
     /// The description of the issue security scheme level.
     #[serde(default, skip_serializing_if = "Option::is_none")]

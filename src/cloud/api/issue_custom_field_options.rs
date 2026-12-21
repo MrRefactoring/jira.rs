@@ -169,6 +169,7 @@ pub struct GetOptionsForContextRequest<'a> {
     field_id: String,
     context_id: i64,
     option_id: Option<i64>,
+    query: Option<String>,
     only_options: Option<bool>,
     start_at: Option<i64>,
     max_results: Option<i64>,
@@ -181,6 +182,7 @@ impl<'a> GetOptionsForContextRequest<'a> {
             field_id: field_id.into(),
             context_id,
             option_id: None,
+            query: None,
             only_options: None,
             start_at: None,
             max_results: None,
@@ -191,6 +193,14 @@ impl<'a> GetOptionsForContextRequest<'a> {
     #[must_use]
     pub fn option_id(mut self, value: i64) -> Self {
         self.option_id = Some(value);
+
+        self
+    }
+
+    /// Case-insensitive literal substring of the option value. Blank queries do not filter. Combined with optionId and onlyOptions before pagination; totals count matching options.
+    #[must_use]
+    pub fn query(mut self, value: impl Into<String>) -> Self {
+        self.query = Some(value.into());
 
         self
     }
@@ -232,6 +242,10 @@ impl<'a> GetOptionsForContextRequest<'a> {
 
         if let Some(value) = &self.option_id {
             config.query.push(("optionId".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.query {
+            config.query.push(("query".to_owned(), crate::core::QueryValue::Scalar(value.clone())));
         }
 
         if let Some(value) = &self.only_options {

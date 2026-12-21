@@ -3,9 +3,8 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// A batch of agent-session invocations.
+/// **Experimental.** A batch of agent-session invocations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct BulkStartAgentSessionsBatchRequest {
     /// Caller-supplied UUID
     #[serde(rename = "clientMutationId")]

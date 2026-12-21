@@ -3,7 +3,7 @@ use jira::teams::{
     TeamResponseWithMembers, TeamResponseWithMembersState, TeamResponseWithMembersTeamType, TeamUpdatePayload,
 };
 
-use crate::harness::{ResourceTracker, await_readable, await_refused, org_id, poll_until, site_id, teams, test_name};
+use crate::harness::{ResourceTracker, await_readable, await_refused, poll_until, site_context, teams, test_name};
 
 async fn create_team(tracker: &mut ResourceTracker, org: &str, label: &str) -> TeamResponseWithMembers {
     let team = teams()
@@ -13,7 +13,7 @@ async fn create_team(tracker: &mut ResourceTracker, org: &str, label: &str) -> T
             TeamCreationPayload {
                 description: "Created by the jira live suite.".to_owned(),
                 display_name: test_name(label),
-                site_id: Some(site_id().await),
+                site_id: Some(site_context().await.cloud_id.clone()),
                 team_type: TeamCreationPayloadTeamType::MemberInvite,
             },
         )
@@ -41,7 +41,7 @@ async fn create_team(tracker: &mut ResourceTracker, org: &str, label: &str) -> T
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn creates_a_team_and_puts_the_creating_account_in_it() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "create").await;
 
@@ -63,7 +63,7 @@ async fn creates_a_team_and_puts_the_creating_account_in_it() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn reads_a_team_back_by_id() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "read").await;
 
@@ -78,11 +78,11 @@ async fn reads_a_team_back_by_id() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn lists_the_organization_teams_cursor_and_all() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "list").await;
 
-    let site = site_id().await;
+    let site = site_context().await.cloud_id.clone();
     let mut cursor: Option<String> = None;
     let listed = loop {
         let mut request = teams().teams().query_teams(&org, site.clone()).size(300);
@@ -109,7 +109,7 @@ async fn lists_the_organization_teams_cursor_and_all() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn renames_a_team_and_the_change_survives_a_re_read() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "update").await;
     let renamed = test_name("update renamed");
@@ -134,7 +134,7 @@ async fn renames_a_team_and_the_change_survives_a_re_read() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn archives_and_unarchives_in_bulk_and_the_state_follows() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "archive").await;
 
@@ -178,7 +178,7 @@ async fn archives_and_unarchives_in_bulk_and_the_state_follows() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn pages_the_members_which_come_back_under_a_cursor_of_their_own() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "members").await;
 
@@ -206,7 +206,7 @@ async fn pages_the_members_which_come_back_under_a_cursor_of_their_own() {
 #[tokio::test]
 #[ignore = "live: needs a Jira site"]
 async fn deletes_a_team_and_the_api_then_reports_it_gone_rather_than_missing() {
-    let org = org_id().await;
+    let org = site_context().await.org_id.clone();
     let mut tracker = ResourceTracker::new();
     let team = create_team(&mut tracker, &org, "delete").await;
 

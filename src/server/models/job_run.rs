@@ -11,7 +11,7 @@ pub struct JobRun {
     pub message: Option<String>,
     #[serde(rename = "runOutcome", default, skip_serializing_if = "Option::is_none")]
     pub run_outcome: Option<String>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "startTime",
         default,
@@ -19,8 +19,8 @@ pub struct JobRun {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub start_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub start_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "startTime",
         default,

@@ -16,7 +16,7 @@ pub struct SchemaUsageInfo {
     #[serde(rename = "displayName", default, skip_serializing_if = "Option::is_none")]
     pub display_name: Option<String>,
     /// The timestamp when the schema was created (ISO 8601).
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "schemaCreatedAt",
         default,
@@ -24,9 +24,9 @@ pub struct SchemaUsageInfo {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime_rfc3339"
     )]
-    pub schema_created_at: Option<chrono::DateTime<chrono::Utc>>,
+    pub schema_created_at: Option<jiff::Timestamp>,
     /// The timestamp when the schema was created (ISO 8601).
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(rename = "schemaCreatedAt", deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub schema_created_at: String,
     /// The number of objects in this schema.

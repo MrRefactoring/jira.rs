@@ -27,17 +27,17 @@ impl<'a> MyselfService<'a> {
         RemovePreferenceRequest::new(self.client, key)
     }
 
-    /// Returns currently logged user. This resource cannot be accessed anonymously
+    /// **Experimental.** Returns currently logged user. This resource cannot be accessed anonymously
     pub fn get_current_user(&self) -> GetCurrentUserRequest<'a> {
         GetCurrentUserRequest::new(self.client)
     }
 
-    /// Modify currently logged user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed. Only email and display name can be change that way. Requires user password.
+    /// **Experimental.** Modify currently logged user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed. Only email and display name can be change that way. Requires user password.
     pub fn update_current_user(&self, user_write: UserWrite) -> UpdateCurrentUserRequest<'a> {
         UpdateCurrentUserRequest::new(self.client, user_write)
     }
 
-    /// Modify caller password.
+    /// **Experimental.** Modify caller password.
     pub fn change_my_password(&self, password: Password) -> ChangeMyPasswordRequest<'a> {
         ChangeMyPasswordRequest::new(self.client, password)
     }
@@ -145,7 +145,7 @@ impl<'a> RemovePreferenceRequest<'a> {
     }
 }
 
-/// Returns currently logged user. This resource cannot be accessed anonymously
+/// **Experimental.** Returns currently logged user. This resource cannot be accessed anonymously
 #[derive(Clone)]
 pub struct GetCurrentUserRequest<'a> {
     client: &'a crate::core::Client,
@@ -174,7 +174,7 @@ impl<'a> GetCurrentUserRequest<'a> {
     }
 }
 
-/// Modify currently logged user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed. Only email and display name can be change that way. Requires user password.
+/// **Experimental.** Modify currently logged user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed. Only email and display name can be change that way. Requires user password.
 #[derive(Clone)]
 pub struct UpdateCurrentUserRequest<'a> {
     client: &'a crate::core::Client,
@@ -211,7 +211,7 @@ impl<'a> UpdateCurrentUserRequest<'a> {
     }
 }
 
-/// Modify caller password.
+/// **Experimental.** Modify caller password.
 #[derive(Clone)]
 pub struct ChangeMyPasswordRequest<'a> {
     client: &'a crate::core::Client,

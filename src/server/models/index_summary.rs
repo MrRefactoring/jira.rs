@@ -3,6 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
+/// **Experimental.**
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IndexSummary {
@@ -14,7 +15,7 @@ pub struct IndexSummary {
     pub node_id: Option<String>,
     #[serde(rename = "replicationQueues", default, skip_serializing_if = "Option::is_none")]
     pub replication_queues: Option<std::collections::HashMap<String, IndexReplicationQueueSummary>>,
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         rename = "reportTime",
         default,
@@ -22,8 +23,8 @@ pub struct IndexSummary {
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub report_time: Option<chrono::DateTime<chrono::Utc>>,
-    #[cfg(not(feature = "chrono"))]
+    pub report_time: Option<jiff::Timestamp>,
+    #[cfg(not(feature = "jiff"))]
     #[serde(
         rename = "reportTime",
         default,

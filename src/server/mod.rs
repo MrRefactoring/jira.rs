@@ -410,6 +410,11 @@ impl ServerClient {
     pub fn webhooks(&self) -> WebhooksService<'_> {
         WebhooksService::new(&self.client)
     }
+
+    /// The DevelopmentStatus operations.
+    pub fn development_status(&self) -> DevelopmentStatusService<'_> {
+        DevelopmentStatusService::new(&self.client)
+    }
 }
 
 impl From<crate::core::Client> for ServerClient {

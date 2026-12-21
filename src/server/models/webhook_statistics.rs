@@ -1,5 +1,6 @@
 // @generated. Do not edit: change the generator or the specification.
 
+use super::*;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -32,7 +33,10 @@ pub struct WebhookStatisticsCounts {
 pub struct WebhookStatistics {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub counts: Option<WebhookStatisticsCounts>,
-    /// The most recent delivery failure, absent while there has been none.
     #[serde(rename = "lastError", default, skip_serializing_if = "Option::is_none")]
-    pub last_error: Option<std::collections::HashMap<String, serde_json::Value>>,
+    pub last_error: Option<WebhookInvocation>,
+    #[serde(rename = "lastFailure", default, skip_serializing_if = "Option::is_none")]
+    pub last_failure: Option<WebhookInvocation>,
+    #[serde(rename = "lastSuccess", default, skip_serializing_if = "Option::is_none")]
+    pub last_success: Option<WebhookInvocation>,
 }

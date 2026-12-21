@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Request for associating field schemes to projects.
+/// **Experimental.** Request for associating field schemes to projects.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct FieldSchemeToProjectsRequest {

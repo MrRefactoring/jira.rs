@@ -1,0 +1,48 @@
+# jira 0.5
+
+> Use this Rust crate to call Jira Cloud and Jira Data Center.
+
+## JQL
+
+Use a string for an existing query.
+Use the macro for a fixed query.
+Use the builder if the filters can change.
+Pass the query to the `jql` method.
+
+```rust
+use jira::jql;
+use jira::jql::{fields, functions};
+
+let query = jql! {
+    project: "OPS",
+    assignee: current_user(),
+    order_by: { created: desc },
+};
+
+let filter = fields::project().eq("OPS")
+    .and(fields::assignee().eq(functions::current_user()))
+    .order_by_desc("created");
+
+assert_eq!(query.to_string(), filter.to_string());
+```
+
+The macro joins the fields with AND.
+Use an array of groups for `and`.
+Use an array of groups for `or`.
+Use one group for `not`.
+Put `order_by` at the end of the query.
+
+Use `fields` for standard field names.
+Use `field` for a custom field name.
+Use `functions` for standard Jira functions.
+Use `func_with` for a custom function that has arguments.
+Use string values for user input.
+Do not pass user input to `raw`.
+Jira checks the values and the permissions.
+
+## References
+
+- [JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md)
+- [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md)
+- [Rust API](https://docs.rs/jira/0.5.0/jira/)
+- [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)

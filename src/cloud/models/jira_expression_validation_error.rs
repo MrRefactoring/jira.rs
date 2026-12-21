@@ -31,4 +31,6 @@ pub struct JiraExpressionValidationError {
     pub message: String,
     /// The error type.
     pub r#type: JiraExpressionValidationErrorType,
+    #[serde(rename = "localizedMessage", default, skip_serializing_if = "Option::is_none")]
+    pub localized_message: Option<String>,
 }

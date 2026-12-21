@@ -7,6 +7,20 @@ version.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-21
+
+### Added
+
+- Add 179 operations from the jira.js 6.5.0 API snapshot. Jira Cloud adds 126, Jira Data Center adds 20, Administration adds 18 and Service Management Cloud adds 15. All 1,352 existing method and path pairs remain available.
+- Add 30 pagination streams and support wiki markup in Cloud issue transitions.
+- Add the [JQL macro and typed builder](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) with 69 field names, 66 built-in functions, nested groups and sorting. Existing JQL strings and dynamic helpers still work.
+- Mark experimental APIs in rustdoc. Their contracts can change with Atlassian without a deprecation period.
+
+### Changed
+
+- **Breaking changes** affect optional dates, Cloud workflow and custom field models, Assets attribute responses and Data Center webhooks. See the [migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md) for each change and the direct dependency comparison.
+- Replace the optional `chrono` feature with `jiff`. Dates remain strings by default. Raise the minimum `serde` version to 1.0.221 and refresh the lockfile. Rust 1.91 remains supported.
+
 ## [0.4.0] - 2026-10-24
 
 ### Changed
@@ -919,6 +933,7 @@ Data Center `issue_worklogs().get_issue_worklog()` returns every worklog in one 
 - Harold Dost published `0.0.1` of this crate name in 2021. That release shares no code with this one, but it kept
   the name alive.
 
+[0.5.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.5.0
 [0.4.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.3.0
 [0.2.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.2.0

@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Details about a group.
+/// **Experimental.** Details about a group.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct GroupDetails {

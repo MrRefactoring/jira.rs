@@ -15,16 +15,16 @@ crate::open_enum! {
 #[non_exhaustive]
 pub struct EventModelAttributes {
     /// The date and time of the event
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub time: Option<chrono::DateTime<chrono::Utc>>,
+    pub time: Option<jiff::Timestamp>,
     /// The date and time of the event
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(deserialize_with = "crate::core::deserialize_required_timestamp")]
     pub time: String,
     /// Kind of Event. Complete list see `event-actions` API.

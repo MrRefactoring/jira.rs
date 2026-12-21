@@ -30,16 +30,16 @@ pub struct UserProductLastActive {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub last_active: Option<String>,
     /// Last active timestamp for a product in ISO 8601 format (UTC), with the format yyyy-MM-dd'T'HH:mm:ss'Z'.
-    #[cfg(feature = "chrono")]
+    #[cfg(feature = "jiff")]
     #[serde(
         default,
         skip_serializing_if = "Option::is_none",
         deserialize_with = "crate::core::deserialize_datetime",
         serialize_with = "crate::core::serialize_datetime"
     )]
-    pub last_active_timestamp: Option<chrono::DateTime<chrono::Utc>>,
+    pub last_active_timestamp: Option<jiff::Timestamp>,
     /// Last active timestamp for a product in ISO 8601 format (UTC), with the format yyyy-MM-dd'T'HH:mm:ss'Z'.
-    #[cfg(not(feature = "chrono"))]
+    #[cfg(not(feature = "jiff"))]
     #[serde(default, skip_serializing_if = "Option::is_none", deserialize_with = "crate::core::deserialize_timestamp")]
     pub last_active_timestamp: Option<String>,
 }

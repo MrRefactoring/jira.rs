@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Minimal partial failure result when updating field scheme to fields associations.
+/// **Experimental.** Minimal partial failure result when updating field scheme to fields associations.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct MinimalFieldSchemeToFieldsPartialFailure {

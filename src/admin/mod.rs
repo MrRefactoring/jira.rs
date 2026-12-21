@@ -31,6 +31,11 @@ impl AdminClient {
         OrgsService::new(&self.client)
     }
 
+    /// The Units operations.
+    pub fn units(&self) -> UnitsService<'_> {
+        UnitsService::new(&self.client)
+    }
+
     /// The Users operations.
     pub fn users(&self) -> UsersService<'_> {
         UsersService::new(&self.client)
@@ -64,6 +69,11 @@ impl AdminClient {
     /// The Workspaces operations.
     pub fn workspaces(&self) -> WorkspacesService<'_> {
         WorkspacesService::new(&self.client)
+    }
+
+    /// The Meters operations.
+    pub fn meters(&self) -> MetersService<'_> {
+        MetersService::new(&self.client)
     }
 }
 

@@ -23,7 +23,7 @@ crate::open_enum! {
     }
 }
 
-/// An item-level error inside an HTTP 200 response.
+/// **Experimental.** An item-level error inside an HTTP 200 response.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BulkAgentSessionItemError {

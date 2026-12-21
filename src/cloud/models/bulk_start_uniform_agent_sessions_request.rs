@@ -2,9 +2,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// Start one agent across multiple issues with a shared optional prompt.
+/// **Experimental.** Start one agent across multiple issues with a shared optional prompt.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
-#[non_exhaustive]
 pub struct BulkStartUniformAgentSessionsRequest {
     /// Rovo agent ID.
     #[serde(rename = "agentId")]
