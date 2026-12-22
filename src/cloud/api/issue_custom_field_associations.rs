@@ -95,6 +95,8 @@ impl<'a> CreateAssociationsRequest<'a> {
     }
 }
 
+await_request!(CreateAssociationsRequest, ());
+
 /// Unassociates a set of fields with a project and issue type context.
 ///
 /// Fields will be unassociated with all projects/issue types that share the same field configuration which the provided project and issue types are using. This means that while the field will be unassociated with the provided project and issue types, it will also be unassociated with any other projects and issue types that share the same field configuration.
@@ -140,3 +142,5 @@ impl<'a> RemoveAssociationsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveAssociationsRequest, ());

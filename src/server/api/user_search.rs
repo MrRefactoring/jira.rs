@@ -107,6 +107,8 @@ impl<'a> FindBulkAssignableUsersRequest<'a> {
     }
 }
 
+await_request!(FindBulkAssignableUsersRequest, Vec<User>);
+
 /// Returns a list of users that match the search string. This resource cannot be accessed anonymously. Please note that this resource should be called with an issue key when a list of assignable users is retrieved. For create only a project key should be supplied. The list of assignable users may be incorrect if it's called with the project key for editing.
 #[derive(Clone)]
 pub struct FindAssignableUsersRequest<'a> {
@@ -200,6 +202,8 @@ impl<'a> FindAssignableUsersRequest<'a> {
     }
 }
 
+await_request!(FindAssignableUsersRequest, Vec<User>);
+
 /// Returns a list of users matching query with highlighting.
 #[derive(Clone)]
 pub struct FindUsersForPickerRequest<'a> {
@@ -271,6 +275,8 @@ impl<'a> FindUsersForPickerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUsersForPickerRequest, FoundUsers);
 
 /// Finds users.
 #[derive(Clone)]
@@ -384,6 +390,8 @@ impl<'a> FindUsersRequest<'a> {
     }
 }
 
+await_request!(FindUsersRequest, Vec<User>);
+
 /// Returns a list of active users that match the search string. This resource cannot be accessed anonymously and requires the Browse Users global permission. Given an issue key this resource will provide a list of users that match the search string and have the browse issue permission for the issue provided.
 #[derive(Clone)]
 pub struct FindUsersWithBrowsePermissionRequest<'a> {
@@ -465,3 +473,5 @@ impl<'a> FindUsersWithBrowsePermissionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUsersWithBrowsePermissionRequest, Vec<User>);

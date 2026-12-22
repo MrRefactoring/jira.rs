@@ -169,6 +169,8 @@ impl<'a> GetIssueDevelopmentStatusSummaryRequest<'a> {
     }
 }
 
+await_request!(GetIssueDevelopmentStatusSummaryRequest, DevelopmentStatusSummary);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetIssueDevelopmentTargetsRequest<'a> {
@@ -205,6 +207,8 @@ impl<'a> GetIssueDevelopmentTargetsRequest<'a> {
     }
 }
 
+await_request!(GetIssueDevelopmentTargetsRequest, DevelopmentStatusTargets);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct RefreshIssueDevelopmentSummariesRequest<'a> {
@@ -239,6 +243,8 @@ impl<'a> RefreshIssueDevelopmentSummariesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RefreshIssueDevelopmentSummariesRequest, DevelopmentStatusBulkUpdate);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -287,6 +293,8 @@ impl<'a> GetStaleIssueIdsRequest<'a> {
     }
 }
 
+await_request!(GetStaleIssueIdsRequest, Vec<f64>);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetBrokenProvidersRequest<'a> {
@@ -321,6 +329,8 @@ impl<'a> GetBrokenProvidersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBrokenProvidersRequest, Vec<DevelopmentStatusSource>);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -357,6 +367,8 @@ impl<'a> GetProviderAuthenticationStatusRequest<'a> {
     }
 }
 
+await_request!(GetProviderAuthenticationStatusRequest, DevelopmentStatusAuthentication);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetBuildTriggerAppsRequest<'a> {
@@ -388,6 +400,8 @@ impl<'a> GetBuildTriggerAppsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBuildTriggerAppsRequest, Vec<DevelopmentStatusBuildApp>);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -425,6 +439,8 @@ impl<'a> GetBuildTriggerEnvironmentsRequest<'a> {
     }
 }
 
+await_request!(GetBuildTriggerEnvironmentsRequest, Vec<DevelopmentStatusDeploymentProject>);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetPullRequestTriggerDiagnosticsRequest<'a> {
@@ -456,6 +472,8 @@ impl<'a> GetPullRequestTriggerDiagnosticsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPullRequestTriggerDiagnosticsRequest, DevelopmentStatusDiagnostics);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -489,6 +507,8 @@ impl<'a> GetPullRequestReopenedTriggerDiagnosticsRequest<'a> {
     }
 }
 
+await_request!(GetPullRequestReopenedTriggerDiagnosticsRequest, DevelopmentStatusDiagnostics);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetBranchCreatedTriggerDiagnosticsRequest<'a> {
@@ -520,6 +540,8 @@ impl<'a> GetBranchCreatedTriggerDiagnosticsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBranchCreatedTriggerDiagnosticsRequest, DevelopmentStatusDiagnostics);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -553,6 +575,8 @@ impl<'a> GetCommitTriggerDiagnosticsRequest<'a> {
     }
 }
 
+await_request!(GetCommitTriggerDiagnosticsRequest, DevelopmentStatusDiagnostics);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetReviewTriggerDiagnosticsRequest<'a> {
@@ -585,6 +609,8 @@ impl<'a> GetReviewTriggerDiagnosticsRequest<'a> {
     }
 }
 
+await_request!(GetReviewTriggerDiagnosticsRequest, DevelopmentStatusDiagnostics);
+
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
 pub struct GetLabsOptInRequest<'a> {
@@ -614,6 +640,8 @@ impl<'a> GetLabsOptInRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLabsOptInRequest, DevelopmentStatusLabs);
 
 /// **Experimental.** Internal Jira Software Data Center API. Availability depends on the Jira version and enabled features.
 #[derive(Clone)]
@@ -653,6 +681,8 @@ impl<'a> UpdateLabsOptInRequest<'a> {
     }
 }
 
+await_request!(UpdateLabsOptInRequest, ());
+
 /// **Experimental.** Starts an administrative migration of the development summary table.
 #[derive(Clone)]
 pub struct StartDevelopmentSummaryMigrationRequest<'a> {
@@ -684,6 +714,8 @@ impl<'a> StartDevelopmentSummaryMigrationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StartDevelopmentSummaryMigrationRequest, ());
 
 /// **Experimental.** Deletes the stored development summary for an issue and provider. Requires administrative access.
 #[derive(Clone)]
@@ -722,6 +754,8 @@ impl<'a> DeleteDevelopmentSummaryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDevelopmentSummaryRequest, ());
 
 /// **Experimental.** Receives an integration notification. Jira requires a signed request from an authorized provider.
 #[derive(Clone)]
@@ -764,6 +798,8 @@ impl<'a> UpdateDevelopmentSummaryFromWebhookRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateDevelopmentSummaryFromWebhookRequest, String);
 
 /// **Experimental.** Returns development information associated with an issue. Uses the internal Jira Software Data Center Development panel API, whose contract may change between Jira versions and integrations. Integration-specific response fields are preserved. See [Atlassian development detail examples](https://support.atlassian.com/jira/kb/how-to-retrieve-pull-request-and-bitbucket-repo-and-branch-information-from-an-issue-using-rest-api/) and [a repository response](https://support.atlassian.com/jira/kb/access-git-repo-commit-data-via-jira-rest-api-in-development-panel-data/).
 #[derive(Clone)]
@@ -815,3 +851,5 @@ impl<'a> GetIssueDevelopmentStatusDetailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueDevelopmentStatusDetailRequest, DevelopmentStatusDetail);

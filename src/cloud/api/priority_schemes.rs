@@ -267,6 +267,8 @@ impl<'a> GetPrioritySchemesRequest<'a> {
     }
 }
 
+await_request!(GetPrioritySchemesRequest, Page<PrioritySchemeWithPaginatedPrioritiesAndProjects>);
+
 /// Creates a new priority scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -306,6 +308,8 @@ impl<'a> CreatePrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreatePrioritySchemeRequest, PrioritySchemeId);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of priorities that would require mapping, given a change in priorities or projects associated with a priority scheme.
 ///
@@ -367,6 +371,8 @@ impl<'a> SuggestedPrioritiesForMappingsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SuggestedPrioritiesForMappingsRequest, Page<PriorityWithSequence>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of priorities available for adding to a priority scheme.
 ///
@@ -476,6 +482,8 @@ impl<'a> GetAvailablePrioritiesByPrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(GetAvailablePrioritiesByPrioritySchemeRequest, Page<PriorityWithSequence>);
+
 /// Updates a priority scheme. This includes its details, the lists of priorities and projects in it
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -523,6 +531,8 @@ impl<'a> PrioritySchemesUpdatePrioritySchemeRequest<'a> {
     }
 }
 
+await_request!(PrioritySchemesUpdatePrioritySchemeRequest, UpdatePrioritySchemeResponse);
+
 /// Deletes a priority scheme.
 ///
 /// This operation is only available for priority schemes without any associated projects. Any associated projects must be removed from the priority scheme before this operation can be performed.
@@ -559,6 +569,8 @@ impl<'a> DeletePrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePrioritySchemeRequest, ());
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of priorities by scheme.
 ///
@@ -639,6 +651,8 @@ impl<'a> GetPrioritiesByPrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPrioritiesByPrioritySchemeRequest, Page<PriorityWithSequence>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of projects by scheme.
 ///
@@ -745,3 +759,5 @@ impl<'a> GetProjectsByPrioritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectsByPrioritySchemeRequest, Page<Project>);

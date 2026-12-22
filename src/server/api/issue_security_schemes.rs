@@ -53,6 +53,8 @@ impl<'a> GetIssueSecuritySchemesRequest<'a> {
     }
 }
 
+await_request!(GetIssueSecuritySchemesRequest, SecuritySchemes);
+
 /// Returns the issue security scheme along with that are defined.
 #[derive(Clone)]
 pub struct GetIssueSecuritySchemeRequest<'a> {
@@ -85,3 +87,5 @@ impl<'a> GetIssueSecuritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueSecuritySchemeRequest, SecurityScheme);

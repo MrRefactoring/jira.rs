@@ -125,6 +125,32 @@ impl<'a> MetersService<'a> {
         SetAccountMeterLimitsRequest::new(self.client, org_id, meter_id, ubp_set_limits_request)
     }
 
+    /// Removes limits for multiple accounts in a single batch (between 1 and 50 rows), without deleting usage.
+    ///
+    /// - Duplicate account IDs cause the entire request to be rejected before any limits are removed.
+    /// - Rows apply independently, and processed batches always return `207`, even when all rows succeed.
+    /// - Results preserve the request order. Each item returns a `status` of `SUCCESS` or `FAILURE` (with `error`).
+    ///   The `status` field represents the row outcome. It isn’t an HTTP status code.
+    /// - A row fails with `404` (`limit-not-found`) if the account has no configured limit or doesn’t exist.
+    ///   A malformed account ID fails only its row with `400` (`invalid-account`).
+    /// - If the whole request returns `503`, some limits may already have been removed. You can safely retry
+    ///   the batch. A row whose limit was removed on the first attempt can return `FAILURE` with `404`
+    ///   (`limit-not-found`) on retry. Treat that limit as already removed and omit the row from further retries.
+    /// - Removing a usage limit does not bypass organization-level or system limits.
+    ///
+    /// Learn how to delete limits for multiple accounts in one request with a detailed [tutorial](https://developer.atlassian.com/cloud/admin/organization/rovo-credits/delete-limits-for-multiple-accounts/).
+    ///
+    /// #### Scopes
+    /// **[Authorization scopes](https://developer.atlassian.com/cloud/admin/scopes/) required:** `delete:meters:admin`
+    pub fn delete_account_meter_limits(
+        &self,
+        org_id: impl Into<String>,
+        meter_id: impl Into<String>,
+        ubp_delete_limits_request: UbpDeleteLimitsRequest,
+    ) -> DeleteAccountMeterLimitsRequest<'a> {
+        DeleteAccountMeterLimitsRequest::new(self.client, org_id, meter_id, ubp_delete_limits_request)
+    }
+
     /// Returns the configured limit, or `limit-not-found` if the account has no usage limit.
     ///
     /// #### Scopes
@@ -267,6 +293,8 @@ impl<'a> ListMetersRequest<'a> {
     }
 }
 
+await_request!(ListMetersRequest, MeterListResponse);
+
 /// Returns the meter by ID.
 ///
 /// #### Scopes
@@ -307,6 +335,8 @@ impl<'a> GetMeterRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetMeterRequest, UbpMeterResponse);
 
 /// Returns allowance and usage for the current billing period.
 ///
@@ -350,6 +380,8 @@ impl<'a> GetMeterSummaryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetMeterSummaryRequest, UbpMeterSummaryResponse);
 
 /// Returns one usage record for every well-formed ID, in request order, preserving duplicates.
 ///
@@ -413,6 +445,8 @@ impl<'a> SearchAccountMeterUsageRequest<'a> {
     }
 }
 
+await_request!(SearchAccountMeterUsageRequest, AccountMeterUsageSearchResults);
+
 /// Returns configured limits for the requested account IDs in request order, including one
 /// item per duplicate ID.
 ///
@@ -473,6 +507,8 @@ impl<'a> SearchAccountMeterLimitsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SearchAccountMeterLimitsRequest, AccountMeterLimitSearchResults);
 
 /// Lists configured account limits.
 ///
@@ -563,6 +599,8 @@ impl<'a> ListAccountMeterLimitsRequest<'a> {
     }
 }
 
+await_request!(ListAccountMeterLimitsRequest, UbpLimitPage);
+
 /// Sets limits for multiple accounts in a single batch (between 1 and 50 rows).
 ///
 /// - Duplicate account IDs cause the entire request to be rejected before any writes occur.
@@ -627,6 +665,77 @@ impl<'a> SetAccountMeterLimitsRequest<'a> {
     }
 }
 
+await_request!(SetAccountMeterLimitsRequest, UbpSetLimitsResponse);
+
+/// Removes limits for multiple accounts in a single batch (between 1 and 50 rows), without deleting usage.
+///
+/// - Duplicate account IDs cause the entire request to be rejected before any limits are removed.
+/// - Rows apply independently, and processed batches always return `207`, even when all rows succeed.
+/// - Results preserve the request order. Each item returns a `status` of `SUCCESS` or `FAILURE` (with `error`).
+///   The `status` field represents the row outcome. It isn’t an HTTP status code.
+/// - A row fails with `404` (`limit-not-found`) if the account has no configured limit or doesn’t exist.
+///   A malformed account ID fails only its row with `400` (`invalid-account`).
+/// - If the whole request returns `503`, some limits may already have been removed. You can safely retry
+///   the batch. A row whose limit was removed on the first attempt can return `FAILURE` with `404`
+///   (`limit-not-found`) on retry. Treat that limit as already removed and omit the row from further retries.
+/// - Removing a usage limit does not bypass organization-level or system limits.
+///
+/// Learn how to delete limits for multiple accounts in one request with a detailed [tutorial](https://developer.atlassian.com/cloud/admin/organization/rovo-credits/delete-limits-for-multiple-accounts/).
+///
+/// #### Scopes
+/// **[Authorization scopes](https://developer.atlassian.com/cloud/admin/scopes/) required:** `delete:meters:admin`
+#[derive(Clone)]
+pub struct DeleteAccountMeterLimitsRequest<'a> {
+    client: &'a crate::core::Client,
+    org_id: String,
+    meter_id: String,
+    ubp_delete_limits_request: UbpDeleteLimitsRequest,
+}
+
+impl<'a> DeleteAccountMeterLimitsRequest<'a> {
+    fn new(
+        client: &'a crate::core::Client,
+        org_id: impl Into<String>,
+        meter_id: impl Into<String>,
+        ubp_delete_limits_request: UbpDeleteLimitsRequest,
+    ) -> Self {
+        Self { client, org_id: org_id.into(), meter_id: meter_id.into(), ubp_delete_limits_request }
+    }
+
+    /// The request as the transport will send it.
+    pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
+        let mut config = crate::core::RequestConfig::new(
+            crate::core::Method::POST,
+            format!(
+                "/admin/v1/orgs/{}/meters/{}/limits/delete",
+                crate::core::encode_path_segment(&self.org_id),
+                crate::core::encode_path_segment(&self.meter_id)
+            ),
+        );
+
+        let body = match serde_json::to_value(&self.ubp_delete_limits_request)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+
+        config.body = Some(crate::core::Body::Json(serde_json::Value::Object(body)));
+
+        Ok(config)
+    }
+
+    /// Sends the request.
+    pub async fn send(self) -> crate::core::Result<UbpDeleteLimitsResponse> {
+        self.client.send(&self.config()?).await
+    }
+
+    /// Sends the request and hands back the body unmodelled.
+    pub async fn send_raw(self) -> crate::core::Result<serde_json::Value> {
+        self.client.send_raw(&self.config()?).await
+    }
+}
+
+await_request!(DeleteAccountMeterLimitsRequest, UbpDeleteLimitsResponse);
+
 /// Returns the configured limit, or `limit-not-found` if the account has no usage limit.
 ///
 /// #### Scopes
@@ -674,6 +783,8 @@ impl<'a> GetAccountMeterLimitRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAccountMeterLimitRequest, UbpLimitResponse);
 
 /// Creates or replaces an absolute integer limit of at least 25 for an existing account.
 ///
@@ -746,6 +857,8 @@ impl<'a> SetAccountMeterLimitRequest<'a> {
     }
 }
 
+await_request!(SetAccountMeterLimitRequest, UbpLimitResponse);
+
 /// Removes the account's usage limit without deleting usage.
 ///
 /// - An account with no usage limit, including one already removed, returns `limit-not-found`.
@@ -798,6 +911,8 @@ impl<'a> DeleteAccountMeterLimitRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteAccountMeterLimitRequest, ());
 
 /// Lists accounts in the current billing period with a usage above zero. The request doesn’t check that a meter supports limits.
 ///
@@ -888,6 +1003,8 @@ impl<'a> ListAccountMeterUsageRequest<'a> {
     }
 }
 
+await_request!(ListAccountMeterUsageRequest, UbpUsagePage);
+
 /// Returns an account’s details for the current billing period, including recorded usage and
 /// any configured limit.
 ///
@@ -942,3 +1059,5 @@ impl<'a> GetAccountMeterUsageRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAccountMeterUsageRequest, UbpUsageResponse);

@@ -92,6 +92,8 @@ impl<'a> GetIssueLinkTypesRequest<'a> {
     }
 }
 
+await_request!(GetIssueLinkTypesRequest, IssueLinkTypes);
+
 /// Create a new issue link type.
 #[derive(Clone)]
 pub struct CreateIssueLinkTypeRequest<'a> {
@@ -124,6 +126,8 @@ impl<'a> CreateIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueLinkTypeRequest, IssueLinkType);
 
 /// Resets the order of issue link types alphabetically.
 ///
@@ -168,6 +172,8 @@ impl<'a> ResetOrderRequest<'a> {
     }
 }
 
+await_request!(ResetOrderRequest, IssueLinkTypes);
+
 /// Returns for a given issue link type id all information about this issue link type.
 #[derive(Clone)]
 pub struct GetIssueLinkTypeRequest<'a> {
@@ -200,6 +206,8 @@ impl<'a> GetIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueLinkTypeRequest, IssueLinkType);
 
 /// Update the specified issue link type.
 #[derive(Clone)]
@@ -241,6 +249,8 @@ impl<'a> UpdateIssueLinkTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueLinkTypeRequest, IssueLinkType);
+
 /// Delete the specified issue link type.
 #[derive(Clone)]
 pub struct DeleteIssueLinkTypeRequest<'a> {
@@ -273,6 +283,8 @@ impl<'a> DeleteIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueLinkTypeRequest, ());
 
 /// Moves the issue link type to a new position within the list.
 ///
@@ -320,3 +332,5 @@ impl<'a> MoveIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveIssueLinkTypeRequest, IssueLinkType);

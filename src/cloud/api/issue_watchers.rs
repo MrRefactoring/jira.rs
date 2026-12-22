@@ -117,6 +117,8 @@ impl<'a> GetIsWatchingIssueBulkRequest<'a> {
     }
 }
 
+await_request!(GetIsWatchingIssueBulkRequest, BulkIssueIsWatching);
+
 /// Returns the watchers for an issue.
 ///
 /// This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
@@ -159,6 +161,8 @@ impl<'a> GetIssueWatchersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueWatchersRequest, Watchers);
 
 /// Adds a user as a watcher of an issue by passing the account ID of the user. For example, `"5b10ac8d82e05b22cc7d4ef5"`. If no user is specified the calling user is added.
 ///
@@ -206,6 +210,8 @@ impl<'a> AddWatcherRequest<'a> {
     }
 }
 
+await_request!(AddWatcherRequest, ());
+
 /// Deletes a user as a watcher of an issue.
 ///
 /// This operation requires the **Allow users to watch issues** option to be *ON*. This option is set in General configuration for Jira. See [Configuring Jira application options](https://confluence.atlassian.com/x/uYXKM) for details.
@@ -249,3 +255,5 @@ impl<'a> RemoveWatcherRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveWatcherRequest, ());

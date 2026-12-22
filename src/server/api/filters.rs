@@ -97,6 +97,8 @@ impl<'a> CreateFilterRequest<'a> {
     }
 }
 
+await_request!(CreateFilterRequest, Filter);
+
 /// Returns the favourite filters of the logged-in user
 #[derive(Clone)]
 pub struct GetFavouriteFiltersRequest<'a> {
@@ -138,6 +140,8 @@ impl<'a> GetFavouriteFiltersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFavouriteFiltersRequest, Vec<Filter>);
 
 /// Returns a filter given an id
 #[derive(Clone)]
@@ -181,6 +185,8 @@ impl<'a> GetFilterRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFilterRequest, Filter);
 
 /// Updates an existing filter, and returns its new value. The following properties of a filter can be updated: 'jql', 'name', 'description'. Additionally, administrators can also update the 'owner' field. To get, set or unset 'favourite', use rest/api/1.0/filters/{id}/favourite with GET, PUT and DELETE methods instead.
 #[derive(Clone)]
@@ -228,6 +234,8 @@ impl<'a> UpdateFilterRequest<'a> {
     }
 }
 
+await_request!(UpdateFilterRequest, Filter);
+
 /// Delete a filter
 #[derive(Clone)]
 pub struct DeleteFilterRequest<'a> {
@@ -258,6 +266,8 @@ impl<'a> DeleteFilterRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteFilterRequest, ());
 
 /// Returns the default columns for the given filter. Currently logged in user will be used as the user making such request.
 #[derive(Clone)]
@@ -291,6 +301,8 @@ impl<'a> GetColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetColumnsRequest, Vec<ColumnLayout>);
 
 /// Sets the default columns for the given filter
 #[derive(Clone)]
@@ -328,6 +340,8 @@ impl<'a> SetColumnsRequest<'a> {
     }
 }
 
+await_request!(SetColumnsRequest, ());
+
 /// Resets the columns for the given filter such that the filter no longer has its own column config
 #[derive(Clone)]
 pub struct ResetColumnsRequest<'a> {
@@ -360,3 +374,5 @@ impl<'a> ResetColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ResetColumnsRequest, ());

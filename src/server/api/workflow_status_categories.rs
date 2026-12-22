@@ -79,6 +79,8 @@ impl<'a> GetStatusCategoriesRequest<'a> {
     }
 }
 
+await_request!(GetStatusCategoriesRequest, Vec<StatusCategory>);
+
 /// Returns a full representation of the StatusCategory having the given id or key
 #[derive(Clone)]
 pub struct GetStatusCategoryRequest<'a> {
@@ -111,3 +113,5 @@ impl<'a> GetStatusCategoryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusCategoryRequest, StatusCategory);

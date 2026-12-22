@@ -74,6 +74,8 @@ impl<'a> GetResourceTypesRequest<'a> {
     }
 }
 
+await_request!(GetResourceTypesRequest, ScimConfigurationDocument);
+
 /// Retrieves user resource types from the SCIM service provider.
 ///
 /// **Note:** This API does not support filtering, pagination, or sorting.
@@ -108,6 +110,8 @@ impl<'a> GetUserResourceTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserResourceTypeRequest, ScimConfigurationDocument);
 
 /// Retrieves group resource type of this SCIM service provider.
 ///
@@ -144,6 +148,8 @@ impl<'a> GetGroupResourceTypeRequest<'a> {
     }
 }
 
+await_request!(GetGroupResourceTypeRequest, ScimConfigurationDocument);
+
 /// Get metadata about the supported SCIM features. This is a service provider configuration  endpoint providing supported SCIM features.
 ///
 /// **Note:** This API does not support filtering, pagination, or sorting.
@@ -178,3 +184,5 @@ impl<'a> GetServiceProviderConfigRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetServiceProviderConfigRequest, ScimConfigurationDocument);

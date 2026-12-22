@@ -123,3 +123,5 @@ impl<'a> GetAllLabelsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllLabelsRequest, PageString);

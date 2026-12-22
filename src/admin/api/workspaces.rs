@@ -104,3 +104,5 @@ impl<'a> QueryWorkspacesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(QueryWorkspacesRequest, PageDataResponseV2);

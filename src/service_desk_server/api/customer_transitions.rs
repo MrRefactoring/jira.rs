@@ -120,6 +120,8 @@ impl<'a> GetCustomerTransitionsRequest<'a> {
     }
 }
 
+await_request!(GetCustomerTransitionsRequest, Page<CustomerTransition>);
+
 /// Perform a customer transition for a given request and transition ID.  An optional comment can be included to provide a reason for the transition.**Permissions:**
 ///  The calling user must be able to view the request and have the Transition Issues permission.If an additional comment is passed the calling user must also have the Add Comments permission.
 #[derive(Clone)]
@@ -171,3 +173,5 @@ impl<'a> PerformCustomerTransitionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(PerformCustomerTransitionRequest, ());

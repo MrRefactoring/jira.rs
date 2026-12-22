@@ -66,6 +66,8 @@ impl<'a> GetStatusesRequest<'a> {
     }
 }
 
+await_request!(GetStatusesRequest, Vec<StatusDetails>);
+
 /// Returns a status. The status must be associated with an active workflow to be returned.
 ///
 /// If a name is used on more than one status, only the status found first is returned. Therefore, identifying the status by its ID may be preferable.
@@ -104,3 +106,5 @@ impl<'a> GetStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusRequest, StatusDetails);

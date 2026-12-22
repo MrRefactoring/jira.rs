@@ -186,3 +186,5 @@ impl<'a> FindObjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectsRequest, ObjectListResult);

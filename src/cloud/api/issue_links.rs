@@ -106,6 +106,8 @@ impl<'a> LinkIssuesRequest<'a> {
     }
 }
 
+await_request!(LinkIssuesRequest, ());
+
 /// Returns an issue link.
 ///
 /// This operation can be accessed anonymously.
@@ -145,6 +147,8 @@ impl<'a> GetIssueLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueLinkRequest, IssueLink);
 
 /// Deletes an issue link.
 ///
@@ -186,3 +190,5 @@ impl<'a> DeleteIssueLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueLinkRequest, ());

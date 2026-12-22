@@ -257,6 +257,8 @@ impl<'a> GetNotificationSchemesRequest<'a> {
     }
 }
 
+await_request!(GetNotificationSchemesRequest, Page<NotificationScheme>);
+
 /// **Experimental.** Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -299,6 +301,8 @@ impl<'a> CreateNotificationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateNotificationSchemeRequest, NotificationSchemeId);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) mapping of project that have notification scheme assigned. You can provide either one or multiple notification scheme IDs or project IDs to filter by. If you don't provide any, this will return a list of all mappings. Note that only company-managed (classic) projects are supported. This is because team-managed projects don't have a concept of a default notification scheme. The mappings are ordered by projectId.
 ///
@@ -407,6 +411,8 @@ impl<'a> GetNotificationSchemeToProjectMappingsRequest<'a> {
     }
 }
 
+await_request!(GetNotificationSchemeToProjectMappingsRequest, Page<NotificationSchemeAndProjectMapping>);
+
 /// Returns a [notification scheme](https://confluence.atlassian.com/x/8YdKLg), including the list of events and the recipients who will receive notifications for those events.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however, the user must have permission to administer at least one project associated with the notification scheme.
@@ -468,6 +474,8 @@ impl<'a> GetNotificationSchemeRequest<'a> {
     }
 }
 
+await_request!(GetNotificationSchemeRequest, NotificationScheme);
+
 /// **Experimental.** Updates a notification scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -514,6 +522,8 @@ impl<'a> UpdateNotificationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateNotificationSchemeRequest, ());
 
 /// Adds notifications to a notification scheme. You can add up to 1000 notifications per request.
 ///
@@ -564,6 +574,8 @@ impl<'a> AddNotificationsRequest<'a> {
     }
 }
 
+await_request!(AddNotificationsRequest, ());
+
 /// **Experimental.** Deletes a notification scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -601,6 +613,8 @@ impl<'a> DeleteNotificationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteNotificationSchemeRequest, ());
 
 /// Removes a notification from a notification scheme.
 ///
@@ -645,3 +659,5 @@ impl<'a> RemoveNotificationFromNotificationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveNotificationFromNotificationSchemeRequest, ());

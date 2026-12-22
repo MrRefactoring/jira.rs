@@ -233,6 +233,8 @@ impl<'a> GetCustomFieldsConfigurationsRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldsConfigurationsRequest, Page<BulkContextualConfiguration>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of configurations for a custom field of a [type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field-type/) created by a [Forge app](https://developer.atlassian.com/platform/forge/).
 ///
 /// The result can be filtered by one of these criteria:
@@ -400,6 +402,8 @@ impl<'a> GetCustomFieldConfigurationRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldConfigurationRequest, Page<ContextualConfiguration>);
+
 /// Update the configuration for contexts of a custom field of a [type](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field-type/) created by a [Forge app](https://developer.atlassian.com/platform/forge/).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg). Jira permissions are not required for the Forge app that created the custom field type.
@@ -449,3 +453,5 @@ impl<'a> UpdateCustomFieldConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateCustomFieldConfigurationRequest, ());

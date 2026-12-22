@@ -118,6 +118,8 @@ impl<'a> GetProjectClassificationConfigRequest<'a> {
     }
 }
 
+await_request!(GetProjectClassificationConfigRequest, ());
+
 /// **Experimental.** Returns the default data classification for a project.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** any **one** of the following is sufficient.
@@ -159,6 +161,8 @@ impl<'a> GetDefaultProjectClassificationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDefaultProjectClassificationRequest, ());
 
 /// **Experimental.** Updates the default data classification level for a project.
 ///
@@ -213,6 +217,8 @@ impl<'a> UpdateDefaultProjectClassificationRequest<'a> {
     }
 }
 
+await_request!(UpdateDefaultProjectClassificationRequest, ());
+
 /// **Experimental.** Remove the default data classification level for a project.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** any **one** of the following is sufficient.
@@ -253,3 +259,5 @@ impl<'a> RemoveDefaultProjectClassificationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveDefaultProjectClassificationRequest, ());

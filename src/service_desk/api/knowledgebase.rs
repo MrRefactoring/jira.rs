@@ -140,6 +140,8 @@ impl<'a> GetArticlesRequest<'a> {
     }
 }
 
+await_request!(GetArticlesRequest, Page<Article>);
+
 #[derive(Clone)]
 pub struct ViewArticleRequest<'a> {
     client: &'a crate::core::Client,
@@ -171,3 +173,5 @@ impl<'a> ViewArticleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ViewArticleRequest, String);

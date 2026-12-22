@@ -74,6 +74,8 @@ impl<'a> GetWorkflowSchemeProjectAssociationsRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeProjectAssociationsRequest, ContainerOfWorkflowSchemeAssociations);
+
 /// Assigns a workflow scheme to a project. This operation is performed only when there are no issues in the project.
 ///
 /// Workflow schemes can only be assigned to classic projects.
@@ -118,3 +120,5 @@ impl<'a> AssignSchemeToProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssignSchemeToProjectRequest, ());

@@ -95,6 +95,8 @@ impl<'a> RequestCurrentIndexFromNodeRequest<'a> {
     }
 }
 
+await_request!(RequestCurrentIndexFromNodeRequest, ());
+
 /// Delete the node from the cluster if state of node is OFFLINE.
 #[derive(Clone)]
 pub struct DeleteNodeRequest<'a> {
@@ -127,6 +129,8 @@ impl<'a> DeleteNodeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteNodeRequest, ());
 
 /// Change the node's state to offline if the node is reporting as active, but is not alive.
 #[derive(Clone)]
@@ -161,6 +165,8 @@ impl<'a> ChangeNodeStateToOfflineRequest<'a> {
     }
 }
 
+await_request!(ChangeNodeStateToOfflineRequest, ());
+
 /// Returns all nodes in cluster.
 #[derive(Clone)]
 pub struct GetAllNodesRequest<'a> {
@@ -189,6 +195,8 @@ impl<'a> GetAllNodesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllNodesRequest, Vec<Node>);
 
 /// Approves the cluster upgrade.
 #[derive(Clone)]
@@ -220,6 +228,8 @@ impl<'a> ApproveUpgradeRequest<'a> {
     }
 }
 
+await_request!(ApproveUpgradeRequest, ());
+
 /// Cancels the ongoing cluster upgrade.
 #[derive(Clone)]
 pub struct CancelUpgradeRequest<'a> {
@@ -249,6 +259,8 @@ impl<'a> CancelUpgradeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CancelUpgradeRequest, ());
 
 /// Retries the cluster upgrade.
 #[derive(Clone)]
@@ -282,6 +294,8 @@ impl<'a> AcknowledgeErrorsRequest<'a> {
     }
 }
 
+await_request!(AcknowledgeErrorsRequest, ());
+
 /// Starts the cluster upgrade.
 #[derive(Clone)]
 pub struct SetReadyToUpgradeRequest<'a> {
@@ -312,6 +326,8 @@ impl<'a> SetReadyToUpgradeRequest<'a> {
     }
 }
 
+await_request!(SetReadyToUpgradeRequest, ());
+
 /// Returns the current state of the cluster upgrade.
 #[derive(Clone)]
 pub struct GetStateRequest<'a> {
@@ -341,3 +357,5 @@ impl<'a> GetStateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStateRequest, ClusterState);

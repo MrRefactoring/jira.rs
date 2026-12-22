@@ -56,6 +56,8 @@ impl<'a> GetIssueNavigatorDefaultColumnsRequest<'a> {
     }
 }
 
+await_request!(GetIssueNavigatorDefaultColumnsRequest, Vec<ColumnOptions>);
+
 /// Sets the default system columns for issue navigator. Admin permission will be required.
 #[derive(Clone)]
 pub struct SetIssueNavigatorDefaultColumnsRequest<'a> {
@@ -90,3 +92,5 @@ impl<'a> SetIssueNavigatorDefaultColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetIssueNavigatorDefaultColumnsRequest, ());

@@ -89,6 +89,8 @@ impl<'a> CreateExternalLinkedTeamRequest<'a> {
     }
 }
 
+await_request!(CreateExternalLinkedTeamRequest, TeamResponse);
+
 /// Unlinks managed teams from their external references in bulk. Each team's membership setting will be transitioned from EXTERNAL to ORG_ADMIN_MANAGED.
 #[derive(Clone)]
 pub struct UnlinkTeamsFromExternalSourceRequest<'a> {
@@ -136,6 +138,8 @@ impl<'a> UnlinkTeamsFromExternalSourceRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnlinkTeamsFromExternalSourceRequest, BulkOperationResponse);
 
 /// Links an existing team to an external reference, and membership and team name will be synced with the external reference.
 #[derive(Clone)]
@@ -187,3 +191,5 @@ impl<'a> LinkTeamToExternalSourceRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(LinkTeamToExternalSourceRequest, ());

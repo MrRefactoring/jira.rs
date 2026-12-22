@@ -85,6 +85,8 @@ impl<'a> GetAllSystemAvatarsRequest<'a> {
     }
 }
 
+await_request!(GetAllSystemAvatarsRequest, Avatar);
+
 /// Creates avatar from temporary
 #[derive(Clone)]
 pub struct CreateAvatarFromTemporaryRequest<'a> {
@@ -138,6 +140,8 @@ impl<'a> CreateAvatarFromTemporaryRequest<'a> {
     }
 }
 
+await_request!(CreateAvatarFromTemporaryRequest, Avatar);
+
 /// Deletes avatar
 #[derive(Clone)]
 pub struct DeleteAvatarRequest<'a> {
@@ -182,6 +186,8 @@ impl<'a> DeleteAvatarRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteAvatarRequest, ());
 
 /// Creates temporary avatar
 #[derive(Clone)]
@@ -251,6 +257,8 @@ impl<'a> StoreTemporaryAvatarUsingMultiPartRequest<'a> {
     }
 }
 
+await_request!(StoreTemporaryAvatarUsingMultiPartRequest, AvatarCropping);
+
 /// Returns a list of all avatars
 #[derive(Clone)]
 pub struct GetAvatarsRequest<'a> {
@@ -288,3 +296,5 @@ impl<'a> GetAvatarsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvatarsRequest, GetAvatars);

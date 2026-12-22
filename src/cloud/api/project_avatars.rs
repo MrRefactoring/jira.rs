@@ -126,6 +126,8 @@ impl<'a> UpdateProjectAvatarRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectAvatarRequest, ());
+
 /// Deletes a custom avatar from a project. Note that system avatars cannot be deleted.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg).
@@ -165,6 +167,8 @@ impl<'a> DeleteProjectAvatarRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectAvatarRequest, ());
 
 /// Loads an avatar for a project.
 ///
@@ -292,6 +296,8 @@ impl<'a> CreateProjectAvatarRequest<'a> {
     }
 }
 
+await_request!(CreateProjectAvatarRequest, Avatar);
+
 /// Returns all project avatars, grouped by system and custom avatars.
 ///
 /// This operation can be accessed anonymously.
@@ -328,3 +334,5 @@ impl<'a> GetAllProjectAvatarsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllProjectAvatarsRequest, ProjectAvatars);

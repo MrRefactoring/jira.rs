@@ -70,6 +70,8 @@ impl<'a> DownloadEmailTemplatesRequest<'a> {
     }
 }
 
+await_request!(DownloadEmailTemplatesRequest, bytes::Bytes);
+
 /// Extracts given zip file to temporary templates folder. If the folder already exists it will replace it's content
 #[derive(Clone)]
 pub struct UploadEmailTemplatesRequest<'a> {
@@ -114,6 +116,8 @@ impl<'a> UploadEmailTemplatesRequest<'a> {
     }
 }
 
+await_request!(UploadEmailTemplatesRequest, ());
+
 /// Replaces the current email templates pack with previously uploaded one, if exists.
 #[derive(Clone)]
 pub struct ApplyEmailTemplatesRequest<'a> {
@@ -143,6 +147,8 @@ impl<'a> ApplyEmailTemplatesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ApplyEmailTemplatesRequest, ());
 
 /// Replaces the current email templates pack with default templates, which are copied over from Jira binaries.
 #[derive(Clone)]
@@ -174,6 +180,8 @@ impl<'a> RevertEmailTemplatesToDefaultRequest<'a> {
     }
 }
 
+await_request!(RevertEmailTemplatesToDefaultRequest, ());
+
 /// Returns a list of root templates mapped with Event Types. The list can be used to decide which test emails to send.
 #[derive(Clone)]
 pub struct GetEmailTypesRequest<'a> {
@@ -203,3 +211,5 @@ impl<'a> GetEmailTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEmailTypesRequest, EmailTemplateTypes);

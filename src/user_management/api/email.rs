@@ -61,3 +61,5 @@ impl<'a> SetEmailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetEmailRequest, ());

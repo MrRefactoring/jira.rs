@@ -58,6 +58,8 @@ impl<'a> GetReadOnlyModeRequest<'a> {
     }
 }
 
+await_request!(GetReadOnlyModeRequest, ReadOnlyModeStatus);
+
 /// Enables or disables Jira read-only mode.
 ///
 /// Available since Jira Data Center 11.3, and in 10.3 LTS.
@@ -104,3 +106,5 @@ impl<'a> UpdateReadOnlyModeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateReadOnlyModeRequest, ());

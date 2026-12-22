@@ -90,6 +90,8 @@ impl<'a> CreateSchemaRequest<'a> {
     }
 }
 
+await_request!(CreateSchemaRequest, ObjectSchema);
+
 /// Get a single object schema.
 #[derive(Clone)]
 pub struct LoadSchemaRequest<'a> {
@@ -122,6 +124,8 @@ impl<'a> LoadSchemaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(LoadSchemaRequest, ObjectSchema);
 
 /// Update an object schema.
 #[derive(Clone)]
@@ -166,6 +170,8 @@ impl<'a> UpdateSchemaRequest<'a> {
     }
 }
 
+await_request!(UpdateSchemaRequest, ObjectSchema);
+
 /// Deletes a single object schema.
 #[derive(Clone)]
 pub struct DeleteSchemaRequest<'a> {
@@ -198,6 +204,8 @@ impl<'a> DeleteSchemaRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSchemaRequest, ObjectSchema);
 
 /// Searches for an object schema by name.
 #[derive(Clone)]
@@ -253,6 +261,8 @@ impl<'a> FindSchemasRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindSchemasRequest, ObjectSchemaList);
 
 /// Get a flat list of all object types belonging to a certain object schema.
 #[derive(Clone)]
@@ -325,3 +335,5 @@ impl<'a> FindObjectTypeFlatListRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectTypeFlatListRequest, Vec<ObjectType>);

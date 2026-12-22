@@ -380,6 +380,8 @@ impl<'a> SubmitFeatureFlagsRequest<'a> {
     }
 }
 
+await_request!(SubmitFeatureFlagsRequest, SubmitFeatureFlags);
+
 /// Bulk delete all Feature Flags that match the given request.
 ///
 /// One or more query params must be supplied to specify Properties to delete by. Optional param `_updateSequenceId` is no longer supported.
@@ -436,6 +438,8 @@ impl<'a> DeleteFeatureFlagsByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteFeatureFlagsByPropertyRequest, ());
+
 /// Retrieve the currently stored Feature Flag data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -471,6 +475,8 @@ impl<'a> GetFeatureFlagByIdRequest<'a> {
     }
 }
 
+await_request!(GetFeatureFlagByIdRequest, GetFeatureFlagById);
+
 /// Delete the Feature Flag data currently stored for the given ID.
 ///
 /// Deletion is performed asynchronously. The getFeatureFlagById operation can be used to confirm that data has been deleted successfully (if needed).
@@ -505,3 +511,5 @@ impl<'a> DeleteFeatureFlagByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteFeatureFlagByIdRequest, ());

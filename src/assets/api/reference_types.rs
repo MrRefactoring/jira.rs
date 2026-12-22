@@ -78,6 +78,8 @@ impl<'a> FindReferenceTypesRequest<'a> {
     }
 }
 
+await_request!(FindReferenceTypesRequest, Vec<ReferenceType>);
+
 /// Update a reference type
 #[derive(Clone)]
 pub struct CreateReferenceTypeRequest<'a> {
@@ -114,3 +116,5 @@ impl<'a> CreateReferenceTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateReferenceTypeRequest, ReferenceType);

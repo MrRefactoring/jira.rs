@@ -101,6 +101,8 @@ impl<'a> GetIssueLinkTypesRequest<'a> {
     }
 }
 
+await_request!(GetIssueLinkTypesRequest, IssueLinkTypes);
+
 /// Creates an issue link type. Use this operation to create descriptions of the reasons why issues are linked. The issue link type consists of a name and descriptions for a link's inward and outward relationships.
 ///
 /// To use this operation, the site must have [issue linking](https://confluence.atlassian.com/x/yoXKM) enabled.
@@ -143,6 +145,8 @@ impl<'a> CreateIssueLinkTypeRequest<'a> {
     }
 }
 
+await_request!(CreateIssueLinkTypeRequest, IssueLinkType);
+
 /// Returns an issue link type.
 ///
 /// To use this operation, the site must have [issue linking](https://confluence.atlassian.com/x/yoXKM) enabled.
@@ -181,6 +185,8 @@ impl<'a> GetIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueLinkTypeRequest, IssueLinkType);
 
 /// Updates an issue link type.
 ///
@@ -231,6 +237,8 @@ impl<'a> UpdateIssueLinkTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueLinkTypeRequest, IssueLinkType);
+
 /// Deletes an issue link type.
 ///
 /// To use this operation, the site must have [issue linking](https://confluence.atlassian.com/x/yoXKM) enabled.
@@ -267,3 +275,5 @@ impl<'a> DeleteIssueLinkTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueLinkTypeRequest, ());

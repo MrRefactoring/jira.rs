@@ -240,6 +240,8 @@ impl<'a> GetWorkflowTransitionRuleConfigurationsRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowTransitionRuleConfigurationsRequest, Page<WorkflowTransitionRules>);
+
 /// Updates configuration of workflow transition rules. The following rule types are supported:
 ///
 ///  *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)
@@ -293,6 +295,8 @@ impl<'a> UpdateWorkflowTransitionRuleConfigurationsRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowTransitionRuleConfigurationsRequest, WorkflowTransitionRulesUpdateErrors);
+
 /// Deletes workflow transition rules from one or more workflows. These rule types are supported:
 ///
 ///  *  [post functions](https://developer.atlassian.com/cloud/jira/platform/modules/workflow-post-function/)
@@ -343,3 +347,5 @@ impl<'a> DeleteWorkflowTransitionRuleConfigurationsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowTransitionRuleConfigurationsRequest, WorkflowTransitionRulesUpdateErrors);

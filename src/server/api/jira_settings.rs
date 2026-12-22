@@ -114,6 +114,8 @@ impl<'a> GetApplicationPropertyRequest<'a> {
     }
 }
 
+await_request!(GetApplicationPropertyRequest, Vec<ApplicationProperty>);
+
 /// Returns the properties that are displayed on the "General Configuration > Advanced Settings" page.
 #[derive(Clone)]
 pub struct GetAdvancedSettingsRequest<'a> {
@@ -145,6 +147,8 @@ impl<'a> GetAdvancedSettingsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAdvancedSettingsRequest, Vec<ApplicationProperty>);
 
 /// Update an application property via PUT. The "value" field present in the PUT will override the existing value.
 #[derive(Clone)]
@@ -182,6 +186,8 @@ impl<'a> SetApplicationPropertyRequest<'a> {
     }
 }
 
+await_request!(SetApplicationPropertyRequest, ApplicationProperty);
+
 /// Returns the information if the optional features in Jira are enabled or disabled. If the time tracking is enabled, it also returns the detailed information about time tracking configuration.
 #[derive(Clone)]
 pub struct JiraSettingsGetConfigurationRequest<'a> {
@@ -210,6 +216,8 @@ impl<'a> JiraSettingsGetConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(JiraSettingsGetConfigurationRequest, Configuration);
 
 /// Sets the base URL that is configured for this Jira instance.
 #[derive(Clone)]
@@ -250,3 +258,5 @@ impl<'a> SetBaseURLRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetBaseURLRequest, ());

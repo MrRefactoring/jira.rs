@@ -207,6 +207,8 @@ impl<'a> GetPrecomputationsRequest<'a> {
     }
 }
 
+await_request!(GetPrecomputationsRequest, Page<JqlFunctionPrecomputation>);
+
 /// Update the precomputation value of a function created by a Forge/Connect app.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** An API for apps to update their own precomputations.
@@ -267,6 +269,8 @@ impl<'a> UpdatePrecomputationsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdatePrecomputationsRequest, Option<JqlFunctionPrecomputationUpdateResponse>);
 
 /// Returns function precomputations by IDs, along with information about when they were created, updated, and last used. Each precomputation has a `value` \- the JQL fragment to replace the custom function clause with.
 ///
@@ -332,3 +336,5 @@ impl<'a> GetPrecomputationsByIDRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPrecomputationsByIDRequest, JqlFunctionPrecomputationGetByIdResponse);

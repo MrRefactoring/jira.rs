@@ -50,3 +50,5 @@ impl<'a> ValidateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ValidateRequest, LicenseValidationResults);

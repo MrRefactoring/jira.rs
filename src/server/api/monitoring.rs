@@ -88,6 +88,8 @@ impl<'a> IsAppMonitoringEnabledRequest<'a> {
     }
 }
 
+await_request!(IsAppMonitoringEnabledRequest, AppMonitoringRestEntity);
+
 /// Enables or disables App Monitoring
 #[derive(Clone)]
 pub struct SetAppMonitoringEnabledRequest<'a> {
@@ -126,6 +128,8 @@ impl<'a> SetAppMonitoringEnabledRequest<'a> {
     }
 }
 
+await_request!(SetAppMonitoringEnabledRequest, ());
+
 /// Checks if IPD Monitoring is enabled
 #[derive(Clone)]
 pub struct IsIpdMonitoringEnabledRequest<'a> {
@@ -154,6 +158,8 @@ impl<'a> IsIpdMonitoringEnabledRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(IsIpdMonitoringEnabledRequest, IpdMonitoringRestEntity);
 
 /// Enables or disables IPD Monitoring
 #[derive(Clone)]
@@ -193,6 +199,8 @@ impl<'a> SetIpdMonitoringEnabledRequest<'a> {
     }
 }
 
+await_request!(SetIpdMonitoringEnabledRequest, ());
+
 /// Checks if JMX metrics are being exposed
 #[derive(Clone)]
 pub struct AreMetricsExposedRequest<'a> {
@@ -224,6 +232,8 @@ impl<'a> AreMetricsExposedRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AreMetricsExposedRequest, bool);
 
 /// Gets the available JMX metrics
 #[derive(Clone)]
@@ -257,6 +267,8 @@ impl<'a> GetAvailableMetricsRequest<'a> {
     }
 }
 
+await_request!(GetAvailableMetricsRequest, Vec<String>);
+
 /// Starts exposing JMX metrics
 #[derive(Clone)]
 pub struct StartRequest<'a> {
@@ -289,6 +301,8 @@ impl<'a> StartRequest<'a> {
     }
 }
 
+await_request!(StartRequest, ());
+
 /// Stops exposing JMX metrics
 #[derive(Clone)]
 pub struct StopRequest<'a> {
@@ -320,3 +334,5 @@ impl<'a> StopRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(StopRequest, ());

@@ -210,6 +210,8 @@ impl<'a> SubmitBulkDeleteRequest<'a> {
     }
 }
 
+await_request!(SubmitBulkDeleteRequest, SubmittedBulkOperation);
+
 /// Use this API to get a list of fields visible to the user to perform bulk edit operations. You can pass single or multiple issues in the query to get eligible editable fields. This API uses pagination to return responses, delivering 50 fields at a time.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -297,6 +299,8 @@ impl<'a> GetBulkEditableFieldsRequest<'a> {
     }
 }
 
+await_request!(GetBulkEditableFieldsRequest, BulkEditGetFields);
+
 /// Use this API to submit a bulk edit request and simultaneously edit multiple issues. There are limits applied to the number of issues and fields that can be edited. A single request can accommodate a maximum of 1000 issues (including subtasks) and 200 fields.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -341,6 +345,8 @@ impl<'a> SubmitBulkEditRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitBulkEditRequest, SubmittedBulkOperation);
 
 /// Use this API to submit a bulk issue move request. You can move multiple issues from multiple projects in a single request, but they must all be moved to a single project, issue type, and parent. You can't move more than 1000 issues (including subtasks) at once.
 ///
@@ -409,6 +415,8 @@ impl<'a> SubmitBulkMoveRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitBulkMoveRequest, SubmittedBulkOperation);
 
 /// Use this API to retrieve a list of transitions available for the specified issues that can be used or bulk transition operations. You can submit either single or multiple issues in the query to obtain the available transitions.
 ///
@@ -482,6 +490,8 @@ impl<'a> GetAvailableTransitionsRequest<'a> {
     }
 }
 
+await_request!(GetAvailableTransitionsRequest, BulkTransitionGetAvailableTransitions);
+
 /// Use this API to submit a bulk issue status transition request. You can transition multiple issues, alongside with their valid transition Ids. You can transition up to 1,000 issues in a single operation.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -526,6 +536,8 @@ impl<'a> SubmitBulkTransitionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SubmitBulkTransitionRequest, SubmittedBulkOperation);
 
 /// Use this API to submit a bulk unwatch request. You can unwatch up to 1,000 issues in a single operation.
 ///
@@ -574,6 +586,8 @@ impl<'a> SubmitBulkUnwatchRequest<'a> {
     }
 }
 
+await_request!(SubmitBulkUnwatchRequest, SubmittedBulkOperation);
+
 /// Use this API to submit a bulk watch request. You can watch up to 1,000 issues in a single operation.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -621,6 +635,8 @@ impl<'a> SubmitBulkWatchRequest<'a> {
     }
 }
 
+await_request!(SubmitBulkWatchRequest, SubmittedBulkOperation);
+
 /// Use this to get the progress state for the specified bulk operation `taskId`.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -667,3 +683,5 @@ impl<'a> GetBulkOperationProgressRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBulkOperationProgressRequest, BulkOperationProgress);

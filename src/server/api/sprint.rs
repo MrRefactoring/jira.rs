@@ -271,6 +271,8 @@ impl<'a> CreateSprintRequest<'a> {
     }
 }
 
+await_request!(CreateSprintRequest, Sprint);
+
 /// **Experimental.** Sets the Synced flag to false for all sprints in the provided list.
 #[derive(Clone)]
 pub struct UnmapSprintsRequest<'a> {
@@ -309,6 +311,8 @@ impl<'a> UnmapSprintsRequest<'a> {
     }
 }
 
+await_request!(UnmapSprintsRequest, ());
+
 /// **Experimental.** Sets the Synced flag to false for all sprints on this Jira instance. This operation is intended for cleanup only. It is highly destructive and not reversible. Use with caution.
 #[derive(Clone)]
 pub struct UnmapAllSprintsRequest<'a> {
@@ -338,6 +342,8 @@ impl<'a> UnmapAllSprintsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnmapAllSprintsRequest, ());
 
 /// Returns a single sprint, for a given sprint Id. The sprint will only be returned if the user can view the board that the sprint was created on, or view at least one of the issues in the sprint.
 #[derive(Clone)]
@@ -371,6 +377,8 @@ impl<'a> GetSprintRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSprintRequest, Sprint);
 
 /// Performs a partial update of a sprint.
 /// A partial update means that fields not present in the request JSON will not be updated.
@@ -592,6 +600,8 @@ impl<'a> PartiallyUpdateSprintRequest<'a> {
     }
 }
 
+await_request!(PartiallyUpdateSprintRequest, Sprint);
+
 /// Performs a full update of a sprint.
 /// A full update means that the result will be exactly the same as the request body.
 /// Any fields not present in the request JSON will be set to null.
@@ -794,6 +804,8 @@ impl<'a> UpdateSprintRequest<'a> {
     }
 }
 
+await_request!(UpdateSprintRequest, Sprint);
+
 /// Deletes a sprint. Once a sprint is deleted, all issues in the sprint will be moved to the backlog. To delete a synced sprint, you must unsync it first.
 #[derive(Clone)]
 pub struct DeleteSprintRequest<'a> {
@@ -826,6 +838,8 @@ impl<'a> DeleteSprintRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSprintRequest, ());
 
 /// Returns all issues in a sprint, for a given sprint Id. This only includes issues that the user has permission to view. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -966,6 +980,8 @@ impl<'a> GetIssuesForSprintRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForSprintRequest, SearchResults);
+
 /// Moves issues to a sprint, for a given sprint Id. Issues can only be moved to open or active sprints. The maximum number of issues that can be moved in one operation is 50.
 #[derive(Clone)]
 pub struct MoveIssuesToSprintAndRankRequest<'a> {
@@ -1002,6 +1018,8 @@ impl<'a> MoveIssuesToSprintAndRankRequest<'a> {
     }
 }
 
+await_request!(MoveIssuesToSprintAndRankRequest, ());
+
 /// Returns the keys of all properties for the sprint identified by the id. The user who retrieves the property keys is required to have permissions to view the sprint.
 #[derive(Clone)]
 pub struct GetPropertiesKeysRequest<'a> {
@@ -1034,6 +1052,8 @@ impl<'a> GetPropertiesKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPropertiesKeysRequest, PropertyKeys);
 
 /// Returns the value of the property with a given key from the sprint identified by the provided id. The user who retrieves the property is required to have permissions to view the sprint.
 #[derive(Clone)]
@@ -1072,6 +1092,8 @@ impl<'a> GetPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPropertyRequest, EntityProperty);
 
 /// Sets the value of the specified sprint's property. You can use this resource to store a custom data against the sprint identified by the id. The user who stores the data is required to have permissions to modify the sprint.
 #[derive(Clone)]
@@ -1119,6 +1141,8 @@ impl<'a> SetPropertyRequest<'a> {
     }
 }
 
+await_request!(SetPropertyRequest, ());
+
 /// Removes the property from the sprint identified by the id. Ths user removing the property is required to have permissions to modify the sprint.
 #[derive(Clone)]
 pub struct DeletePropertyRequest<'a> {
@@ -1156,6 +1180,8 @@ impl<'a> DeletePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePropertyRequest, ());
 
 /// Swap the position of the sprint with the second sprint.
 #[derive(Clone)]
@@ -1217,3 +1243,5 @@ impl<'a> SwapSprintRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SwapSprintRequest, ());

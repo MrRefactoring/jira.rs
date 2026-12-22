@@ -109,6 +109,8 @@ impl<'a> GetIssueTypePropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypePropertyKeysRequest, PropertyKeys);
+
 /// Returns the key and value of the [issue type property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties).
 ///
 /// This operation can be accessed anonymously.
@@ -153,6 +155,8 @@ impl<'a> GetIssueTypePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueTypePropertyRequest, EntityProperty);
 
 /// Creates or updates the value of the [issue type property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties). Use this resource to store and update data against an issue type.
 ///
@@ -204,6 +208,8 @@ impl<'a> SetIssueTypePropertyRequest<'a> {
     }
 }
 
+await_request!(SetIssueTypePropertyRequest, ());
+
 /// Deletes the [issue type property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -243,3 +249,5 @@ impl<'a> DeleteIssueTypePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueTypePropertyRequest, ());

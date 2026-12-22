@@ -144,6 +144,8 @@ impl<'a> GetAddonPropertiesRequest<'a> {
     }
 }
 
+await_request!(GetAddonPropertiesRequest, PropertyKeys);
+
 /// Returns the key and value of an app's property. The property key `connect_client_key_019cdff3-8bfb-71fe-9628-875b700aebb8`
 /// is reserved. It returns a synthetic, read-only property containing the Connect `clientKey` for the requested tenant.
 /// This is intended for Forge apps with `app.connect.key` to retrieve the Connect client key during migration.
@@ -186,6 +188,8 @@ impl<'a> GetAddonPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAddonPropertyRequest, EntityProperty);
 
 /// Sets the value of an app's property. Use this resource to store custom data for your app.
 ///
@@ -238,6 +242,8 @@ impl<'a> PutAddonPropertyRequest<'a> {
     }
 }
 
+await_request!(PutAddonPropertyRequest, OperationMessage);
+
 /// Deletes an app's property.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only a Connect app whose key matches `addonKey` can make this request.
@@ -279,6 +285,8 @@ impl<'a> DeleteAddonPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteAddonPropertyRequest, ());
+
 /// Returns all property keys for the Forge app.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only Forge apps can make this request. This API can only be accessed using **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/#method-signature)** requests from Forge.
@@ -310,6 +318,8 @@ impl<'a> GetForgeAppPropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetForgeAppPropertyKeysRequest, GetForgeAppPropertyKeys);
 
 /// Returns the value of a Forge app's property.
 ///
@@ -345,6 +355,8 @@ impl<'a> GetForgeAppPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetForgeAppPropertyRequest, GetForgeAppProperty);
 
 /// Sets the value of a Forge app's property.
 /// These values can be retrieved in [Jira expressions](https://developer.atlassian.com/cloud/jira/platform/jira-expressions/)
@@ -397,6 +409,8 @@ impl<'a> PutForgeAppPropertyRequest<'a> {
     }
 }
 
+await_request!(PutForgeAppPropertyRequest, OperationMessage);
+
 /// Deletes a Forge app's property.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only Forge apps can make this request. This API can only be accessed using **[asApp()](https://developer.atlassian.com/platform/forge/apis-reference/fetch-api-product.requestjira/#method-signature)** requests from Forge.
@@ -433,3 +447,5 @@ impl<'a> DeleteForgeAppPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteForgeAppPropertyRequest, ());

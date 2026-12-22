@@ -60,6 +60,8 @@ impl<'a> GetAllProjectTypesRequest<'a> {
     }
 }
 
+await_request!(GetAllProjectTypesRequest, Vec<ProjectType>);
+
 /// Returns the project type with the given key. In case of anonymous checks if they can access at least one project.
 #[derive(Clone)]
 pub struct GetProjectTypeByKeyRequest<'a> {
@@ -93,6 +95,8 @@ impl<'a> GetProjectTypeByKeyRequest<'a> {
     }
 }
 
+await_request!(GetProjectTypeByKeyRequest, ProjectType);
+
 /// Returns the project type with the given key, if it is accessible to the logged in user. This takes into account whether the user is licensed on the Application that defines the project type.
 #[derive(Clone)]
 pub struct GetAccessibleProjectTypeByKeyRequest<'a> {
@@ -125,3 +129,5 @@ impl<'a> GetAccessibleProjectTypeByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAccessibleProjectTypeByKeyRequest, ProjectType);

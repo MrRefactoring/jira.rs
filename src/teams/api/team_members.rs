@@ -126,6 +126,8 @@ impl<'a> FetchMembersRequest<'a> {
     }
 }
 
+await_request!(FetchMembersRequest, MembershipPage);
+
 /// The account IDs specified will be added to the team.
 #[derive(Clone)]
 pub struct AddMembersRequest<'a> {
@@ -177,6 +179,8 @@ impl<'a> AddMembersRequest<'a> {
     }
 }
 
+await_request!(AddMembersRequest, MembershipAddResponse);
+
 /// The account IDs specified will be removed from the team.
 #[derive(Clone)]
 pub struct RemoveMembersRequest<'a> {
@@ -227,3 +231,5 @@ impl<'a> RemoveMembersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveMembersRequest, MembershipRemoveResponse);

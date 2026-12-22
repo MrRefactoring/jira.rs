@@ -120,6 +120,8 @@ impl<'a> UpdateMultipleCustomFieldValuesRequest<'a> {
     }
 }
 
+await_request!(UpdateMultipleCustomFieldValuesRequest, ());
+
 /// Updates the value of a custom field on one or more issues.
 ///
 /// Apps can only perform this operation on [custom fields](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field/) and [custom field types](https://developer.atlassian.com/platform/forge/manifest-reference/modules/jira-custom-field-type/) declared in their own manifests.
@@ -202,3 +204,5 @@ impl<'a> UpdateCustomFieldValueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateCustomFieldValueRequest, ());

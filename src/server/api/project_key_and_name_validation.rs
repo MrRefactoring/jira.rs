@@ -60,3 +60,5 @@ impl<'a> ValidateProjectKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ValidateProjectKeyRequest, ErrorCollection);

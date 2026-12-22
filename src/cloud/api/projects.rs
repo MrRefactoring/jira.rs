@@ -615,6 +615,8 @@ impl<'a> ProjectsCreateProjectRequest<'a> {
     }
 }
 
+await_request!(ProjectsCreateProjectRequest, ProjectIdentifiers);
+
 /// **Experimental.** Returns a list of up to 20 projects recently viewed by the user that are still visible to the user.
 ///
 /// This operation can be accessed anonymously.
@@ -690,6 +692,8 @@ impl<'a> GetRecentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRecentRequest, Vec<Project>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of projects visible to the user.
 ///
@@ -981,6 +985,8 @@ impl<'a> SearchProjectsRequest<'a> {
     }
 }
 
+await_request!(SearchProjectsRequest, Page<Project>);
+
 /// Returns the [project details](https://confluence.atlassian.com/x/ahLpNw) for a project.
 ///
 /// This operation can be accessed anonymously.
@@ -1053,6 +1059,8 @@ impl<'a> GetProjectRequest<'a> {
     }
 }
 
+await_request!(GetProjectRequest, Project);
+
 /// Updates the [project details](https://confluence.atlassian.com/x/ahLpNw) of a project.
 ///
 /// All parameters are optional in the body of the request. Schemes will only be updated if they are included in the request, any omitted schemes will be left unchanged.
@@ -1123,6 +1131,8 @@ impl<'a> UpdateProjectRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectRequest, Project);
+
 /// Deletes a project.
 ///
 /// You can't delete a project if it's archived. To delete an archived project, restore the project and then delete it. To restore a project, use the Jira UI.
@@ -1173,6 +1183,8 @@ impl<'a> DeleteProjectRequest<'a> {
     }
 }
 
+await_request!(DeleteProjectRequest, ());
+
 /// Archives a project. You can't delete a project if it's archived. To delete an archived project, restore the project and then delete it. To restore a project, use the Jira UI.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -1207,6 +1219,8 @@ impl<'a> ArchiveProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ArchiveProjectRequest, ());
 
 /// **Experimental.** Deletes a project asynchronously.
 ///
@@ -1248,6 +1262,8 @@ impl<'a> DeleteProjectAsynchronouslyRequest<'a> {
     }
 }
 
+await_request!(DeleteProjectAsynchronouslyRequest, TaskProgressObject);
+
 /// **Experimental.** Restores a project that has been archived or placed in the Jira recycle bin.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -1286,6 +1302,8 @@ impl<'a> RestoreRequest<'a> {
     }
 }
 
+await_request!(RestoreRequest, Project);
+
 /// Returns the valid statuses for a project. The statuses are grouped by issue type, as each project has a set of valid issue types and each issue type has a set of valid statuses.
 ///
 /// This operation can be accessed anonymously.
@@ -1322,6 +1340,8 @@ impl<'a> GetAllStatusesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllStatusesRequest, Vec<IssueTypeWithStatus>);
 
 /// Get the issue type hierarchy for a next-gen project.
 ///
@@ -1363,6 +1383,8 @@ impl<'a> GetHierarchyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetHierarchyRequest, ProjectIssueTypeHierarchy);
 
 /// Gets a [notification scheme](https://confluence.atlassian.com/x/8YdKLg) associated with the project.
 ///
@@ -1427,3 +1449,5 @@ impl<'a> GetNotificationSchemeForProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetNotificationSchemeForProjectRequest, NotificationScheme);

@@ -82,6 +82,8 @@ impl<'a> GetProjectIssueSecuritySchemeRequest<'a> {
     }
 }
 
+await_request!(GetProjectIssueSecuritySchemeRequest, SecurityScheme);
+
 /// Gets a permission scheme assigned with a project
 #[derive(Clone)]
 pub struct GetAssignedPermissionSchemeRequest<'a> {
@@ -130,6 +132,8 @@ impl<'a> GetAssignedPermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAssignedPermissionSchemeRequest, PermissionScheme);
 
 /// Assigns a permission scheme with a project
 #[derive(Clone)]
@@ -188,6 +192,8 @@ impl<'a> AssignPermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(AssignPermissionSchemeRequest, PermissionScheme);
+
 /// Returns all security levels for the project that the current logged in user has access to. If the user does not have the Set Issue Security permission, the list will be empty.
 #[derive(Clone)]
 pub struct GetSecurityLevelsForProjectRequest<'a> {
@@ -220,3 +226,5 @@ impl<'a> GetSecurityLevelsForProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSecurityLevelsForProjectRequest, ProjectIssueSecurityLevels);

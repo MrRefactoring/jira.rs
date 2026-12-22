@@ -452,6 +452,8 @@ impl<'a> GetAllPermissionSchemesRequest<'a> {
     }
 }
 
+await_request!(GetAllPermissionSchemesRequest, PermissionSchemes);
+
 /// Creates a new permission scheme. You can create a permission scheme with or without defining a set of permission grants.
 ///
 /// For group custom field grants, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#group-custom-field-grants) for the deprecated field types.
@@ -515,6 +517,8 @@ impl<'a> CreatePermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(CreatePermissionSchemeRequest, PermissionScheme);
+
 /// Returns a permission scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -572,6 +576,8 @@ impl<'a> GetPermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPermissionSchemeRequest, PermissionScheme);
 
 /// Updates a permission scheme. Below are some important things to note when using this resource:
 ///
@@ -646,6 +652,8 @@ impl<'a> UpdatePermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdatePermissionSchemeRequest, PermissionScheme);
+
 /// Deletes a permission scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -680,6 +688,8 @@ impl<'a> DeletePermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePermissionSchemeRequest, ());
 
 /// Returns all permission grants for a permission scheme.
 ///
@@ -741,6 +751,8 @@ impl<'a> GetPermissionSchemeGrantsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPermissionSchemeGrantsRequest, PermissionGrants);
 
 /// Creates a permission grant in a permission scheme.
 ///
@@ -813,6 +825,8 @@ impl<'a> CreatePermissionGrantRequest<'a> {
     }
 }
 
+await_request!(CreatePermissionGrantRequest, PermissionGrant);
+
 /// Returns a permission grant.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -875,6 +889,8 @@ impl<'a> GetPermissionSchemeGrantRequest<'a> {
     }
 }
 
+await_request!(GetPermissionSchemeGrantRequest, PermissionGrant);
+
 /// Deletes a permission grant from a permission scheme. See [About permission schemes and grants](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permission-schemes/#about-permission-schemes-and-grants) for more details.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -910,3 +926,5 @@ impl<'a> DeletePermissionSchemeEntityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePermissionSchemeEntityRequest, ());

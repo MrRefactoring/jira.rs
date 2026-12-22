@@ -79,6 +79,8 @@ impl<'a> GetProjectPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetProjectPropertyKeysRequest, PropertyKeys);
+
 /// **Experimental.** Returns the value of the property with a given key from the project identified by the key or by the id.
 #[derive(Clone)]
 pub struct GetProjectPropertyRequest<'a> {
@@ -120,6 +122,8 @@ impl<'a> GetProjectPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectPropertyRequest, EntityProperty);
 
 /// **Experimental.** Sets the value of the specified project's property. You can use this resource to store a custom data against the project identified by the key or by the id. The user who stores the data is required to have permissions to administer the project.
 #[derive(Clone)]
@@ -167,6 +171,8 @@ impl<'a> SetProjectPropertyRequest<'a> {
     }
 }
 
+await_request!(SetProjectPropertyRequest, ());
+
 /// **Experimental.** Removes the property from the project identified by the key or by the id.
 #[derive(Clone)]
 pub struct DeleteProjectPropertyRequest<'a> {
@@ -208,3 +214,5 @@ impl<'a> DeleteProjectPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectPropertyRequest, ());

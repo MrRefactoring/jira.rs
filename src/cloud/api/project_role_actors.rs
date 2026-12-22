@@ -140,6 +140,8 @@ impl<'a> AddActorUsersRequest<'a> {
     }
 }
 
+await_request!(AddActorUsersRequest, ProjectRole);
+
 /// Sets the actors for a project role for a project, replacing all existing actors.
 ///
 /// To add actors to the project without overwriting the existing list, use [Add actors to project role](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-project/#api-rest-api-3-project-projectIdOrKey-role-id-post).
@@ -189,6 +191,8 @@ impl<'a> SetActorsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetActorsRequest, ProjectRole);
 
 /// Deletes actors from a project role for the project.
 ///
@@ -273,6 +277,8 @@ impl<'a> DeleteActorRequest<'a> {
     }
 }
 
+await_request!(DeleteActorRequest, ());
+
 /// Returns the [default actors](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-resolution/#api-rest-api-3-resolution-get) for the project role.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -305,6 +311,8 @@ impl<'a> GetProjectRoleActorsForRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRoleActorsForRoleRequest, ProjectRole);
 
 /// Adds [default actors](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-resolution/#api-rest-api-3-resolution-get) to a role. You may add groups or users, but you cannot add groups and users in the same request.
 ///
@@ -348,6 +356,8 @@ impl<'a> AddProjectRoleActorsToRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddProjectRoleActorsToRoleRequest, ProjectRole);
 
 /// Deletes the [default actors](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-resolution/#api-rest-api-3-resolution-get) from a project role. You may delete a group or user, but you cannot delete a group and a user in the same request.
 ///
@@ -424,3 +434,5 @@ impl<'a> DeleteProjectRoleActorsFromRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectRoleActorsFromRoleRequest, ProjectRole);

@@ -189,6 +189,8 @@ impl<'a> GetCommentsRequest<'a> {
     }
 }
 
+await_request!(GetCommentsRequest, PageOfComments);
+
 /// Adds a new comment to an issue.
 #[derive(Clone)]
 pub struct AddCommentRequest<'a> {
@@ -240,6 +242,8 @@ impl<'a> AddCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddCommentRequest, Comment);
 
 /// Returns a single comment.
 #[derive(Clone)]
@@ -294,6 +298,8 @@ impl<'a> GetCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCommentRequest, Comment);
 
 /// Updates an existing comment using its JSON representation.
 #[derive(Clone)]
@@ -357,6 +363,8 @@ impl<'a> UpdateCommentRequest<'a> {
     }
 }
 
+await_request!(UpdateCommentRequest, Comment);
+
 /// Deletes an existing comment.
 #[derive(Clone)]
 pub struct DeleteCommentRequest<'a> {
@@ -394,3 +402,5 @@ impl<'a> DeleteCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCommentRequest, ());

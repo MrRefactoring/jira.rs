@@ -115,6 +115,8 @@ impl<'a> GetCommentPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetCommentPropertyKeysRequest, PropertyKeys);
+
 /// Returns the value of a comment property.
 ///
 /// This operation can be accessed anonymously.
@@ -160,6 +162,8 @@ impl<'a> GetCommentPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCommentPropertyRequest, EntityProperty);
 
 /// Creates or updates the value of a property for a comment. Use this resource to store custom data against a comment.
 ///
@@ -214,6 +218,8 @@ impl<'a> SetCommentPropertyRequest<'a> {
     }
 }
 
+await_request!(SetCommentPropertyRequest, ());
+
 /// Deletes a comment property.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** either of:
@@ -256,3 +262,5 @@ impl<'a> DeleteCommentPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCommentPropertyRequest, ());

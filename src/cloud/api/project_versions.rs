@@ -377,6 +377,8 @@ impl<'a> GetProjectVersionsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetProjectVersionsPaginatedRequest, Page<Version>);
+
 /// Returns all versions in a project. The response is not paginated. Use [Get project versions paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-project/#api-rest-api-3-project-projectIdOrKey-version-get) if you want to get the versions in a project with pagination.
 ///
 /// This operation can be accessed anonymously.
@@ -430,6 +432,8 @@ impl<'a> GetProjectVersionsRequest<'a> {
     }
 }
 
+await_request!(GetProjectVersionsRequest, Vec<Version>);
+
 /// Creates a project version.
 ///
 /// This operation can be accessed anonymously.
@@ -470,6 +474,8 @@ impl<'a> CreateVersionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateVersionRequest, Version);
 
 /// Returns a project version.
 ///
@@ -529,6 +535,8 @@ impl<'a> GetVersionRequest<'a> {
     }
 }
 
+await_request!(GetVersionRequest, Version);
+
 /// Updates a project version.
 ///
 /// This operation can be accessed anonymously.
@@ -568,6 +576,8 @@ impl<'a> UpdateVersionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateVersionRequest, Version);
 
 /// Merges two project versions. The merge is completed by deleting the version specified in `id` and replacing any occurrences of its ID in `fixVersion` with the version ID specified in `moveIssuesTo`.
 ///
@@ -612,6 +622,8 @@ impl<'a> MergeVersionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MergeVersionsRequest, ());
 
 /// Modifies the version's sequence within the project, which affects the display order of the versions in Jira.
 ///
@@ -658,6 +670,8 @@ impl<'a> MoveVersionRequest<'a> {
     }
 }
 
+await_request!(MoveVersionRequest, Version);
+
 /// Returns the following counts for a version:
 ///
 ///  *  Number of issues where the `fixVersion` is set to the version.
@@ -699,6 +713,8 @@ impl<'a> GetVersionRelatedIssuesRequest<'a> {
     }
 }
 
+await_request!(GetVersionRelatedIssuesRequest, VersionIssueCounts);
+
 /// Returns related work items for the given version id.
 ///
 /// This operation can be accessed anonymously.
@@ -735,6 +751,8 @@ impl<'a> GetRelatedWorkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRelatedWorkRequest, Vec<VersionRelatedWork>);
 
 /// Creates a related work for the given version. You can only create a generic link type of related works via this API. relatedWorkId will be auto-generated UUID, that does not need to be provided.
 ///
@@ -781,6 +799,8 @@ impl<'a> CreateRelatedWorkRequest<'a> {
     }
 }
 
+await_request!(CreateRelatedWorkRequest, VersionRelatedWork);
+
 /// Updates the given related work. You can only update generic link related works via Rest APIs. Any archived version related works can't be edited.
 ///
 /// This operation can be accessed anonymously.
@@ -825,6 +845,8 @@ impl<'a> UpdateRelatedWorkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateRelatedWorkRequest, VersionRelatedWork);
 
 /// Deletes a project version.
 ///
@@ -877,6 +899,8 @@ impl<'a> DeleteAndReplaceVersionRequest<'a> {
     }
 }
 
+await_request!(DeleteAndReplaceVersionRequest, ());
+
 /// Returns counts of the issues and unresolved issues for the project version.
 ///
 /// This operation can be accessed anonymously.
@@ -913,6 +937,8 @@ impl<'a> GetVersionUnresolvedIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetVersionUnresolvedIssuesRequest, VersionUnresolvedIssuesCount);
 
 /// Deletes the given related work for the given version.
 ///
@@ -955,3 +981,5 @@ impl<'a> DeleteRelatedWorkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRelatedWorkRequest, ());

@@ -83,6 +83,8 @@ impl<'a> GetAttachmentMetaRequest<'a> {
     }
 }
 
+await_request!(GetAttachmentMetaRequest, AttachmentSettings);
+
 /// Returns the meta-data for an attachment, including the URI of the actual attached file.
 #[derive(Clone)]
 pub struct GetAttachmentRequest<'a> {
@@ -115,6 +117,8 @@ impl<'a> GetAttachmentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAttachmentRequest, Attachment);
 
 /// Remove an attachment from an issue.
 #[derive(Clone)]
@@ -149,6 +153,8 @@ impl<'a> RemoveAttachmentRequest<'a> {
     }
 }
 
+await_request!(RemoveAttachmentRequest, ());
+
 /// **Experimental.** Tries to expand an attachment. Output is human-readable and subject to change.
 #[derive(Clone)]
 pub struct ExpandForHumansRequest<'a> {
@@ -182,6 +188,8 @@ impl<'a> ExpandForHumansRequest<'a> {
     }
 }
 
+await_request!(ExpandForHumansRequest, HumanReadableArchive);
+
 /// **Experimental.** Tries to expand an attachment. Output is raw and should be backwards-compatible through the course of time.
 #[derive(Clone)]
 pub struct ExpandForMachinesRequest<'a> {
@@ -214,6 +222,8 @@ impl<'a> ExpandForMachinesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ExpandForMachinesRequest, AttachmentArchiveImpl);
 
 /// Add one or more attachments to an issue.
 /// This resource expects a multipart post. The media-type multipart/form-data is defined in RFC 1867. Most client libraries have classes that make dealing with multipart posts simple. For instance, in Java the Apache HTTP Components library provides a MultiPartEntity that makes it simple to submit a multipart POST.
@@ -279,3 +289,5 @@ impl<'a> AddAttachmentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddAttachmentRequest, Vec<AttachmentJson>);

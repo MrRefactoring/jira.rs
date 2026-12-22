@@ -207,6 +207,8 @@ impl<'a> GetScreenSchemesRequest<'a> {
     }
 }
 
+await_request!(GetScreenSchemesRequest, Page<ScreenScheme>);
+
 /// Creates a screen scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -246,6 +248,8 @@ impl<'a> CreateScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateScreenSchemeRequest, ScreenSchemeId);
 
 /// Updates a screen scheme. Only screen schemes used in classic projects can be updated.
 ///
@@ -294,6 +298,8 @@ impl<'a> UpdateScreenSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateScreenSchemeRequest, ());
+
 /// Deletes a screen scheme. A screen scheme cannot be deleted if it is used in an issue type screen scheme.
 ///
 /// Only screens schemes used in classic projects can be deleted.
@@ -330,3 +336,5 @@ impl<'a> DeleteScreenSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteScreenSchemeRequest, ());

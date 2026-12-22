@@ -79,6 +79,8 @@ impl<'a> GetLicenseRequest<'a> {
     }
 }
 
+await_request!(GetLicenseRequest, License);
+
 /// **Experimental.** Returns the approximate number of user accounts across all Jira licenses. Note that this information is cached with a 7-day lifecycle and could be stale at the time of call.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -112,6 +114,8 @@ impl<'a> GetApproximateLicenseCountRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApproximateLicenseCountRequest, LicenseMetric);
 
 /// **Experimental.** Returns the total approximate number of user accounts for a single Jira license. Note that this information is cached with a 7-day lifecycle and could be stale at the time of call.
 ///
@@ -153,3 +157,5 @@ impl<'a> GetApproximateApplicationLicenseCountRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApproximateApplicationLicenseCountRequest, LicenseMetric);

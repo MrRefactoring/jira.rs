@@ -58,6 +58,8 @@ impl<'a> GetStatusCategoriesRequest<'a> {
     }
 }
 
+await_request!(GetStatusCategoriesRequest, Vec<StatusCategory>);
+
 /// Returns a status category. Status categories provided a mechanism for categorizing [statuses](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-status/#api-rest-api-3-status-idOrName-get).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -92,3 +94,5 @@ impl<'a> GetStatusCategoryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusCategoryRequest, StatusCategory);

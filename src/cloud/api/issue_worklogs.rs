@@ -426,6 +426,8 @@ impl<'a> GetIssueWorklogRequest<'a> {
     }
 }
 
+await_request!(GetIssueWorklogRequest, PageOfWorklogs);
+
 /// Adds a worklog to an issue.
 ///
 /// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
@@ -597,6 +599,8 @@ impl<'a> AddWorklogRequest<'a> {
     }
 }
 
+await_request!(AddWorklogRequest, Worklog);
+
 /// **Experimental.** Deletes a list of worklogs from an issue. This is an experimental API with limitations:
 ///
 ///  *  You can't delete more than 5000 worklogs at once.
@@ -689,6 +693,8 @@ impl<'a> BulkDeleteWorklogsRequest<'a> {
     }
 }
 
+await_request!(BulkDeleteWorklogsRequest, ());
+
 /// **Experimental.** Moves a list of worklogs from one issue to another. This is an experimental API with several limitations:
 ///
 ///  *  You can't move more than 5000 worklogs at once.
@@ -777,6 +783,8 @@ impl<'a> BulkMoveWorklogsRequest<'a> {
     }
 }
 
+await_request!(BulkMoveWorklogsRequest, ());
+
 /// Returns a worklog.
 ///
 /// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
@@ -842,6 +850,8 @@ impl<'a> GetWorklogRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogRequest, Worklog);
 
 /// Updates a worklog.
 ///
@@ -1009,6 +1019,8 @@ impl<'a> UpdateWorklogRequest<'a> {
     }
 }
 
+await_request!(UpdateWorklogRequest, Worklog);
+
 /// Deletes a worklog from an issue.
 ///
 /// Time tracking must be enabled in Jira, otherwise this operation returns an error. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
@@ -1137,6 +1149,8 @@ impl<'a> DeleteWorklogRequest<'a> {
     }
 }
 
+await_request!(DeleteWorklogRequest, ());
+
 /// Returns a list of IDs and delete timestamps for worklogs deleted after a date and time.
 ///
 /// This resource is paginated, with a limit of 1000 worklogs per page. Each page lists worklogs from oldest to youngest. If the number of items in the date range exceeds 1000, `until` indicates the timestamp of the youngest item on the page. Also, `nextPage` provides the URL for the next page of worklogs. The `lastPage` parameter is set to true on the last page of worklogs.
@@ -1203,6 +1217,8 @@ impl<'a> GetIdsOfWorklogsDeletedSinceRequest<'a> {
     }
 }
 
+await_request!(GetIdsOfWorklogsDeletedSinceRequest, ChangedWorklogs);
+
 /// Returns worklog details for a list of worklog IDs.
 ///
 /// The returned list of worklogs is limited to 1000 items.
@@ -1263,6 +1279,8 @@ impl<'a> GetWorklogsForIdsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorklogsForIdsRequest, Vec<Worklog>);
 
 /// Returns a list of IDs and update timestamps for worklogs updated after a date and time.
 ///
@@ -1351,3 +1369,5 @@ impl<'a> GetIdsOfWorklogsModifiedSinceRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIdsOfWorklogsModifiedSinceRequest, ChangedWorklogs);

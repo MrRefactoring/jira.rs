@@ -178,6 +178,8 @@ impl<'a> GetGroupRequest<'a> {
     }
 }
 
+await_request!(GetGroupRequest, ScimGroup);
+
 /// Updates the details of a group with its unique ID.
 #[derive(Clone)]
 pub struct ReplaceGroupRequest<'a> {
@@ -294,6 +296,8 @@ impl<'a> ReplaceGroupRequest<'a> {
     }
 }
 
+await_request!(ReplaceGroupRequest, ScimGroup);
+
 /// Deletes a group to remove the group from the organization's directory.
 ///
 ///  **Note**: An attempt to delete a non-existent group will fail with a 404 (Resource Not found) error.
@@ -337,6 +341,8 @@ impl<'a> DeleteGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteGroupRequest, ());
 
 /// Updates a group's information in the directory and manages group membership.
 ///
@@ -471,6 +477,8 @@ impl<'a> PatchGroupRequest<'a> {
     }
 }
 
+await_request!(PatchGroupRequest, ScimGroup);
+
 /// Get groups from the directory. Filter the groups by name supported with a single exact match (`eq`) against the `displayName` attribute.
 ///
 /// **Note**: While this API enables pagination, sorting functionality is not supported.
@@ -572,6 +580,8 @@ impl<'a> GetGroupsRequest<'a> {
     }
 }
 
+await_request!(GetGroupsRequest, ScimGroupListResponse);
+
 /// Creates a read-only group in the organization's directory. You can only edit groups from your identity provider.
 ///
 /// **Note:** An attempt to create a group with an existing name will fail with a 409 (Conflict) error.
@@ -614,3 +624,5 @@ impl<'a> CreateGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateGroupRequest, ScimGroup);

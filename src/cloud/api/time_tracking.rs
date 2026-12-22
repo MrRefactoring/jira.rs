@@ -88,6 +88,8 @@ impl<'a> GetSelectedTimeTrackingImplementationRequest<'a> {
     }
 }
 
+await_request!(GetSelectedTimeTrackingImplementationRequest, Option<TimeTrackingProvider>);
+
 /// Selects a time tracking provider.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -130,6 +132,8 @@ impl<'a> SelectTimeTrackingImplementationRequest<'a> {
     }
 }
 
+await_request!(SelectTimeTrackingImplementationRequest, ());
+
 /// Returns all time tracking providers. By default, Jira only has one time tracking provider: *JIRA provided time tracking*. However, you can install other time tracking providers via apps from the Atlassian Marketplace. For more information on time tracking providers, see the documentation for the [ Time Tracking Provider](https://developer.atlassian.com/cloud/jira/platform/modules/time-tracking-provider/) module.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -164,6 +168,8 @@ impl<'a> GetAvailableTimeTrackingImplementationsRequest<'a> {
     }
 }
 
+await_request!(GetAvailableTimeTrackingImplementationsRequest, Vec<TimeTrackingProvider>);
+
 /// Returns the time tracking settings. This includes settings such as the time format, default time unit, and others. For more information, see [Configuring time tracking](https://confluence.atlassian.com/x/qoXKM).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -197,6 +203,8 @@ impl<'a> GetSharedTimeTrackingConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSharedTimeTrackingConfigurationRequest, TimeTrackingConfiguration);
 
 /// Sets the time tracking settings.
 ///
@@ -239,3 +247,5 @@ impl<'a> SetSharedTimeTrackingConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetSharedTimeTrackingConfigurationRequest, TimeTrackingConfiguration);

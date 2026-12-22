@@ -221,6 +221,8 @@ impl<'a> GetIssueSecuritySchemesRequest<'a> {
     }
 }
 
+await_request!(GetIssueSecuritySchemesRequest, SecuritySchemes);
+
 /// **Experimental.** Creates a security scheme with security scheme levels and levels' members. You can create up to 100 security scheme levels and security scheme levels' members per request.
 ///
 /// For `groupCF` members, use Group Picker (single group) or Group Picker (multiple groups) custom fields. Requests referencing custom field types deprecated for group grants return `400 Bad Request`. See [Group custom field grants](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types.
@@ -265,6 +267,8 @@ impl<'a> CreateIssueSecuritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueSecuritySchemeRequest, SecuritySchemeId);
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue security levels.
 ///
@@ -388,6 +392,8 @@ impl<'a> GetSecurityLevelsRequest<'a> {
     }
 }
 
+await_request!(GetSecurityLevelsRequest, Page<SecurityLevel>);
+
 /// **Experimental.** Sets default issue security levels for schemes.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -429,6 +435,8 @@ impl<'a> IssueSecuritySchemesSetDefaultLevelsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(IssueSecuritySchemesSetDefaultLevelsRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue security level members.
 ///
@@ -577,6 +585,8 @@ impl<'a> GetSecurityLevelMembersRequest<'a> {
     }
 }
 
+await_request!(GetSecurityLevelMembersRequest, Page<SecurityLevelMember>);
+
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) mapping of projects that are using security schemes. You can provide either one or multiple security scheme IDs or project IDs to filter by. If you don't provide any, this will return a list of all mappings. Only issue security schemes in the context of classic projects are supported. **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 #[derive(Clone)]
 pub struct SearchProjectsUsingSecuritySchemesRequest<'a> {
@@ -682,6 +692,8 @@ impl<'a> SearchProjectsUsingSecuritySchemesRequest<'a> {
     }
 }
 
+await_request!(SearchProjectsUsingSecuritySchemesRequest, Page<IssueSecuritySchemeToProjectMapping>);
+
 /// **Experimental.** Associates an issue security scheme with a project and remaps security levels of issues to the new levels, if provided.
 ///
 /// This operation is [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
@@ -728,6 +740,8 @@ impl<'a> AssociateSchemesToProjectsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssociateSchemesToProjectsRequest, TaskProgressObject);
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue security schemes.
 /// If you specify the project ID parameter, the result will contain issue security schemes and related project IDs you filter by. Use [Get projects using issue security schemes](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-security-schemes/#api-rest-api-3-issuesecurityschemes-project-get) to obtain all projects related to scheme.
@@ -837,6 +851,8 @@ impl<'a> SearchSecuritySchemesRequest<'a> {
     }
 }
 
+await_request!(SearchSecuritySchemesRequest, Page<SecuritySchemeWithProjects>);
+
 /// Returns an issue security scheme along with its security levels.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -874,6 +890,8 @@ impl<'a> GetIssueSecuritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueSecuritySchemeRequest, SecurityScheme);
 
 /// **Experimental.** Updates the issue security scheme.
 ///
@@ -922,6 +940,8 @@ impl<'a> IssueSecuritySchemesUpdateIssueSecuritySchemeRequest<'a> {
     }
 }
 
+await_request!(IssueSecuritySchemesUpdateIssueSecuritySchemeRequest, ());
+
 /// **Experimental.** Deletes an issue security scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -956,6 +976,8 @@ impl<'a> DeleteSecuritySchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSecuritySchemeRequest, ());
 
 /// **Experimental.** Adds levels and levels' members to the issue security scheme. You can add up to 100 levels per request.
 ///
@@ -1005,6 +1027,8 @@ impl<'a> AddSecurityLevelRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddSecurityLevelRequest, ());
 
 /// **Experimental.** Updates the issue security level.
 ///
@@ -1058,6 +1082,8 @@ impl<'a> UpdateSecurityLevelRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateSecurityLevelRequest, ());
 
 /// **Experimental.** Deletes an issue security level.
 ///
@@ -1114,6 +1140,8 @@ impl<'a> RemoveLevelRequest<'a> {
     }
 }
 
+await_request!(RemoveLevelRequest, TaskProgressObject);
+
 /// **Experimental.** Adds members to the issue security level. You can add up to 100 members per request.
 ///
 /// For a `groupCF` member, use a Group Picker (single group) or Group Picker (multiple groups) custom field. Requests referencing a custom field type deprecated for group grants return `400 Bad Request`. See [Group custom field grants](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-permission-schemes/#group-custom-field-grants) for the deprecated field types. This validation does not remove existing members or prevent their retrieval or removal.
@@ -1169,6 +1197,8 @@ impl<'a> AddSecurityLevelMembersRequest<'a> {
     }
 }
 
+await_request!(AddSecurityLevelMembersRequest, ());
+
 /// **Experimental.** Removes an issue security level member from an issue security scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -1215,3 +1245,5 @@ impl<'a> RemoveMemberFromSecurityLevelRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveMemberFromSecurityLevelRequest, ());

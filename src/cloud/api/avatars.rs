@@ -302,6 +302,8 @@ impl<'a> GetAllSystemAvatarsRequest<'a> {
     }
 }
 
+await_request!(GetAllSystemAvatarsRequest, SystemAvatars);
+
 /// Returns the system and custom avatars for a project, issue type or priority.
 ///
 /// This operation can be accessed anonymously.
@@ -352,6 +354,8 @@ impl<'a> GetAvatarsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvatarsRequest, Avatars);
 
 /// Loads a custom avatar for a project, issue type or priority.
 ///
@@ -481,6 +485,8 @@ impl<'a> StoreAvatarRequest<'a> {
     }
 }
 
+await_request!(StoreAvatarRequest, Avatar);
+
 /// Deletes an avatar from a project, issue type or priority.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -527,6 +533,8 @@ impl<'a> DeleteAvatarRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteAvatarRequest, ());
 
 /// Returns the default project, issue type or priority avatar image.
 ///
@@ -593,6 +601,8 @@ impl<'a> GetAvatarImageByTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvatarImageByTypeRequest, bytes::Bytes);
 
 /// Returns a project, issue type or priority avatar image by ID.
 ///
@@ -666,6 +676,8 @@ impl<'a> GetAvatarImageByIDRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvatarImageByIDRequest, bytes::Bytes);
 
 /// Returns the avatar image for a project, issue type or priority.
 ///
@@ -743,3 +755,5 @@ impl<'a> GetAvatarImageByOwnerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAvatarImageByOwnerRequest, bytes::Bytes);

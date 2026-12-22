@@ -21,7 +21,11 @@ async fn creates_reads_and_deletes_an_issue() {
 
     assert_eq!(read.key.as_deref(), Some(created.key.as_str()));
 
+    let renamed = test_name("renamed");
+    let updated = cloud().issue_ref(&created.key).set_summary(&renamed).select(["summary"]).await;
     tracker.cleanup().await;
+    let updated = updated.expect("the edited issue reads back");
+    assert_eq!(updated.fields.as_ref().and_then(|fields| fields.summary.as_ref()), Some(&renamed));
 
     let after =
         await_refused("the issue to be gone once cleanup has run", || cloud().issues().get_issue(&created.key).send())

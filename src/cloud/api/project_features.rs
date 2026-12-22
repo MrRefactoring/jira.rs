@@ -61,6 +61,8 @@ impl<'a> GetFeaturesForProjectRequest<'a> {
     }
 }
 
+await_request!(GetFeaturesForProjectRequest, ContainerForProjectFeatures);
+
 /// Sets the state of a project feature.
 #[derive(Clone)]
 pub struct ToggleFeatureForProjectRequest<'a> {
@@ -116,3 +118,5 @@ impl<'a> ToggleFeatureForProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ToggleFeatureForProjectRequest, ContainerForProjectFeatures);

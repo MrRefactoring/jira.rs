@@ -170,6 +170,8 @@ impl<'a> GetIssuePickerResourceRequest<'a> {
     }
 }
 
+await_request!(GetIssuePickerResourceRequest, IssuePickerSuggestions);
+
 /// Searches for issues using JQL.
 /// Sorting
 /// the jql parameter is a full [JQL](http://confluence.atlassian.com/display/JIRA/Advanced+Searching)
@@ -317,6 +319,8 @@ impl<'a> SearchIssuesRequest<'a> {
     }
 }
 
+await_request!(SearchIssuesRequest, SearchResults);
+
 /// Performs a search using JQL.
 #[derive(Clone)]
 pub struct SearchIssuesPostRequest<'a> {
@@ -368,6 +372,8 @@ impl<'a> SearchIssuesPostRequest<'a> {
     }
 }
 
+await_request!(SearchIssuesPostRequest, SearchResults);
+
 /// Available since Jira Data Center 11.3.
 #[derive(Clone)]
 pub struct GetErrorRequest<'a> {
@@ -397,3 +403,5 @@ impl<'a> GetErrorRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetErrorRequest, Option<ResponseValue>);

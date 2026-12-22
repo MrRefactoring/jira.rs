@@ -126,6 +126,8 @@ impl<'a> CreatePriorityRequest<'a> {
     }
 }
 
+await_request!(CreatePriorityRequest, PriorityId);
+
 /// Sets default issue priority.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -166,6 +168,8 @@ impl<'a> IssuePrioritiesSetDefaultPriorityRequest<'a> {
     }
 }
 
+await_request!(IssuePrioritiesSetDefaultPriorityRequest, ());
+
 /// Changes the order of issue priorities.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -205,6 +209,8 @@ impl<'a> MovePrioritiesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MovePrioritiesRequest, ());
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of priorities. The list can contain all priorities or a subset determined by any combination of these criteria:
 ///
@@ -365,6 +371,8 @@ impl<'a> SearchPrioritiesRequest<'a> {
     }
 }
 
+await_request!(SearchPrioritiesRequest, Page<Priority>);
+
 /// Returns an issue priority. To fetch multiple priorities at once, use [Search priorities](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-priority/#api-rest-api-3-priority-search-get) instead.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -399,6 +407,8 @@ impl<'a> GetPriorityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPriorityRequest, Priority);
 
 /// Updates an issue priority.
 ///
@@ -451,6 +461,8 @@ impl<'a> UpdatePriorityRequest<'a> {
     }
 }
 
+await_request!(UpdatePriorityRequest, ());
+
 /// Deletes an issue priority.
 ///
 /// This operation is [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
@@ -487,3 +499,5 @@ impl<'a> DeletePriorityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeletePriorityRequest, TaskProgressObject);

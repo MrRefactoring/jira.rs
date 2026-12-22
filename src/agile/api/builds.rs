@@ -348,6 +348,8 @@ impl<'a> SubmitBuildsRequest<'a> {
     }
 }
 
+await_request!(SubmitBuildsRequest, SubmitBuilds);
+
 /// Bulk delete all builds data that match the given request.
 ///
 /// One or more query params must be supplied to specify Properties to delete by.
@@ -408,6 +410,8 @@ impl<'a> DeleteBuildsByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteBuildsByPropertyRequest, ());
+
 /// Retrieve the currently stored build data for the given `pipelineId` and `buildNumber` combination.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -447,6 +451,8 @@ impl<'a> GetBuildByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBuildByKeyRequest, GetBuildByKey);
 
 /// Delete the build data currently stored for the given `pipelineId` and `buildNumber` combination.
 ///
@@ -488,3 +494,5 @@ impl<'a> DeleteBuildByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteBuildByKeyRequest, ());

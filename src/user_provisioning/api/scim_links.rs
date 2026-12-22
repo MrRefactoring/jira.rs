@@ -88,6 +88,8 @@ impl<'a> GetScimLinksRequest<'a> {
     }
 }
 
+await_request!(GetScimLinksRequest, GetScimLinksForAaIdInAnOrgResponse);
+
 /// Get SCIM Links for an email address in an organization.
 #[derive(Clone)]
 pub struct GetScimLinksByEmailRequest<'a> {
@@ -135,6 +137,8 @@ impl<'a> GetScimLinksByEmailRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetScimLinksByEmailRequest, GetScimLinksForEmailResponse);
 
 /// Unlinks a SCIM user from their Atlassian account without deleting the user.
 #[derive(Clone)]
@@ -186,6 +190,8 @@ impl<'a> UnlinkScimUserRequest<'a> {
     }
 }
 
+await_request!(UnlinkScimUserRequest, ());
+
 /// Delete a user in our SCIM DB with a Atlassian Account ID (AAID). This will apply to all directories in your organization matching that AAID and only works for managed users.
 ///
 /// You will have to completely reprovision the user to their respective groups after deletion.
@@ -227,3 +233,5 @@ impl<'a> DeleteProvisioningRecordRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProvisioningRecordRequest, ());

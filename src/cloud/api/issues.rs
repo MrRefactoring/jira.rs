@@ -478,6 +478,8 @@ impl<'a> GetBulkChangelogsRequest<'a> {
     }
 }
 
+await_request!(GetBulkChangelogsRequest, BulkChangelogResponse);
+
 /// **Experimental.** Returns all issue events.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -508,6 +510,8 @@ impl<'a> GetEventsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEventsRequest, Vec<IssueEvent>);
 
 /// Creates an issue or, where the option to create subtasks is enabled in Jira, a subtask. A transition may be applied, to move the issue or subtask to a workflow step other than the default start step, and issue properties set.
 ///
@@ -598,6 +602,8 @@ impl<'a> CreateIssueRequest<'a> {
     }
 }
 
+await_request!(CreateIssueRequest, CreatedIssue);
+
 /// **Experimental.** Enables admins to archive up to 100,000 issues in a single request using JQL, returning the URL to check the status of the submitted request.
 ///
 /// You can use the [get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-get) and [cancel task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-tasks/#api-rest-api-3-task-taskid-cancel-post) APIs to manage the request.
@@ -653,6 +659,8 @@ impl<'a> ArchiveIssuesAsyncRequest<'a> {
     }
 }
 
+await_request!(ArchiveIssuesAsyncRequest, String);
+
 /// **Experimental.** Enables admins to archive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) archived in the process and the errors encountered, if any.
 ///
 /// **Note that:**
@@ -704,6 +712,8 @@ impl<'a> ArchiveIssuesRequest<'a> {
     }
 }
 
+await_request!(ArchiveIssuesRequest, IssueArchivalSyncResponse);
+
 /// Creates upto **50** issues and, where the option to create subtasks is enabled in Jira, subtasks. Transitions may be applied, to move the issues or subtasks to a workflow step other than the default start step, and issue properties set.
 ///
 /// The content of each issue or subtask is defined using `update` and `fields`. The fields that can be set in the issue or subtask are determined using the [ Get create issue metadata](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-createmeta-get). These are the same fields that appear on the issues' create screens. Note that the `description`, `environment`, and any `textarea` type custom fields (multi-line text fields) take Atlassian Document Format content. Single line custom fields (`textfield`) accept a string and don't handle Atlassian Document Format content.
@@ -750,6 +760,8 @@ impl<'a> CreateIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssuesRequest, CreatedIssues);
 
 /// Returns the details for a set of requested issues.
 ///
@@ -808,6 +820,8 @@ impl<'a> BulkFetchIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(BulkFetchIssuesRequest, BulkIssueResults);
 
 /// Returns a page of issue type metadata for a specified project. Use the information to populate the requests in [ Create issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post) and [Create issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulk-post).
 ///
@@ -893,6 +907,8 @@ impl<'a> GetCreateIssueMetaIssueTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCreateIssueMetaIssueTypesRequest, PageOfCreateMetaIssueTypes);
 
 /// Returns a page of field metadata for a specified project and issuetype id. Use the information to populate the requests in [ Create issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-post) and [Create issues](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-bulk-post).
 ///
@@ -991,6 +1007,8 @@ impl<'a> GetCreateIssueMetaIssueTypeIdRequest<'a> {
     }
 }
 
+await_request!(GetCreateIssueMetaIssueTypeIdRequest, PageOfCreateMetaIssueTypeWithField);
+
 /// **Experimental.** Returns all issues whose ADF (rich text) field data breaches the universal ADF size limit.
 ///
 /// Unlike the issue limit report, which reports issues breaching per-issue entity *count* limits, this endpoint reports issues whose ADF field *byte size* exceeds that limit. The reported ADF field types are `comment_adf`, `worklog_adf`, `customfield_adf`, `description_adf` and `environment_adf`. The reported value for each issue is the number of breaching entities for that field (always 1 for the single-value description and environment fields).
@@ -1060,6 +1078,8 @@ impl<'a> GetIssueAdfLimitReportRequest<'a> {
     }
 }
 
+await_request!(GetIssueAdfLimitReportRequest, IssueLimitReportResponse);
+
 /// **Experimental.** Returns all issues breaching and approaching per-issue limits.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -1109,6 +1129,8 @@ impl<'a> GetIssueLimitReportRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssueLimitReportRequest, IssueLimitReportResponse);
 
 /// **Experimental.** Enables admins to unarchive up to 1000 issues in a single request using issue ID/key, returning details of the issue(s) unarchived in the process and the errors encountered, if any.
 ///
@@ -1160,6 +1182,8 @@ impl<'a> UnarchiveIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnarchiveIssuesRequest, IssueArchivalSyncResponse);
 
 /// Returns the details for an issue.
 ///
@@ -1326,6 +1350,8 @@ impl<'a> GetIssueRequest<'a> {
     }
 }
 
+await_request!(GetIssueRequest, Issue);
+
 /// Edits an issue. Issue properties may be updated as part of the edit. Please note that issue transition is not supported and is ignored here. To transition an issue, please use [Transition issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueIdOrKey-transitions-post).
 ///
 /// The edits to the issue's fields are defined using `update` and `fields`. The fields that can be edited are determined using [ Get edit issue metadata](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueIdOrKey-editmeta-get).
@@ -1475,6 +1501,8 @@ impl<'a> EditIssueRequest<'a> {
     }
 }
 
+await_request!(EditIssueRequest, ());
+
 /// Deletes an issue.
 ///
 /// An issue cannot be deleted if it has one or more subtasks. To delete an issue with subtasks, set `deleteSubtasks`. This causes the issue's subtasks to be deleted with the issue.
@@ -1530,6 +1558,8 @@ impl<'a> DeleteIssueRequest<'a> {
     }
 }
 
+await_request!(DeleteIssueRequest, ());
+
 /// Assigns an issue to a user. Use this operation when the calling user does not have the *Edit Issues* permission but has the *Assign issue* permission for the project that the issue is in.
 ///
 /// If `name` or `accountId` is set to:
@@ -1581,6 +1611,8 @@ impl<'a> AssignIssueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssignIssueRequest, ());
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of all changelogs for an issue sorted by date, starting from the oldest.
 ///
@@ -1667,6 +1699,8 @@ impl<'a> GetChangeLogsRequest<'a> {
     }
 }
 
+await_request!(GetChangeLogsRequest, Page<Changelog>);
+
 /// Returns changelogs for an issue specified by a list of changelog IDs.
 ///
 /// This operation can be accessed anonymously.
@@ -1718,6 +1752,8 @@ impl<'a> GetChangeLogsByIdsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetChangeLogsByIdsRequest, PageOfChangelogs);
 
 /// Returns the edit screen fields for an issue that are visible to and editable by the user. Use the information to populate the requests in [Edit issue](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueIdOrKey-put).
 ///
@@ -1813,6 +1849,8 @@ impl<'a> GetEditIssueMetaRequest<'a> {
     }
 }
 
+await_request!(GetEditIssueMetaRequest, IssueUpdateMetadata);
+
 /// Creates an email notification for an issue and adds it to the mail queue.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -1858,6 +1896,8 @@ impl<'a> NotifyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(NotifyRequest, ());
 
 /// Returns either all transitions or a transition that can be performed by the user on an issue, based on the issue's status.
 ///
@@ -1983,6 +2023,8 @@ impl<'a> GetTransitionsRequest<'a> {
     }
 }
 
+await_request!(GetTransitionsRequest, Transitions);
+
 /// Performs an issue transition and, if the transition has a screen, updates the fields from the transition screen.
 ///
 /// sortByCategory To update the fields on the transition screen, specify the fields in the `fields` or `update` parameters in the request body. Get details about the fields using [ Get transitions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issues/#api-rest-api-3-issue-issueIdOrKey-transitions-get) with the `transitions.fields` expand.
@@ -2071,6 +2113,8 @@ impl<'a> DoTransitionRequest<'a> {
     }
 }
 
+await_request!(DoTransitionRequest, ());
+
 /// **Experimental.** Enables admins to retrieve details of all archived issues. Upon a successful request, the admin who submitted it will receive an email with a link to download a CSV file with the issue details.
 ///
 /// Note that this API only exports the values of system fields and archival-specific fields (`ArchivedBy` and `ArchivedDate`). Custom fields aren't supported.
@@ -2118,3 +2162,5 @@ impl<'a> ExportArchivedIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ExportArchivedIssuesRequest, ExportArchivedIssuesTaskProgressResponse);

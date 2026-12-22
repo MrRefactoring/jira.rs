@@ -121,6 +121,8 @@ impl<'a> CreateResolutionRequest<'a> {
     }
 }
 
+await_request!(CreateResolutionRequest, ResolutionId);
+
 /// **Experimental.** Sets default issue resolution.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -161,6 +163,8 @@ impl<'a> IssueResolutionsSetDefaultResolutionRequest<'a> {
     }
 }
 
+await_request!(IssueResolutionsSetDefaultResolutionRequest, ());
+
 /// **Experimental.** Changes the order of issue resolutions.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -200,6 +204,8 @@ impl<'a> MoveResolutionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveResolutionsRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of resolutions. The list can contain all resolutions or a subset determined by any combination of these criteria:
 ///
@@ -307,6 +313,8 @@ impl<'a> SearchResolutionsRequest<'a> {
     }
 }
 
+await_request!(SearchResolutionsRequest, Page<ResolutionJson>);
+
 /// Returns an issue resolution value.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -341,6 +349,8 @@ impl<'a> GetResolutionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetResolutionRequest, Resolution);
 
 /// **Experimental.** Updates an issue resolution.
 ///
@@ -389,6 +399,8 @@ impl<'a> UpdateResolutionRequest<'a> {
     }
 }
 
+await_request!(UpdateResolutionRequest, ());
+
 /// **Experimental.** Deletes an issue resolution.
 ///
 /// This operation is [asynchronous](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#async). Follow the `location` link in the response to determine the status of the task and use [Get task](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-task/#api-rest-api-3-task-taskId-get) to obtain subsequent updates.
@@ -428,3 +440,5 @@ impl<'a> DeleteResolutionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteResolutionRequest, TaskProgressObject);

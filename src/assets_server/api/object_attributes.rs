@@ -77,3 +77,5 @@ impl<'a> CreateObjectAttributeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateObjectAttributeRequest, ObjectAttribute);

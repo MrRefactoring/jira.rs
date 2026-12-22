@@ -57,6 +57,8 @@ impl<'a> GetPrioritiesRequest<'a> {
     }
 }
 
+await_request!(GetPrioritiesRequest, Vec<Priority>);
+
 /// Returns a page with list of issue priorities whose names (or their translations) match query
 #[derive(Clone)]
 pub struct GetPrioritiesPaginatedRequest<'a> {
@@ -158,6 +160,8 @@ impl<'a> GetPrioritiesPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetPrioritiesPaginatedRequest, Page<Priority>);
+
 /// Returns an issue priority
 #[derive(Clone)]
 pub struct GetPriorityRequest<'a> {
@@ -190,3 +194,5 @@ impl<'a> GetPriorityRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPriorityRequest, Priority);

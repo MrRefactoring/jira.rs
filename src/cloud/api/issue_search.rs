@@ -212,6 +212,8 @@ impl<'a> GetIssuePickerResourceRequest<'a> {
     }
 }
 
+await_request!(GetIssuePickerResourceRequest, IssuePickerSuggestions);
+
 /// Checks whether one or more issues would be returned by one or more JQL queries. Up to 10 JQL queries can be specified and up to 50 issue IDs included in the request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** None, however, issues are only matched against JQL queries where the user has:
@@ -253,6 +255,8 @@ impl<'a> MatchIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MatchIssuesRequest, IssueMatches);
 
 /// Provide an estimated count of the issues that match the [JQL](https://confluence.atlassian.com/x/egORLQ). Recent updates might not be immediately visible in the returned output. This endpoint requires JQL to be bounded.
 ///
@@ -300,6 +304,8 @@ impl<'a> CountIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CountIssuesRequest, JQLCountResults);
 
 /// Searches for issues using [JQL](https://confluence.atlassian.com/x/egORLQ). Recent updates might not be immediately visible in the returned search results. If you need [read-after-write](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/) consistency, you can utilize the `reconcileIssues` parameter to ensure stronger consistency assurances. This operation can be accessed anonymously.
 ///
@@ -541,6 +547,8 @@ impl<'a> SearchIssuesRequest<'a> {
     }
 }
 
+await_request!(SearchIssuesRequest, SearchAndReconcileResults);
+
 /// Searches for issues using [JQL](https://confluence.atlassian.com/x/egORLQ). Recent updates might not be immediately visible in the returned search results. If you need [read-after-write](https://developer.atlassian.com/cloud/jira/platform/search-and-reconcile/) consistency, you can utilize the `reconcileIssues` parameter to ensure stronger consistency assurances. This operation can be accessed anonymously.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Issues are included in the response where the user has:
@@ -605,3 +613,5 @@ impl<'a> SearchIssuesPostRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SearchIssuesPostRequest, SearchAndReconcileResults);

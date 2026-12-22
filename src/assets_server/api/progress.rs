@@ -63,3 +63,5 @@ impl<'a> GetProgressForCategoryAndResourceIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProgressForCategoryAndResourceIdRequest, ProgressOut);

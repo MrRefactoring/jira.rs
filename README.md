@@ -92,7 +92,7 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 Pass a string, a `jql!` expression or a query built with `fields` and `functions` to `.jql()`.
 Your editor can suggest operators for each built-in field. Both builders escape string values.
 
-[JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Migration from 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
+[JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md) · [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md) · [Migration from 0.5](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
@@ -210,6 +210,31 @@ async fn print_project_keys(jira: &CloudClient) -> jira::Result<()> {
     Ok(())
 }
 ```
+
+## Issue operations
+
+Await a generated request for one response. Use `.stream()` on a paginated request to read items as needed. The higher-level `search` collects matching issues up to the specified limit.
+
+```no_run
+use jira::cloud::CloudClient;
+use jira::jql::field;
+
+async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
+    let issues = jira.search(field("project").eq("EX"))
+        .select(["summary", "status"])
+        .limit(10)
+        .await?;
+    if let Some(key) = issues.first().and_then(|issue| issue.key.as_deref()) {
+        let issue = jira.issue_ref(key);
+        let update = issue.add_labels(&["review"]).select(["summary"]);
+        let updated = update.await?;
+        println!("{:?}", updated.key);
+    }
+    Ok(())
+}
+```
+
+[Read about custom fields, ordered writes and Cloud bulk tasks](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md).
 
 ## Cloud and Data Center
 

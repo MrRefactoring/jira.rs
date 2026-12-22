@@ -114,6 +114,8 @@ impl<'a> CreateGroupRequest<'a> {
     }
 }
 
+await_request!(CreateGroupRequest, Group);
+
 /// Deletes a group.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Site administration (that is, member of the *site-admin* strategic [group](https://confluence.atlassian.com/x/24xjL)).
@@ -196,6 +198,8 @@ impl<'a> RemoveGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveGroupRequest, ());
 
 /// **Experimental.** Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of groups.
 ///
@@ -333,6 +337,8 @@ impl<'a> BulkGetGroupsRequest<'a> {
     }
 }
 
+await_request!(BulkGetGroupsRequest, Page<GroupDetails>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of all users in a group.
 ///
 /// Note that users are ordered by username, however the username is not returned in the results due to privacy reasons.
@@ -462,6 +468,8 @@ impl<'a> GetUsersFromGroupRequest<'a> {
     }
 }
 
+await_request!(GetUsersFromGroupRequest, Page<UserDetails>);
+
 /// Adds a user to a group.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Site administration (that is, member of the *site-admin* [group](https://confluence.atlassian.com/x/24xjL)).
@@ -529,6 +537,8 @@ impl<'a> AddUserToGroupRequest<'a> {
     }
 }
 
+await_request!(AddUserToGroupRequest, Group);
+
 /// Removes a user from a group.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Site administration (that is, member of the *site-admin* [group](https://confluence.atlassian.com/x/24xjL)).
@@ -590,6 +600,8 @@ impl<'a> RemoveUserFromGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveUserFromGroupRequest, ());
 
 /// Returns a list of groups whose names contain a query string. A list of group names can be provided to exclude groups from the results.
 ///
@@ -696,3 +708,5 @@ impl<'a> FindGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindGroupsRequest, FoundGroups);

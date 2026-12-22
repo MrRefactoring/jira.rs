@@ -116,6 +116,8 @@ impl<'a> GetProjectIssueSecuritySchemeRequest<'a> {
     }
 }
 
+await_request!(GetProjectIssueSecuritySchemeRequest, SecurityScheme);
+
 /// Gets the [permission scheme](https://confluence.atlassian.com/x/yodKLg) associated with the project.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg) or *Administer projects* [project permission](https://confluence.atlassian.com/x/yodKLg).
@@ -179,6 +181,8 @@ impl<'a> GetAssignedPermissionSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAssignedPermissionSchemeRequest, PermissionScheme);
 
 /// Assigns a permission scheme with a project. See [Managing project permissions](https://confluence.atlassian.com/x/yodKLg) for more information about permission schemes.
 ///
@@ -252,6 +256,8 @@ impl<'a> AssignPermissionSchemeRequest<'a> {
     }
 }
 
+await_request!(AssignPermissionSchemeRequest, PermissionScheme);
+
 /// Returns all [issue security](https://confluence.atlassian.com/x/J4lKLg) levels for the project that the user has access to.
 ///
 /// This operation can be accessed anonymously.
@@ -288,3 +294,5 @@ impl<'a> GetSecurityLevelsForProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSecurityLevelsForProjectRequest, ProjectIssueSecurityLevels);

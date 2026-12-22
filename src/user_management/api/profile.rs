@@ -56,6 +56,8 @@ impl<'a> GetProfileRequest<'a> {
     }
 }
 
+await_request!(GetProfileRequest, GetProfile);
+
 /// Updates fields in a user account. The `profile.write` privilege details which fields you can change.
 #[derive(Clone)]
 pub struct UpdateProfileRequest<'a> {
@@ -152,3 +154,5 @@ impl<'a> UpdateProfileRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateProfileRequest, UpdateProfile);

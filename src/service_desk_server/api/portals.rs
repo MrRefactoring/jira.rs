@@ -61,6 +61,8 @@ impl<'a> GetPortalRequest<'a> {
     }
 }
 
+await_request!(GetPortalRequest, Portal);
+
 /// Get a portal for the project by key.
 #[derive(Clone)]
 pub struct GetPortalByProjectKeyRequest<'a> {
@@ -93,6 +95,8 @@ impl<'a> GetPortalByProjectKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPortalByProjectKeyRequest, Portal);
 
 /// Get all portals. Returns a maximum of 50 portals per page.
 #[derive(Clone)]
@@ -172,3 +176,5 @@ impl<'a> GetPortalsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetPortalsRequest, Page<Portal>);

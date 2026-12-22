@@ -284,6 +284,8 @@ impl<'a> FindBulkAssignableUsersRequest<'a> {
     }
 }
 
+await_request!(FindBulkAssignableUsersRequest, Vec<User>);
+
 /// Returns a list of users that can be assigned to an issue. Use this operation to find the list of users who can be assigned to:
 ///
 ///  *  a new issue, by providing the `projectKeyOrId`.
@@ -510,6 +512,8 @@ impl<'a> FindAssignableUsersRequest<'a> {
     }
 }
 
+await_request!(FindAssignableUsersRequest, Vec<User>);
+
 /// Returns a list of users who fulfill these criteria:
 ///
 ///  *  their user attributes match a search string.
@@ -663,6 +667,8 @@ impl<'a> FindUsersWithAllPermissionsRequest<'a> {
     }
 }
 
+await_request!(FindUsersWithAllPermissionsRequest, Vec<User>);
+
 /// Returns a list of users whose attributes match the query term. The returned object includes the `html` field where the matched query term is highlighted with the HTML strong tag. A list of account IDs can be provided to exclude users from the results.
 ///
 /// This operation takes the users in the range defined by `maxResults`, up to the thousandth user, and then returns only the users from that range that match the query term. This means the operation usually returns fewer users than specified in `maxResults`. To get all the users who match the query term, use [Get all users](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-users/#api-rest-api-3-users-search-get) and filter the records in your code.
@@ -774,6 +780,8 @@ impl<'a> FindUsersForPickerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUsersForPickerRequest, FoundUsers);
 
 /// Returns a list of active users that match the search string and property.
 ///
@@ -915,6 +923,8 @@ impl<'a> FindUsersRequest<'a> {
     }
 }
 
+await_request!(FindUsersRequest, Vec<User>);
+
 /// Finds users with a structured query and returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of user details.
 ///
 /// This operation takes the users in the range defined by `startAt` and `maxResults`, up to the thousandth user, and then returns only the users from that range that match the structured query. This means the operation usually returns fewer users than specified in `maxResults`. To get all the users who match the structured query, use [Get all users](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-users/#api-rest-api-3-users-search-get) and filter the records in your code.
@@ -1012,6 +1022,8 @@ impl<'a> FindUsersByQueryRequest<'a> {
     }
 }
 
+await_request!(FindUsersByQueryRequest, Page<User>);
+
 /// Finds users with a structured query and returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of user keys.
 ///
 /// This operation takes the users in the range defined by `startAt` and `maxResults`, up to the thousandth user, and then returns only the users from that range that match the structured query. This means the operation usually returns fewer users than specified in `maxResults`. To get all the users who match the structured query, use [Get all users](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-users/#api-rest-api-3-users-search-get) and filter the records in your code.
@@ -1108,6 +1120,8 @@ impl<'a> FindUserKeysByQueryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUserKeysByQueryRequest, Page<UserKey>);
 
 /// Returns a list of users who fulfill these criteria:
 ///
@@ -1257,3 +1271,5 @@ impl<'a> FindUsersWithBrowsePermissionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUsersWithBrowsePermissionRequest, Vec<User>);

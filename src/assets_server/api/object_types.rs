@@ -91,6 +91,8 @@ impl<'a> ChangeOrderObjectTypeRequest<'a> {
     }
 }
 
+await_request!(ChangeOrderObjectTypeRequest, ObjectType);
+
 /// Create a new object type.
 #[derive(Clone)]
 pub struct CreateObjectTypeRequest<'a> {
@@ -136,6 +138,8 @@ impl<'a> CreateObjectTypeRequest<'a> {
     }
 }
 
+await_request!(CreateObjectTypeRequest, ObjectType);
+
 /// Get a single object type.
 #[derive(Clone)]
 pub struct LoadObjectTypeRequest<'a> {
@@ -168,6 +172,8 @@ impl<'a> LoadObjectTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(LoadObjectTypeRequest, ObjectType);
 
 /// Update an existing object type.
 #[derive(Clone)]
@@ -212,6 +218,8 @@ impl<'a> UpdateObjectTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateObjectTypeRequest, ObjectType);
+
 /// Delete an object type.
 #[derive(Clone)]
 pub struct DeleteObjectTypeRequest<'a> {
@@ -244,6 +252,8 @@ impl<'a> DeleteObjectTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteObjectTypeRequest, ObjectType);
 
 /// Find all object type attributes for this object type.
 #[derive(Clone)]
@@ -378,3 +388,5 @@ impl<'a> FindObjectTypeAttributesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectTypeAttributesRequest, Vec<ObjectTypeAttribute>);

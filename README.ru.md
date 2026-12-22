@@ -92,7 +92,7 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 Передайте в `.jql()` строку, результат макроса `jql!` или запрос, собранный через `fields` и `functions`.
 Для стандартных полей IDE подсказывает доступные операции. Значения строк экранируются.
 
-[Примеры JQL](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Поля и функции](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Переход с 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
+[Примеры JQL](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md) · [Поля и функции](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md) · [Переход с 0.5](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
@@ -210,6 +210,31 @@ async fn print_project_keys(jira: &CloudClient) -> jira::Result<()> {
     Ok(())
 }
 ```
+
+## Работа с задачами
+
+Вызов `.await` у сгенерированного запроса возвращает один ответ. Метод `.stream()` читает элементы постранично по мере необходимости. Метод `search` собирает задачи до заданного лимита.
+
+```no_run
+use jira::cloud::CloudClient;
+use jira::jql::field;
+
+async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
+    let issues = jira.search(field("project").eq("EX"))
+        .select(["summary", "status"])
+        .limit(10)
+        .await?;
+    if let Some(key) = issues.first().and_then(|issue| issue.key.as_deref()) {
+        let issue = jira.issue_ref(key);
+        let update = issue.add_labels(&["review"]).select(["summary"]);
+        let updated = update.await?;
+        println!("{:?}", updated.key);
+    }
+    Ok(())
+}
+```
+
+[Как работать с пользовательскими полями, последовательными изменениями и массовыми операциями Cloud](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md).
 
 ## Cloud и Data Center
 

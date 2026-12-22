@@ -172,6 +172,8 @@ impl<'a> GetNotificationSchemesRequest<'a> {
     }
 }
 
+await_request!(GetNotificationSchemesRequest, PageOfNotificationSchemes);
+
 /// Returns a full representation of the notification scheme for the given id. This resource will return a
 /// notification scheme containing a list of events and recipient configured to receive notifications for these events. Consumer
 /// should allow events without recipients to appear in response. User accessing
@@ -246,3 +248,5 @@ impl<'a> GetNotificationSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetNotificationSchemeRequest, NotificationScheme);

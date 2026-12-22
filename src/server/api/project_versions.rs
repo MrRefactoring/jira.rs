@@ -258,6 +258,8 @@ impl<'a> GetProjectVersionsPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetProjectVersionsPaginatedRequest, PageOfVersions);
+
 /// Contains a full representation of a the specified project's versions.
 #[derive(Clone)]
 pub struct GetProjectVersionsRequest<'a> {
@@ -303,6 +305,8 @@ impl<'a> GetProjectVersionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectVersionsRequest, Vec<Version>);
 
 /// **Experimental.** Retrieve paginated collection of versions matching given query optionally filtered by given project IDs.
 #[derive(Clone)]
@@ -404,6 +408,8 @@ impl<'a> GetPaginatedVersionsRequest<'a> {
     }
 }
 
+await_request!(GetPaginatedVersionsRequest, Page<Version>);
+
 /// Creates a version.
 #[derive(Clone)]
 pub struct CreateVersionRequest<'a> {
@@ -440,6 +446,8 @@ impl<'a> CreateVersionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateVersionRequest, Version);
 
 /// Returns the remote version links for a given global ID.
 #[derive(Clone)]
@@ -483,6 +491,8 @@ impl<'a> GetRemoteVersionLinksRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteVersionLinksRequest, RemoteEntityLinksJson);
 
 /// Returns a version.
 #[derive(Clone)]
@@ -530,6 +540,8 @@ impl<'a> GetVersionRequest<'a> {
     }
 }
 
+await_request!(GetVersionRequest, Version);
+
 /// Updates a version.
 #[derive(Clone)]
 pub struct UpdateVersionRequest<'a> {
@@ -565,6 +577,8 @@ impl<'a> UpdateVersionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateVersionRequest, ());
 
 /// Merge versions
 #[derive(Clone)]
@@ -603,6 +617,8 @@ impl<'a> MergeVersionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MergeVersionsRequest, ());
 
 /// Modify a version's sequence within a project.
 /// The move version bean has 2 alternative field value pairs:
@@ -648,6 +664,8 @@ impl<'a> MoveVersionRequest<'a> {
     }
 }
 
+await_request!(MoveVersionRequest, Version);
+
 /// Returns a bean containing the number of fixed in and affected issues for the given version.
 #[derive(Clone)]
 pub struct GetVersionRelatedIssuesRequest<'a> {
@@ -680,6 +698,8 @@ impl<'a> GetVersionRelatedIssuesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetVersionRelatedIssuesRequest, VersionIssueCounts);
 
 /// Delete a project version, removed values will be replaced with ones specified by the parameters.
 #[derive(Clone)]
@@ -726,6 +746,8 @@ impl<'a> DeleteAndReplaceVersionRequest<'a> {
     }
 }
 
+await_request!(DeleteAndReplaceVersionRequest, ());
+
 /// Returns the number of unresolved issues for the given version
 #[derive(Clone)]
 pub struct GetVersionUnresolvedIssuesRequest<'a> {
@@ -759,6 +781,8 @@ impl<'a> GetVersionUnresolvedIssuesRequest<'a> {
     }
 }
 
+await_request!(GetVersionUnresolvedIssuesRequest, VersionUnresolvedIssuesCount);
+
 /// Returns the remote version links associated with the given version ID.
 #[derive(Clone)]
 pub struct GetRemoteVersionLinksByVersionIdRequest<'a> {
@@ -791,6 +815,8 @@ impl<'a> GetRemoteVersionLinksByVersionIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteVersionLinksByVersionIdRequest, RemoteEntityLinksJson);
 
 /// Create a remote version link via POST. The link's global ID will be taken from the JSON payload if provided; otherwise, it will be generated.
 #[derive(Clone)]
@@ -837,6 +863,8 @@ impl<'a> CreateOrUpdateRemoteVersionLinkRequest<'a> {
     }
 }
 
+await_request!(CreateOrUpdateRemoteVersionLinkRequest, ());
+
 /// Delete all remote version links for a given version ID.
 #[derive(Clone)]
 pub struct DeleteRemoteVersionLinksByVersionIdRequest<'a> {
@@ -869,6 +897,8 @@ impl<'a> DeleteRemoteVersionLinksByVersionIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteVersionLinksByVersionIdRequest, ());
 
 /// Returns the remote version link associated with the given version ID and global ID.
 #[derive(Clone)]
@@ -907,6 +937,8 @@ impl<'a> GetRemoteVersionLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteVersionLinkRequest, RemoteEntityLinkJson);
 
 /// Create a remote version link via POST using the provided global ID.
 #[derive(Clone)]
@@ -959,6 +991,8 @@ impl<'a> CreateOrUpdateRemoteVersionLinkByGlobalIdRequest<'a> {
     }
 }
 
+await_request!(CreateOrUpdateRemoteVersionLinkByGlobalIdRequest, ());
+
 /// Delete a specific remote version link with the given version ID and global ID.
 #[derive(Clone)]
 pub struct DeleteRemoteVersionLinkRequest<'a> {
@@ -996,3 +1030,5 @@ impl<'a> DeleteRemoteVersionLinkRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteVersionLinkRequest, ());

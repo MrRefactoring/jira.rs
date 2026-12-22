@@ -286,6 +286,8 @@ impl<'a> SearchDirectoryGroupsRequest<'a> {
     }
 }
 
+await_request!(SearchDirectoryGroupsRequest, MultiDirectoryGroupSearchPage);
+
 /// Returns a page of role assignments for a group that match the supplied parameters.
 ///
 /// #### Scopes
@@ -456,6 +458,8 @@ impl<'a> GetGroupRoleAssignmentsRequest<'a> {
     }
 }
 
+await_request!(GetGroupRoleAssignmentsRequest, MultiDirectoryGroupRoleAssignmentPage);
+
 /// Assign a role to a group to assign all members the same role.
 #[derive(Clone)]
 pub struct GrantGroupAccessRequest<'a> {
@@ -520,6 +524,8 @@ impl<'a> GrantGroupAccessRequest<'a> {
     }
 }
 
+await_request!(GrantGroupAccessRequest, ());
+
 /// Revoke a role from a group to remove access to an app from all members. A member can still access the app if they’re in another group that grants access to the same app.
 #[derive(Clone)]
 pub struct RevokeGroupAccessRequest<'a> {
@@ -583,6 +589,8 @@ impl<'a> RevokeGroupAccessRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RevokeGroupAccessRequest, ());
 
 /// Add a user to a group. This gives the user the same app access and permissions as the group. The user must be in the same directory as the group.
 ///
@@ -649,6 +657,8 @@ impl<'a> AddUserToGroupRequest<'a> {
     }
 }
 
+await_request!(AddUserToGroupRequest, ());
+
 /// Remove a user from a group. This removes any app access and permissions granted by this group, but the user may still be in other groups that grant the same app access and permissions.
 ///
 /// **Note:** Removing a user from the org-admins group through this API will no longer revoke organization admin access. To revoke the organization admin role, use the [Remove organization-level role endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-users/#api-v1-orgs-orgid-users-userid-role-assignments-revoke-post) instead. This applies to all organizations. For more information, see this [community post](https://community.atlassian.com/forums/discussion/3287720/coming-soon-use-direct-assignment-for-organization-admin-access).
@@ -705,6 +715,8 @@ impl<'a> RemoveUserFromGroupRequest<'a> {
     }
 }
 
+await_request!(RemoveUserFromGroupRequest, ());
+
 /// Returns the details of a group.
 #[derive(Clone)]
 pub struct GetGroupRequest<'a> {
@@ -749,6 +761,8 @@ impl<'a> GetGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetGroupRequest, MultiDirectoryGroupDetails);
 
 /// Update the name or description of a group in a directory. Only the fields you include in the request are changed. Leave a field out of the request to keep its current value.
 ///
@@ -839,6 +853,8 @@ impl<'a> UpdateGroupRequest<'a> {
     }
 }
 
+await_request!(UpdateGroupRequest, ());
+
 /// Delete a group from a directory if you don’t need this group anymore. This removes any app access and permissions granted by this group from all members. A member can still access an app if they’re in another group that grants access to the same app.
 #[derive(Clone)]
 pub struct DeleteGroupRequest<'a> {
@@ -883,6 +899,8 @@ impl<'a> DeleteGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteGroupRequest, ());
 
 /// Returns the count of groups in an organization that match the supplied parameters.
 #[derive(Clone)]
@@ -1035,6 +1053,8 @@ impl<'a> GetGroupsCountRequest<'a> {
     }
 }
 
+await_request!(GetGroupsCountRequest, GetGroupsCount);
+
 /// Returns group stats for the organization.
 #[derive(Clone)]
 pub struct GetGroupsStatsRequest<'a> {
@@ -1072,6 +1092,8 @@ impl<'a> GetGroupsStatsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetGroupsStatsRequest, MultiDirectoryGroupStats);
 
 /// **This API is deprecated and will no longer work after June 30, 2027.** Use the [Search for groups in an organization endpoint](https://developer.atlassian.com/cloud/admin/organization/rest/api-group-groups/#api-v2-orgs-orgid-directories-directoryid-groups-search-post) instead.
 ///
@@ -1307,6 +1329,8 @@ impl<'a> GetGroupsRequest<'a> {
     }
 }
 
+await_request!(GetGroupsRequest, MultiDirectoryGroupPage);
+
 /// Create a group in a directory to manage app access and permissions for multiple users together.
 #[derive(Clone)]
 pub struct CreateGroupRequest<'a> {
@@ -1369,3 +1393,5 @@ impl<'a> CreateGroupRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateGroupRequest, ());

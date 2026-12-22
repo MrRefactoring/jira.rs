@@ -184,6 +184,8 @@ impl<'a> CreateWorkflowSchemeDraftFromParentRequest<'a> {
     }
 }
 
+await_request!(CreateWorkflowSchemeDraftFromParentRequest, WorkflowScheme);
+
 /// Returns the draft workflow scheme for an active workflow scheme. Draft workflow schemes allow changes to be made to the active workflow schemes: When an active workflow scheme is updated, a draft copy is created. The draft is modified, then the changes in the draft are copied back to the active workflow scheme. See [Configuring workflow schemes](https://confluence.atlassian.com/x/tohKLg) for more information.
 /// Note that:
 ///
@@ -223,6 +225,8 @@ impl<'a> GetWorkflowSchemeDraftRequest<'a> {
     }
 }
 
+await_request!(GetWorkflowSchemeDraftRequest, WorkflowScheme);
+
 /// Updates a draft workflow scheme. If a draft workflow scheme does not exist for the active workflow scheme, then a draft is created. Note that an active workflow scheme can only have one draft workflow scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -261,6 +265,8 @@ impl<'a> UpdateWorkflowSchemeDraftRequest<'a> {
     }
 }
 
+await_request!(UpdateWorkflowSchemeDraftRequest, WorkflowScheme);
+
 /// Deletes a draft workflow scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -296,6 +302,8 @@ impl<'a> DeleteWorkflowSchemeDraftRequest<'a> {
     }
 }
 
+await_request!(DeleteWorkflowSchemeDraftRequest, ());
+
 /// Returns the default workflow for a workflow scheme's draft. The default workflow is the workflow that is assigned any issue types that have not been mapped to any other workflow. The default workflow has *All Unassigned Issue Types* listed in its issue types for the workflow scheme in Jira.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -330,6 +338,8 @@ impl<'a> GetDraftDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDraftDefaultWorkflowRequest, DefaultWorkflow);
 
 /// Sets the default workflow for a workflow scheme's draft.
 ///
@@ -374,6 +384,8 @@ impl<'a> UpdateDraftDefaultWorkflowRequest<'a> {
     }
 }
 
+await_request!(UpdateDraftDefaultWorkflowRequest, WorkflowScheme);
+
 /// Resets the default workflow for a workflow scheme's draft. That is, the default workflow is set to Jira's system workflow (the *jira* workflow).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -408,6 +420,8 @@ impl<'a> DeleteDraftDefaultWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDraftDefaultWorkflowRequest, WorkflowScheme);
 
 /// Returns the issue type-workflow mapping for an issue type in a workflow scheme's draft.
 ///
@@ -448,6 +462,8 @@ impl<'a> GetWorkflowSchemeDraftIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetWorkflowSchemeDraftIssueTypeRequest, IssueTypeWorkflowMapping);
 
 /// Sets the workflow for an issue type in a workflow scheme's draft.
 ///
@@ -497,6 +513,8 @@ impl<'a> SetWorkflowSchemeDraftIssueTypeRequest<'a> {
     }
 }
 
+await_request!(SetWorkflowSchemeDraftIssueTypeRequest, WorkflowScheme);
+
 /// Deletes the issue type-workflow mapping for an issue type in a workflow scheme's draft.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -536,6 +554,8 @@ impl<'a> DeleteWorkflowSchemeDraftIssueTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteWorkflowSchemeDraftIssueTypeRequest, WorkflowScheme);
 
 /// Publishes a draft workflow scheme.
 ///
@@ -601,6 +621,8 @@ impl<'a> PublishDraftWorkflowSchemeRequest<'a> {
     }
 }
 
+await_request!(PublishDraftWorkflowSchemeRequest, Option<TaskProgressObject>);
+
 /// Returns the workflow-issue type mappings for a workflow scheme's draft.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -648,6 +670,8 @@ impl<'a> GetDraftWorkflowRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDraftWorkflowRequest, IssueTypesWorkflowMapping);
 
 /// Sets the issue types for a workflow in a workflow scheme's draft. The workflow can also be set as the default workflow for the draft workflow scheme. Unmapped issues types are mapped to the default workflow.
 ///
@@ -700,6 +724,8 @@ impl<'a> UpdateDraftWorkflowMappingRequest<'a> {
     }
 }
 
+await_request!(UpdateDraftWorkflowMappingRequest, WorkflowScheme);
+
 /// Deletes the workflow-issue type mapping for a workflow in a workflow scheme's draft.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -737,3 +763,5 @@ impl<'a> DeleteDraftWorkflowMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteDraftWorkflowMappingRequest, ());

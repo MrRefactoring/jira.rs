@@ -244,6 +244,8 @@ impl<'a> GetRequestCommentsRequest<'a> {
     }
 }
 
+await_request!(GetRequestCommentsRequest, Page<Comment>);
+
 /// Add a public or internal comment on an existing customer request. The currently logged-in user will be the author of the comment. The comment visibility is set by the `public` field.
 ///
 /// **Permissions:**
@@ -296,6 +298,8 @@ impl<'a> CreateRequestCommentRequest<'a> {
     }
 }
 
+await_request!(CreateRequestCommentRequest, Comment);
+
 /// Returns a specific comment of a specific customer request based on the provided comment ID.
 ///
 /// **Permissions:**
@@ -337,6 +341,8 @@ impl<'a> GetRequestCommentByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestCommentByIdRequest, Comment);
 
 /// Returns all customer requests for the user that is executing the query. That is, the customer requests where the user is the creator of the customer request or has participated in the customer request.
 ///
@@ -522,6 +528,8 @@ impl<'a> GetMyCustomerRequestsRequest<'a> {
     }
 }
 
+await_request!(GetMyCustomerRequestsRequest, Page<CustomerRequest>);
+
 /// Creates a customer request in a service project. The service project and request type are required. The fields that are mandatory for the request type are also required. If you need the list of the fields required for the request type, you can get it via this resource: [servicedesk/{serviceDeskId}/requesttype/{requestTypeId}/field](#servicedeskapi-servicedesk-{serviceDeskId}-requesttype-{requestTypeId}-field-get)
 ///
 /// **Notes**:
@@ -573,6 +581,8 @@ impl<'a> CreateCustomerRequestRequest<'a> {
     }
 }
 
+await_request!(CreateCustomerRequestRequest, CustomerRequest);
+
 /// Returns the customer request for a given request Id/key.
 #[derive(Clone)]
 pub struct GetCustomerRequestByIdOrKeyRequest<'a> {
@@ -623,6 +633,8 @@ impl<'a> GetCustomerRequestByIdOrKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCustomerRequestByIdOrKeyRequest, CustomerRequest);
 
 /// Returns all users participating in a customer request, for a given request Id/key.
 #[derive(Clone)]
@@ -708,6 +720,8 @@ impl<'a> GetRequestParticipantsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestParticipantsRequest, Page<User>);
 
 /// Adds users as participants to an existing customer request.
 ///
@@ -821,6 +835,8 @@ impl<'a> AddRequestParticipantsRequest<'a> {
     }
 }
 
+await_request!(AddRequestParticipantsRequest, Page<User>);
+
 /// Removes participants from an existing customer request.
 ///
 /// **Permissions:**
@@ -931,6 +947,8 @@ impl<'a> RemoveRequestParticipantsRequest<'a> {
     }
 }
 
+await_request!(RemoveRequestParticipantsRequest, Page<User>);
+
 /// Returns the SLA information for a customer request for a given request Id/key.A request can have zero or more SLA values. Each SLA value can have zero or more "completed cycles" and zero or 1 "ongoing cycles".Each cycle has information on when it started and stopped, and whether it breached the SLA goal.
 ///
 /// **Permissions:**
@@ -1017,6 +1035,8 @@ impl<'a> GetSlaInformationRequest<'a> {
     }
 }
 
+await_request!(GetSlaInformationRequest, Page<SlaInformation>);
+
 /// Returns the SLA information for a customer request for a given request Id/key and SLA metric Id.A request can have zero or more SLA values. Each SLA value can have zero or more "completed cycles" and zero or 1 "ongoing cycles".Each cycle has information on when it started and stopped, and whether it breached the SLA goal.
 ///
 /// **Permissions:**
@@ -1062,6 +1082,8 @@ impl<'a> GetSlaInformationByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSlaInformationByIdRequest, SlaInformation);
 
 /// Returns the status transitions for a customer request for a given request Id/key. The status transitions are returned in chronological order.
 #[derive(Clone)]
@@ -1144,3 +1166,5 @@ impl<'a> GetCustomerRequestStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCustomerRequestStatusRequest, Page<CustomerRequestStatus>);

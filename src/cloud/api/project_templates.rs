@@ -128,6 +128,8 @@ impl<'a> CreateProjectWithCustomTemplateRequest<'a> {
     }
 }
 
+await_request!(CreateProjectWithCustomTemplateRequest, ());
+
 /// **Experimental.** Edit custom template
 ///
 /// This API endpoint allows you to edit an existing customised template.
@@ -171,6 +173,8 @@ impl<'a> ProjectTemplatesEditTemplateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ProjectTemplatesEditTemplateRequest, ());
 
 /// **Experimental.** Get custom template
 ///
@@ -234,6 +238,8 @@ impl<'a> LiveTemplateRequest<'a> {
     }
 }
 
+await_request!(LiveTemplateRequest, ProjectTemplateModel);
+
 /// **Experimental.** Remove custom template
 ///
 /// This API endpoint allows you to remove a specified customised template
@@ -272,6 +278,8 @@ impl<'a> RemoveTemplateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveTemplateRequest, ());
 
 /// **Experimental.** Save custom template
 ///
@@ -316,3 +324,5 @@ impl<'a> ProjectTemplatesSaveTemplateRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ProjectTemplatesSaveTemplateRequest, SaveTemplateResponse);

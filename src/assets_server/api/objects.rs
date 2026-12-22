@@ -257,6 +257,8 @@ impl<'a> GetArchivedObjectsRequest<'a> {
     }
 }
 
+await_request!(GetArchivedObjectsRequest, ArchivedObjectsPage);
+
 /// Archive the referenced object.
 #[derive(Clone)]
 pub struct ArchiveObjectRequest<'a> {
@@ -289,6 +291,8 @@ impl<'a> ArchiveObjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ArchiveObjectRequest, AssetObject);
 
 /// Bulk archive objects of an object type by filter.
 #[derive(Clone)]
@@ -350,6 +354,8 @@ impl<'a> ArchiveObjectsByFilterRequest<'a> {
     }
 }
 
+await_request!(ArchiveObjectsByFilterRequest, ProgressOut);
+
 /// Bulk archive objects across object schemas by object keys asynchronously.
 #[derive(Clone)]
 pub struct ArchiveObjectsByKeysRequest<'a> {
@@ -393,6 +399,8 @@ impl<'a> ArchiveObjectsByKeysRequest<'a> {
     }
 }
 
+await_request!(ArchiveObjectsByKeysRequest, ProgressOut);
+
 /// Restore the referenced object.
 #[derive(Clone)]
 pub struct RestoreObjectRequest<'a> {
@@ -425,6 +433,8 @@ impl<'a> RestoreObjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RestoreObjectRequest, AssetObject);
 
 /// Bulk restore objects by archive search filter.
 #[derive(Clone)]
@@ -530,6 +540,8 @@ impl<'a> RestoreObjectsByFilterRequest<'a> {
     }
 }
 
+await_request!(RestoreObjectsByFilterRequest, ProgressOut);
+
 /// Bulk restore objects by object ids.
 #[derive(Clone)]
 pub struct RestoreObjectsByIdsRequest<'a> {
@@ -571,6 +583,8 @@ impl<'a> RestoreObjectsByIdsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RestoreObjectsByIdsRequest, ProgressOut);
 
 /// Bulk restore objects across object schemas by object keys asynchronously.
 #[derive(Clone)]
@@ -614,6 +628,8 @@ impl<'a> RestoreObjectsByKeysRequest<'a> {
     }
 }
 
+await_request!(RestoreObjectsByKeysRequest, ProgressOut);
+
 /// Set the import source for all objects matching the given IQL criteria.
 #[derive(Clone)]
 pub struct BulkSetObjectImportSourceRequest<'a> {
@@ -656,6 +672,8 @@ impl<'a> BulkSetObjectImportSourceRequest<'a> {
     }
 }
 
+await_request!(BulkSetObjectImportSourceRequest, ());
+
 /// Get the current import source ID for an object.
 #[derive(Clone)]
 pub struct GetObjectImportSourceRequest<'a> {
@@ -688,6 +706,8 @@ impl<'a> GetObjectImportSourceRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetObjectImportSourceRequest, ());
 
 /// Clear the import source association for an object.
 #[derive(Clone)]
@@ -734,6 +754,8 @@ impl<'a> ClearObjectImportSourceRequest<'a> {
     }
 }
 
+await_request!(ClearObjectImportSourceRequest, ());
+
 /// Create a new object in Assets.
 #[derive(Clone)]
 pub struct CreateObjectRequest<'a> {
@@ -778,6 +800,8 @@ impl<'a> CreateObjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateObjectRequest, AssetObject);
 
 /// Get an object.
 #[derive(Clone)]
@@ -850,6 +874,8 @@ impl<'a> LoadObjectRequest<'a> {
     }
 }
 
+await_request!(LoadObjectRequest, AssetObject);
+
 /// Update an existing object in Assets.
 #[derive(Clone)]
 pub struct UpdateObjectRequest<'a> {
@@ -898,6 +924,8 @@ impl<'a> UpdateObjectRequest<'a> {
     }
 }
 
+await_request!(UpdateObjectRequest, AssetObject);
+
 /// Delete the referenced object.
 #[derive(Clone)]
 pub struct DeleteObjectRequest<'a> {
@@ -930,6 +958,8 @@ impl<'a> DeleteObjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteObjectRequest, AssetObject);
 
 /// Retrieve a list of objects based on an AQL query.
 #[derive(Clone)]
@@ -978,6 +1008,8 @@ impl<'a> FindObjectRequest<'a> {
     }
 }
 
+await_request!(FindObjectRequest, ObjectListResult);
+
 /// Get all attributes for the given object.
 #[derive(Clone)]
 pub struct FindObjectAttributesRequest<'a> {
@@ -1010,6 +1042,8 @@ impl<'a> FindObjectAttributesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectAttributesRequest, Vec<ObjectAttribute>);
 
 /// Retrieve the history entries for this object.
 #[derive(Clone)]
@@ -1082,6 +1116,8 @@ impl<'a> FindObjectHistoryRequest<'a> {
     }
 }
 
+await_request!(FindObjectHistoryRequest, Vec<ObjectHistory>);
+
 /// Find all inbound references for an object.
 #[derive(Clone)]
 pub struct FindObjectReferenceInfoRequest<'a> {
@@ -1114,3 +1150,5 @@ impl<'a> FindObjectReferenceInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindObjectReferenceInfoRequest, Vec<ReferenceTypeObjectInfo>);

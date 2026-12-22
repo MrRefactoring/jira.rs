@@ -76,6 +76,8 @@ impl<'a> GetPreferenceRequest<'a> {
     }
 }
 
+await_request!(GetPreferenceRequest, String);
+
 /// Sets preference of the currently logged in user. Preference key must be provided as input parameters (key). Value must be provided as post body. If key or value parameter is not provided - status code 404. If preference is set - status code 204.
 #[derive(Clone)]
 pub struct SetPreferenceRequest<'a> {
@@ -112,6 +114,8 @@ impl<'a> SetPreferenceRequest<'a> {
     }
 }
 
+await_request!(SetPreferenceRequest, ());
+
 /// Removes preference of the currently logged in user. Preference key must be provided as input parameters (key). If key parameter is not provided or wrong - status code 404. If preference is unset - status code 204.
 #[derive(Clone)]
 pub struct RemovePreferenceRequest<'a> {
@@ -145,6 +149,8 @@ impl<'a> RemovePreferenceRequest<'a> {
     }
 }
 
+await_request!(RemovePreferenceRequest, ());
+
 /// **Experimental.** Returns currently logged user. This resource cannot be accessed anonymously
 #[derive(Clone)]
 pub struct GetCurrentUserRequest<'a> {
@@ -173,6 +179,8 @@ impl<'a> GetCurrentUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCurrentUserRequest, User);
 
 /// **Experimental.** Modify currently logged user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed. Only email and display name can be change that way. Requires user password.
 #[derive(Clone)]
@@ -211,6 +219,8 @@ impl<'a> UpdateCurrentUserRequest<'a> {
     }
 }
 
+await_request!(UpdateCurrentUserRequest, UserWrite);
+
 /// **Experimental.** Modify caller password.
 #[derive(Clone)]
 pub struct ChangeMyPasswordRequest<'a> {
@@ -248,3 +258,5 @@ impl<'a> ChangeMyPasswordRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ChangeMyPasswordRequest, ());

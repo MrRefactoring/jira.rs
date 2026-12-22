@@ -109,6 +109,8 @@ impl<'a> UpdateIssueFieldsRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueFieldsRequest, ());
+
 /// Updates the values of multiple entity properties for an object, up to 50 updates per request. This operation is for use by Connect apps during app migration.
 #[derive(Clone)]
 pub struct UpdateEntityPropertiesValueRequest<'a> {
@@ -161,6 +163,8 @@ impl<'a> UpdateEntityPropertiesValueRequest<'a> {
     }
 }
 
+await_request!(UpdateEntityPropertiesValueRequest, ());
+
 /// Returns configurations for workflow transition rules migrated from server to cloud and owned by the calling Connect app.
 #[derive(Clone)]
 pub struct WorkflowRuleSearchRequest<'a> {
@@ -207,3 +211,5 @@ impl<'a> WorkflowRuleSearchRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(WorkflowRuleSearchRequest, WorkflowRulesSearchDetails);

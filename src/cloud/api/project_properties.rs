@@ -101,6 +101,8 @@ impl<'a> GetProjectPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetProjectPropertyKeysRequest, PropertyKeys);
+
 /// Returns the value of a [project property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties).
 ///
 /// This operation can be accessed anonymously.
@@ -146,6 +148,8 @@ impl<'a> GetProjectPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectPropertyRequest, EntityProperty);
 
 /// Sets the value of the [project property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties). You can use project properties to store custom data against the project.
 ///
@@ -199,6 +203,8 @@ impl<'a> SetProjectPropertyRequest<'a> {
     }
 }
 
+await_request!(SetProjectPropertyRequest, ());
+
 /// Deletes the [property](https://developer.atlassian.com/cloud/jira/platform/storing-data-without-a-database/#a-id-jira-entity-properties-a-jira-entity-properties) from a project.
 ///
 /// This operation can be accessed anonymously.
@@ -244,3 +250,5 @@ impl<'a> DeleteProjectPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectPropertyRequest, ());

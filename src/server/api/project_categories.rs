@@ -68,6 +68,8 @@ impl<'a> GetAllProjectCategoriesRequest<'a> {
     }
 }
 
+await_request!(GetAllProjectCategoriesRequest, Vec<ProjectCategory>);
+
 /// Create a project category.
 #[derive(Clone)]
 pub struct CreateProjectCategoryRequest<'a> {
@@ -106,6 +108,8 @@ impl<'a> CreateProjectCategoryRequest<'a> {
     }
 }
 
+await_request!(CreateProjectCategoryRequest, ProjectCategory);
+
 /// Returns a full representation of the project category that has the given id.
 #[derive(Clone)]
 pub struct GetProjectCategoryByIdRequest<'a> {
@@ -138,6 +142,8 @@ impl<'a> GetProjectCategoryByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectCategoryByIdRequest, ProjectCategory);
 
 /// Modify a project category.
 #[derive(Clone)]
@@ -175,6 +181,8 @@ impl<'a> UpdateProjectCategoryRequest<'a> {
     }
 }
 
+await_request!(UpdateProjectCategoryRequest, ProjectCategory);
+
 /// Delete a project category.
 #[derive(Clone)]
 pub struct RemoveProjectCategoryRequest<'a> {
@@ -207,3 +215,5 @@ impl<'a> RemoveProjectCategoryRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveProjectCategoryRequest, ());

@@ -303,6 +303,8 @@ impl<'a> SubmitRemoteLinksRequest<'a> {
     }
 }
 
+await_request!(SubmitRemoteLinksRequest, SubmitRemoteLinks);
+
 /// Bulk delete all Remote Links data that match the given request.
 ///
 /// One or more query params must be supplied to specify Properties to delete by.
@@ -368,6 +370,8 @@ impl<'a> DeleteRemoteLinksByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteRemoteLinksByPropertyRequest, ());
+
 /// Retrieve the currently stored Remote Link data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -402,6 +406,8 @@ impl<'a> GetRemoteLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRemoteLinkByIdRequest, GetRemoteLinkById);
 
 /// Delete the Remote Link data currently stored for the given ID.
 ///
@@ -438,3 +444,5 @@ impl<'a> DeleteRemoteLinkByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRemoteLinkByIdRequest, ());

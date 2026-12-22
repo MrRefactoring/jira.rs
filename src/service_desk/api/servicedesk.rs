@@ -388,6 +388,8 @@ impl<'a> GetServiceDesksRequest<'a> {
     }
 }
 
+await_request!(GetServiceDesksRequest, Page<ServiceDesk>);
+
 /// This method returns a service desk. Use this method to get service desk details whenever your application component is passed a service desk ID but needs to display other service desk details.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Permission to access the Service Desk. For example, being the Service Desk's Administrator or one of its Agents or Users.
@@ -422,6 +424,8 @@ impl<'a> GetServiceDeskByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetServiceDeskByIdRequest, ServiceDesk);
 
 /// This method adds one or more temporary attachments to a service desk, which can then be permanently attached to a customer request using [servicedeskapi/request/{issueIdOrKey}/attachment](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#api-request-issueIdOrKey-attachment-post).
 ///
@@ -479,6 +483,8 @@ impl<'a> AttachTemporaryFileRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AttachTemporaryFileRequest, AttachTemporaryFile);
 
 /// **Experimental.** This method returns a list of the customers on a service desk.
 ///
@@ -584,6 +590,8 @@ impl<'a> GetCustomersRequest<'a> {
     }
 }
 
+await_request!(GetCustomersRequest, Page<User>);
+
 /// Adds one or more customers to a service desk. If any of the passed customers are associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: Service desk administrator
@@ -633,6 +641,8 @@ impl<'a> AddCustomersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddCustomersRequest, ());
 
 /// **Experimental.** This method removes one or more customers from a service desk. The service desk must have closed access. If any of the passed customers are not associated with the service desk, no changes will be made for those customers and the resource returns a 204 success code.
 ///
@@ -685,6 +695,8 @@ impl<'a> RemoveCustomersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveCustomersRequest, ());
 
 /// **Experimental.** This method invites a customer to a specified service desk by sending them an email invitation, creating a new customer account if one does not already exist. The display name does not need to be unique. The record's identifiers, `name` and `key`, are automatically generated from the request details.
 ///
@@ -758,6 +770,8 @@ impl<'a> InviteCustomerRequest<'a> {
     }
 }
 
+await_request!(InviteCustomerRequest, ());
+
 /// Adds one or more customers to a service desk on behalf of jsd-nutmeg.
 ///
 /// This endpoint is restricted to jsd-nutmeg via ASAP authentication. It provides the same capability as the public `POST /servicedeskapi/servicedesk/{serviceDeskId}/customer` endpoint, but does not require a User Context Token (UCT) or Connect app user — authorization is enforced entirely via the ASAP token.
@@ -811,6 +825,8 @@ impl<'a> AddCustomersSkippingPermissionCheckRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddCustomersSkippingPermissionCheckRequest, ());
 
 /// Returns articles which match the given query and belong to the knowledge base linked to the service desk.
 ///
@@ -951,6 +967,8 @@ impl<'a> GetServiceDeskArticlesRequest<'a> {
     }
 }
 
+await_request!(GetServiceDeskArticlesRequest, Page<Article>);
+
 /// This method returns the queues in a service desk. To include a customer request count for each queue (in the `issueCount` field) in the response, set the query parameter `includeCount` to true (its default is false).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: service desk's Agent.
@@ -1051,6 +1069,8 @@ impl<'a> GetQueuesRequest<'a> {
     }
 }
 
+await_request!(GetQueuesRequest, Page<Queue>);
+
 /// This method returns a specific queues in a service desk. To include a customer request count for the queue (in the `issueCount` field) in the response, set the query parameter `includeCount` to true (its default is false).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro#permissions) required**: service desk's Agent.
@@ -1103,6 +1123,8 @@ impl<'a> GetQueueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetQueueRequest, Queue);
 
 /// This method returns the customer requests in a queue. Only fields that the queue is configured to show are returned. For example, if a queue is configured to show description and due date, then only those two fields are returned for each customer request in the queue.
 ///
@@ -1192,6 +1214,8 @@ impl<'a> GetIssuesInQueueRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuesInQueueRequest, Page<Issue>);
 
 /// This method returns all customer request types from a service desk. There are two parameters for filtering the returned list:
 ///
@@ -1362,6 +1386,8 @@ impl<'a> GetRequestTypesRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypesRequest, Page<RequestType>);
+
 /// **Experimental.** This method enables a customer request type to be added to a service desk based on an issue type. Note that not all customer request type fields can be specified in the request and these fields are given the following default values:
 ///
 ///  *  Request type icon is given the headset icon.
@@ -1422,6 +1448,8 @@ impl<'a> CreateRequestTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateRequestTypeRequest, RequestType);
 
 /// **Experimental.** Returns:
 ///
@@ -1489,6 +1517,8 @@ impl<'a> CheckRequestTypePermissionsRequest<'a> {
     }
 }
 
+await_request!(CheckRequestTypePermissionsRequest, RequestTypePermissionCheckResponse);
+
 /// This method returns a customer request type from a service desk.
 ///
 /// This operation can be accessed anonymously.
@@ -1547,6 +1577,8 @@ impl<'a> GetRequestTypeByIdRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypeByIdRequest, RequestType);
+
 /// **Experimental.** This method deletes a customer request type from a service desk, and removes it from all customer requests.
 /// This only supports classic projects.
 ///
@@ -1589,6 +1621,8 @@ impl<'a> DeleteRequestTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRequestTypeRequest, ());
 
 /// This method returns the fields for a service desk's customer request type.
 ///
@@ -1648,6 +1682,8 @@ impl<'a> GetRequestTypeFieldsRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypeFieldsRequest, CustomerRequestCreateMeta);
+
 /// **Experimental.** Returns the keys of all properties for a request type.
 ///
 /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore the keys of all properties for a request type are also available by calling the Jira Cloud Platform [Get issue type property keys](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-get) endpoint.
@@ -1691,6 +1727,8 @@ impl<'a> GetRequestTypePropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestTypePropertyKeysRequest, PropertyKeys);
 
 /// **Experimental.** Returns the value of the property from a request type.
 ///
@@ -1743,6 +1781,8 @@ impl<'a> GetRequestTypePropertyRequest<'a> {
     }
 }
 
+await_request!(GetRequestTypePropertyRequest, EntityProperty);
+
 /// **Experimental.** Sets the value of a request type property. Use this resource to store custom data against a request type.
 ///
 /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be set by calling the Jira Cloud Platform [Set issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-put) endpoint.
@@ -1794,6 +1834,8 @@ impl<'a> SetRequestTypePropertyRequest<'a> {
     }
 }
 
+await_request!(SetRequestTypePropertyRequest, ());
+
 /// **Experimental.** Removes a property from a request type.
 ///
 /// Properties for a Request Type in next-gen are stored as Issue Type properties and therefore can also be deleted by calling the Jira Cloud Platform [Delete issue type property](https://developer.atlassian.com/cloud/jira/platform/rest/v3/#api-rest-api-3-issuetype-issueTypeId-properties-propertyKey-delete) endpoint.
@@ -1844,6 +1886,8 @@ impl<'a> DeleteRequestTypePropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteRequestTypePropertyRequest, ());
 
 /// This method returns a service desk's customer request type groups. Jira Service Management administrators can arrange the customer request type groups in an arbitrary order for display on the customer portal; the groups are returned in this order.
 ///
@@ -1931,3 +1975,5 @@ impl<'a> GetRequestTypeGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetRequestTypeGroupsRequest, Page<RequestTypeGroup>);

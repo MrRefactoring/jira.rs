@@ -1,3 +1,14 @@
+# Upgrade from jira 0.5 to 0.6
+
+Set the dependency version to `0.6`. Rust 1.91 remains the minimum version.
+
+Existing calls to `.send().await` and `.send_raw().await` still work. Generated request builders also implement
+`IntoFuture`, so `.await` alone sends one request. See [issue operations](issue-operations.md) for higher-level reads
+and writes. Data Center keeps the original issue field map.
+
+The experimental Cloud operation `screen_tabs().get_bulk_screen_tabs()` now returns `ScreenTabPage`.
+Remove explicit unit return types at call sites or discard the returned page. Use `.stream()` to iterate over tabs.
+
 # Upgrade from jira 0.4 to 0.5
 
 Set the dependency version to `0.5`. Rust 1.91 remains the minimum version.

@@ -155,6 +155,8 @@ impl<'a> GetProjectRolesRequest<'a> {
     }
 }
 
+await_request!(GetProjectRolesRequest, GetProjectRoles);
+
 /// Returns a project role's details and actors associated with the project. The list of actors is sorted by display name.
 ///
 /// To check whether a user belongs to a role based on their group memberships, use [Get user](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-user/#api-rest-api-3-user-get) with the `groups` expand parameter selected. Then check whether the user keys and groups match with the actors returned for the project.
@@ -211,6 +213,8 @@ impl<'a> GetProjectRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRoleRequest, ProjectRole);
 
 /// Returns all [project roles](https://support.atlassian.com/jira-cloud-administration/docs/manage-project-roles/) and the details for each role. Note that the list of project roles is common to all projects.
 ///
@@ -295,6 +299,8 @@ impl<'a> GetProjectRoleDetailsRequest<'a> {
     }
 }
 
+await_request!(GetProjectRoleDetailsRequest, Vec<ProjectRoleDetails>);
+
 /// Gets a list of all project roles, complete with project role details and default actors.
 ///
 /// ### About project roles ###
@@ -341,6 +347,8 @@ impl<'a> GetAllProjectRolesRequest<'a> {
     }
 }
 
+await_request!(GetAllProjectRolesRequest, Vec<ProjectRole>);
+
 /// Creates a new project role with no [default actors](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-resolution/#api-rest-api-3-resolution-get). You can use the [Add default actors to project role](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-role/#api-rest-api-3-role-id-actors-post) operation to add default actors to the project role after creating it.
 ///
 /// *Note that although a new project role is available to all projects upon creation, any default actors that are associated with the project role are not added to projects that existed prior to the role being created.*<
@@ -382,6 +390,8 @@ impl<'a> CreateProjectRoleRequest<'a> {
     }
 }
 
+await_request!(CreateProjectRoleRequest, ProjectRole);
+
 /// Gets the project role details and the default actors associated with the role. The list of default actors is sorted by display name.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -413,6 +423,8 @@ impl<'a> GetProjectRoleByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetProjectRoleByIdRequest, ProjectRole);
 
 /// Updates either the project role's name or its description.
 ///
@@ -457,6 +469,8 @@ impl<'a> PartialUpdateProjectRoleRequest<'a> {
     }
 }
 
+await_request!(PartialUpdateProjectRoleRequest, ProjectRole);
+
 /// Updates the project role's name and description. You must include both a name and a description in the request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -497,6 +511,8 @@ impl<'a> FullyUpdateProjectRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FullyUpdateProjectRoleRequest, ProjectRole);
 
 /// Deletes a project role. You must specify a replacement project role if you wish to delete a project role that is in use.
 ///
@@ -543,3 +559,5 @@ impl<'a> DeleteProjectRoleRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteProjectRoleRequest, ());

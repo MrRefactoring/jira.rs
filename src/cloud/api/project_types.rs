@@ -102,6 +102,8 @@ impl<'a> GetAllProjectTypesRequest<'a> {
     }
 }
 
+await_request!(GetAllProjectTypesRequest, Vec<ProjectType>);
+
 /// Returns all [project types](https://confluence.atlassian.com/x/Var1Nw) with a valid license.
 #[derive(Clone)]
 pub struct GetAllAccessibleProjectTypesRequest<'a> {
@@ -131,6 +133,8 @@ impl<'a> GetAllAccessibleProjectTypesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllAccessibleProjectTypesRequest, Vec<ProjectType>);
 
 /// Returns a [project type](https://confluence.atlassian.com/x/Var1Nw).
 ///
@@ -172,6 +176,8 @@ impl<'a> GetProjectTypeByKeyRequest<'a> {
     }
 }
 
+await_request!(GetProjectTypeByKeyRequest, ProjectType);
+
 /// Returns a [project type](https://confluence.atlassian.com/x/Var1Nw) if it is accessible to the user.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -212,3 +218,5 @@ impl<'a> GetAccessibleProjectTypeByKeyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAccessibleProjectTypeByKeyRequest, ProjectType);

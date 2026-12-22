@@ -123,3 +123,5 @@ impl<'a> FindUsersAndGroupsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(FindUsersAndGroupsRequest, FoundUsersAndGroups);

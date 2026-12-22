@@ -68,6 +68,8 @@ impl<'a> GetModulesRequest<'a> {
     }
 }
 
+await_request!(GetModulesRequest, ConnectModules);
+
 /// Registers a list of modules.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Only Connect apps can make this request.
@@ -109,6 +111,8 @@ impl<'a> RegisterModulesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RegisterModulesRequest, ());
 
 /// Remove all or a list of modules registered by the calling app.
 ///
@@ -158,3 +162,5 @@ impl<'a> RemoveModulesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveModulesRequest, ());

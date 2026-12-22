@@ -380,6 +380,8 @@ impl<'a> SubmitWorkspacesRequest<'a> {
     }
 }
 
+await_request!(SubmitWorkspacesRequest, ());
+
 /// Bulk delete all linked Security Workspaces that match the given request.
 ///
 /// e.g. DELETE /bulk?workspaceIds=111-222-333,444-555-666
@@ -417,6 +419,8 @@ impl<'a> DeleteLinkedWorkspacesRequest<'a> {
     }
 }
 
+await_request!(DeleteLinkedWorkspacesRequest, ());
+
 /// Retrieve all Security Workspaces linked with the Jira site.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -448,6 +452,8 @@ impl<'a> GetLinkedWorkspacesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLinkedWorkspacesRequest, GetLinkedWorkspaces);
 
 /// Retrieve a specific Security Workspace linked to the Jira site for the given workspace ID.
 ///
@@ -483,6 +489,8 @@ impl<'a> GetLinkedWorkspaceByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetLinkedWorkspaceByIdRequest, GetLinkedWorkspaceById);
 
 /// Update / Insert Vulnerability data.
 ///
@@ -582,6 +590,8 @@ impl<'a> SubmitVulnerabilitiesRequest<'a> {
     }
 }
 
+await_request!(SubmitVulnerabilitiesRequest, SubmitVulnerabilities);
+
 /// Bulk delete all Vulnerabilities that match the given request.
 ///
 /// One or more query params must be supplied to specify Properties to delete by.
@@ -638,6 +648,8 @@ impl<'a> DeleteVulnerabilitiesByPropertyRequest<'a> {
     }
 }
 
+await_request!(DeleteVulnerabilitiesByPropertyRequest, ());
+
 /// Retrieve the currently stored Vulnerability data for the given ID.
 ///
 /// The result will be what is currently stored, ignoring any pending updates or deletes.
@@ -673,6 +685,8 @@ impl<'a> GetVulnerabilityByIdRequest<'a> {
     }
 }
 
+await_request!(GetVulnerabilityByIdRequest, GetVulnerabilityById);
+
 /// Delete the Vulnerability data currently stored for the given ID.
 ///
 /// Deletion is performed asynchronously. The GET vulnerability endpoint can be used to confirm that data has been deleted successfully (if needed).
@@ -707,3 +721,5 @@ impl<'a> DeleteVulnerabilityByIdRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteVulnerabilityByIdRequest, ());

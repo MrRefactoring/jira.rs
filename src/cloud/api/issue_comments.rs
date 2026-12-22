@@ -213,6 +213,8 @@ impl<'a> GetCommentsByIdsRequest<'a> {
     }
 }
 
+await_request!(GetCommentsByIdsRequest, Page<Comment>);
+
 /// Returns all comments for an issue.
 ///
 /// This operation can be accessed anonymously.
@@ -335,6 +337,8 @@ impl<'a> GetCommentsRequest<'a> {
     }
 }
 
+await_request!(GetCommentsRequest, PageOfComments);
+
 /// Adds a comment to an issue.
 ///
 /// This operation can be accessed anonymously.
@@ -424,6 +428,8 @@ impl<'a> AddCommentRequest<'a> {
     }
 }
 
+await_request!(AddCommentRequest, Comment);
+
 /// Returns a comment.
 ///
 /// This operation can be accessed anonymously.
@@ -485,6 +491,8 @@ impl<'a> GetCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCommentRequest, Comment);
 
 /// Updates a comment.
 ///
@@ -620,6 +628,8 @@ impl<'a> UpdateCommentRequest<'a> {
     }
 }
 
+await_request!(UpdateCommentRequest, Comment);
+
 /// Deletes a comment.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:**
@@ -664,3 +674,5 @@ impl<'a> DeleteCommentRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCommentRequest, ());

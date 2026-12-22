@@ -58,6 +58,11 @@ async fn creates_an_issue_in_wiki_markup_and_edits_it() {
 
     assert!(description.contains("*bold*"), "the wiki markup arrives verbatim: {description}");
 
+    let first_edit = test_name("first edit");
+    let updated = server().issue_ref(&key).set_summary(&first_edit).select(["summary"]).await.expect("edit and read");
+    let typed = updated.typed_fields().expect("valid fields").expect("selected fields");
+    assert_eq!(typed.summary.as_ref(), Some(&first_edit));
+
     let summary = test_name("renamed");
 
     server()

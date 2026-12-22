@@ -84,6 +84,8 @@ impl<'a> LoadObjectTypeRequest<'a> {
     }
 }
 
+await_request!(LoadObjectTypeRequest, ObjectType);
+
 /// Update an existing object type
 #[derive(Clone)]
 pub struct UpdateObjectTypeRequest<'a> {
@@ -125,6 +127,8 @@ impl<'a> UpdateObjectTypeRequest<'a> {
     }
 }
 
+await_request!(UpdateObjectTypeRequest, ObjectType);
+
 /// Delete an object type
 #[derive(Clone)]
 pub struct DeleteObjectTypeRequest<'a> {
@@ -157,6 +161,8 @@ impl<'a> DeleteObjectTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteObjectTypeRequest, ObjectType);
 
 /// Find all attributes for this object type
 #[derive(Clone)]
@@ -288,6 +294,8 @@ impl<'a> FindObjectTypeAttributesRequest<'a> {
     }
 }
 
+await_request!(FindObjectTypeAttributesRequest, Vec<ObjectTypeAttributeWithSiteInfo>);
+
 /// Change position of this object type
 #[derive(Clone)]
 pub struct ChangeObjectTypePositionRequest<'a> {
@@ -329,6 +337,8 @@ impl<'a> ChangeObjectTypePositionRequest<'a> {
     }
 }
 
+await_request!(ChangeObjectTypePositionRequest, ObjectType);
+
 /// Create a new object type
 #[derive(Clone)]
 pub struct CreateObjectTypeRequest<'a> {
@@ -365,3 +375,5 @@ impl<'a> CreateObjectTypeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateObjectTypeRequest, ObjectType);

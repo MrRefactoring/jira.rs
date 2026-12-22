@@ -218,6 +218,8 @@ impl<'a> GetCustomFieldsRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldsRequest, Page<CustomField>);
+
 /// Deletes custom fields in bulk.
 #[derive(Clone)]
 pub struct BulkDeleteCustomFieldsRequest<'a> {
@@ -250,6 +252,8 @@ impl<'a> BulkDeleteCustomFieldsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(BulkDeleteCustomFieldsRequest, BulkDeleteResponse);
 
 /// **Experimental.** Returns custom field's options defined in a given context composed of projects and issue types.
 #[derive(Clone)]
@@ -409,6 +413,8 @@ impl<'a> GetCustomFieldOptionsRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldOptionsRequest, CustomFieldOptions);
+
 /// Returns a list of all fields, both System and Custom
 #[derive(Clone)]
 pub struct GetFieldsRequest<'a> {
@@ -437,6 +443,8 @@ impl<'a> GetFieldsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFieldsRequest, Vec<FieldDetails>);
 
 /// Creates a custom field using a definition
 #[derive(Clone)]
@@ -469,3 +477,5 @@ impl<'a> CreateCustomFieldRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateCustomFieldRequest, FieldDetails);

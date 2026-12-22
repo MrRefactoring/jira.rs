@@ -82,6 +82,8 @@ impl<'a> CreateCustomerRequest<'a> {
     }
 }
 
+await_request!(CreateCustomerRequest, User);
+
 /// Adds one or more existing customers to the given service project. If you need to create a customer, see Create customer.
 ///
 /// Administer project permission is required, or agents if public signups and invites are enabled for the service project.)
@@ -134,3 +136,5 @@ impl<'a> AddCustomersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddCustomersRequest, User);

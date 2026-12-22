@@ -74,6 +74,8 @@ macro_rules! debug {
 }
 
 struct Inner {
+    #[cfg(any(feature = "cloud", feature = "server", feature = "agile"))]
+    fields: crate::operations::FieldCache,
     http: reqwest::Client,
     host: Option<String>,
     auth: Option<Auth>,
@@ -104,6 +106,11 @@ impl std::fmt::Debug for Client {
 }
 
 impl Client {
+    #[cfg(any(feature = "cloud", feature = "server", feature = "agile"))]
+    pub(crate) fn field_cache(&self) -> &crate::operations::FieldCache {
+        &self.inner.fields
+    }
+
     /// Starts building a client. `host` is the bare site URL — the API path belongs to the request, not here.
     pub fn builder() -> ClientBuilder {
         ClientBuilder::default()
@@ -149,6 +156,17 @@ impl Client {
     /// Sends the request and deserializes the JSON body into `T`.
     pub async fn send<T: DeserializeOwned>(&self, config: &RequestConfig) -> Result<T> {
         let response = self.execute(config).await?;
+        Self::decode(config, &response)
+    }
+
+    #[cfg(feature = "cloud")]
+    pub(crate) async fn poll<T: DeserializeOwned>(&self, config: &RequestConfig) -> Result<(T, Option<Duration>)> {
+        let response = self.execute(config).await?;
+        let delay = parse_retry_after(response.header("retry-after"), SystemTime::now());
+        Ok((Self::decode(config, &response)?, delay))
+    }
+
+    fn decode<T: DeserializeOwned>(config: &RequestConfig, response: &RawResponse) -> Result<T> {
         let endpoint = config.endpoint();
 
         if response.body.is_empty() {
@@ -706,6 +724,8 @@ gateway.",
 
         Ok(Client {
             inner: Arc::new(Inner {
+                #[cfg(any(feature = "cloud", feature = "server", feature = "agile"))]
+                fields: Default::default(),
                 http,
                 host,
                 auth: self.auth,

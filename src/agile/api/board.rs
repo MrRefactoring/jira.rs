@@ -480,6 +480,8 @@ impl<'a> GetAllBoardsRequest<'a> {
     }
 }
 
+await_request!(GetAllBoardsRequest, Page<Board>);
+
 /// Creates a new board. Board name, type and filter ID is required.
 ///
 ///  *  `name` \- Must be less than 255 characters.
@@ -527,6 +529,8 @@ impl<'a> CreateBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateBoardRequest, Board);
 
 /// Returns any boards which use the provided filter id. This method can be executed by users without a valid software license in order to find which boards are using a particular filter.
 #[derive(Clone)]
@@ -606,6 +610,8 @@ impl<'a> GetBoardByFilterIdRequest<'a> {
     }
 }
 
+await_request!(GetBoardByFilterIdRequest, Page<BoardFilter>);
+
 /// Returns the board for the given board ID. This board will only be returned if the user has permission to view it. Admins without the view permission will see the board as a private one, so will see only a subset of the board's data (board location for instance).
 #[derive(Clone)]
 pub struct GetBoardRequest<'a> {
@@ -639,6 +645,8 @@ impl<'a> GetBoardRequest<'a> {
     }
 }
 
+await_request!(GetBoardRequest, Board);
+
 /// Deletes the board. Admin without the view permission can still remove the board.
 #[derive(Clone)]
 pub struct DeleteBoardRequest<'a> {
@@ -671,6 +679,8 @@ impl<'a> DeleteBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteBoardRequest, ());
 
 /// Returns all issues from the board's backlog, for the given board ID. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. The backlog contains incomplete issues that are not assigned to any future or active sprint. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -826,6 +836,8 @@ impl<'a> GetIssuesForBacklogRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForBacklogRequest, SoftwareIssueResults);
+
 /// Returns the approximate count of all issues from the board's backlog, for the given board ID. This is equivalent to counting the issues on all pages returned by [Get issues for backlog enhanced](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-backlog-get). Recent updates might not be immediately visible in the returned output. This only includes issues that the user has permission to view.
 #[derive(Clone)]
 pub struct GetApproximateIssueCountForBacklogRequest<'a> {
@@ -872,6 +884,8 @@ impl<'a> GetApproximateIssueCountForBacklogRequest<'a> {
     }
 }
 
+await_request!(GetApproximateIssueCountForBacklogRequest, IssueCount);
+
 /// Get the board configuration. The response contains the following fields:
 ///
 ///  *  `id` \- ID of the board.
@@ -913,6 +927,8 @@ impl<'a> GetConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetConfigurationRequest, GetConfiguration);
 
 /// Returns all epics from the board, for the given board ID. This only includes epics that the user has permission to view. Note, if the user does not have permission to view the board, no epics will be returned at all.
 #[derive(Clone)]
@@ -1010,6 +1026,8 @@ impl<'a> GetEpicsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetEpicsRequest, GetEpics);
 
 /// Returns all issues that do not belong to any epic on a board, for a given board ID. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -1164,6 +1182,8 @@ impl<'a> GetIssuesWithoutEpicForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetIssuesWithoutEpicForBoardRequest, SoftwareIssueResults);
 
 /// Returns all issues that belong to an epic on the board, for the given epic ID and the board ID. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -1321,6 +1341,8 @@ impl<'a> GetBoardIssuesForEpicRequest<'a> {
     }
 }
 
+await_request!(GetBoardIssuesForEpicRequest, SoftwareIssueResults);
+
 #[derive(Clone)]
 pub struct GetFeaturesForBoardRequest<'a> {
     client: &'a crate::core::Client,
@@ -1352,6 +1374,8 @@ impl<'a> GetFeaturesForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFeaturesForBoardRequest, GetFeaturesForBoard);
 
 #[derive(Clone)]
 pub struct ToggleFeaturesRequest<'a> {
@@ -1387,6 +1411,8 @@ impl<'a> ToggleFeaturesRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ToggleFeaturesRequest, ToggleFeatures);
 
 /// Move issues from the backog to the board (if they are already in the backlog of that board).
 /// This operation either moves an issue(s) onto a board from the backlog (by adding it to the issueList for the board) Or transitions the issue(s) to the first column for a kanban board with backlog. At most 50 issues may be moved at once.
@@ -1429,6 +1455,8 @@ impl<'a> MoveIssuesToBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(MoveIssuesToBoardRequest, Option<MoveIssuesToBoard>);
 
 /// Returns all issues from a board, for a given board ID. Result pagination is token based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. An issue belongs to the board if its status is mapped to the board's column. Epic issues do not belong to scrum boards. Issues returned from this resource include Software project fields, like sprint, closedSprints, flagged, and epic. By default, the returned issues are ordered by rank.
 #[derive(Clone)]
@@ -1584,6 +1612,8 @@ impl<'a> GetIssuesForBoardRequest<'a> {
     }
 }
 
+await_request!(GetIssuesForBoardRequest, SoftwareIssueResults);
+
 /// Returns the approximate count of all issues from a board, for a given board ID. This is equivalent to counting the issues on all pages returned by [Get issues for board enhanced](https://developer.atlassian.com/cloud/jira/software/rest/api-group-board/#api-rest-software-1-0-board-boardid-issue-get). Recent updates might not be immediately visible in the returned output. This only includes issues that the user has permission to view.
 #[derive(Clone)]
 pub struct GetApproximateIssueCountForBoardRequest<'a> {
@@ -1629,6 +1659,8 @@ impl<'a> GetApproximateIssueCountForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetApproximateIssueCountForBoardRequest, IssueCount);
 
 /// Returns all projects that are associated with the board, for the given board ID. If the user does not have permission to view the board, no projects will be returned at all. Returned projects are ordered by the name.
 ///
@@ -1720,6 +1752,8 @@ impl<'a> GetProjectsRequest<'a> {
     }
 }
 
+await_request!(GetProjectsRequest, GetProjects);
+
 /// Returns all projects that are statically associated with the board, for the given board ID. Returned projects are ordered by the name.
 ///
 /// A project is associated with a board if the board filter contains reference the project.
@@ -1775,6 +1809,8 @@ impl<'a> GetProjectsFullRequest<'a> {
     }
 }
 
+await_request!(GetProjectsFullRequest, GetProjectsFull);
+
 /// Returns the keys of all properties for the board identified by the id. The user who retrieves the property keys is required to have permissions to view the board.
 #[derive(Clone)]
 pub struct GetBoardPropertyKeysRequest<'a> {
@@ -1807,6 +1843,8 @@ impl<'a> GetBoardPropertyKeysRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBoardPropertyKeysRequest, PropertyKeys);
 
 /// Returns the value of the property with a given key from the board identified by the provided id. The user who retrieves the property is required to have permissions to view the board.
 #[derive(Clone)]
@@ -1845,6 +1883,8 @@ impl<'a> GetBoardPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetBoardPropertyRequest, EntityProperty);
 
 /// Sets the value of the specified board's property.
 ///
@@ -1894,6 +1934,8 @@ impl<'a> SetBoardPropertyRequest<'a> {
     }
 }
 
+await_request!(SetBoardPropertyRequest, ());
+
 /// Removes the property from the board identified by the id. Ths user removing the property is required to have permissions to modify the board.
 #[derive(Clone)]
 pub struct DeleteBoardPropertyRequest<'a> {
@@ -1931,6 +1973,8 @@ impl<'a> DeleteBoardPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteBoardPropertyRequest, ());
 
 /// Returns all quick filters from a board, for a given board ID.
 #[derive(Clone)]
@@ -2010,6 +2054,8 @@ impl<'a> GetAllQuickFiltersRequest<'a> {
     }
 }
 
+await_request!(GetAllQuickFiltersRequest, Page<QuickFilter>);
+
 /// Returns the quick filter for a given quick filter ID. The quick filter will only be returned if the user can view the board that the quick filter belongs to.
 #[derive(Clone)]
 pub struct GetQuickFilterRequest<'a> {
@@ -2044,6 +2090,8 @@ impl<'a> GetQuickFilterRequest<'a> {
     }
 }
 
+await_request!(GetQuickFilterRequest, QuickFilter);
+
 #[derive(Clone)]
 pub struct GetReportsForBoardRequest<'a> {
     client: &'a crate::core::Client,
@@ -2075,6 +2123,8 @@ impl<'a> GetReportsForBoardRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetReportsForBoardRequest, GetReportsForBoard);
 
 /// Returns all sprints from a board, for a given board ID. This only includes sprints that the user has permission to view.
 #[derive(Clone)]
@@ -2172,6 +2222,8 @@ impl<'a> GetAllSprintsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllSprintsRequest, GetAllSprints);
 
 /// Get all issues you have access to that belong to the sprint from the board. Result pagination is token-based, using `nextPageToken` and `maxResults`. This only includes issues that the user has permission to view. Note, if the user does not have permission to view the board, no issues will be returned at all. Issues returned from this resource contains additional fields like: sprint, closedSprints, flagged, and epic. Issues are returned ordered by rank. JQL order has higher priority than default rank.
 #[derive(Clone)]
@@ -2329,6 +2381,8 @@ impl<'a> GetBoardIssuesForSprintRequest<'a> {
     }
 }
 
+await_request!(GetBoardIssuesForSprintRequest, SoftwareIssueResults);
+
 /// Returns all versions from a board, for a given board ID. This only includes versions that the user has permission to view. Note, if the user does not have permission to view the board, no versions will be returned at all. Returned versions are ordered by the name of the project from which they belong and then by sequence defined by user.
 #[derive(Clone)]
 pub struct GetAllVersionsRequest<'a> {
@@ -2425,3 +2479,5 @@ impl<'a> GetAllVersionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllVersionsRequest, GetAllVersions);

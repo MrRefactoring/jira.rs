@@ -111,6 +111,8 @@ impl<'a> GetDefaultShareScopeRequest<'a> {
     }
 }
 
+await_request!(GetDefaultShareScopeRequest, DefaultShareScope);
+
 /// Sets the default sharing for new filters and dashboards for a user.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -152,6 +154,8 @@ impl<'a> SetDefaultShareScopeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetDefaultShareScopeRequest, DefaultShareScope);
 
 /// Returns the share permissions for a filter. A filter can be shared with groups, projects, all logged-in users, or the public. Sharing with all logged-in users or the public is known as a global share permission.
 ///
@@ -195,6 +199,8 @@ impl<'a> GetSharePermissionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetSharePermissionsRequest, Vec<SharePermission>);
 
 /// Add a share permissions to a filter. If you add a global share permission (one for all logged-in users or the public) it will overwrite all share permissions for the filter.
 ///
@@ -241,6 +247,8 @@ impl<'a> AddSharePermissionRequest<'a> {
     }
 }
 
+await_request!(AddSharePermissionRequest, Vec<SharePermission>);
+
 /// Returns a share permission for a filter. A filter can be shared with groups, projects, all logged-in users, or the public. Sharing with all logged-in users or the public is known as a global share permission.
 ///
 /// This operation can be accessed anonymously.
@@ -285,6 +293,8 @@ impl<'a> GetSharePermissionRequest<'a> {
     }
 }
 
+await_request!(GetSharePermissionRequest, SharePermission);
+
 /// Deletes a share permission from a filter.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira and the user must own the filter.
@@ -320,3 +330,5 @@ impl<'a> DeleteSharePermissionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSharePermissionRequest, ());

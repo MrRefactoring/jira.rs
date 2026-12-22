@@ -110,6 +110,8 @@ impl<'a> DeactivateUserRequest<'a> {
     }
 }
 
+await_request!(DeactivateUserRequest, ());
+
 /// Activates the specified user account. The permission to make use of this resource is exposed by the
 /// `lifecycle.enablement` privilege.
 ///
@@ -148,6 +150,8 @@ impl<'a> ActivateUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ActivateUserRequest, ());
 
 /// This API will:
 /// - Delete a managed account from Atlassian Administration.
@@ -195,6 +199,8 @@ impl<'a> DeleteAccountRequest<'a> {
     }
 }
 
+await_request!(DeleteAccountRequest, ());
+
 /// This API will:
 ///  - Cancel the scheduled deletion of the specified managed account.
 ///  - Restore and activate the user’s account.
@@ -234,3 +240,5 @@ impl<'a> CancelAccountDeletionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CancelAccountDeletionRequest, ());

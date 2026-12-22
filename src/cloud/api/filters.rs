@@ -343,6 +343,8 @@ impl<'a> CreateFilterRequest<'a> {
     }
 }
 
+await_request!(CreateFilterRequest, Filter);
+
 /// Returns the visible favorite filters of the user.
 ///
 /// This operation can be accessed anonymously.
@@ -403,6 +405,8 @@ impl<'a> GetFavouriteFiltersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFavouriteFiltersRequest, Vec<Filter>);
 
 /// Returns the filters owned by the user. If `includeFavourites` is `true`, the user's visible favorite filters are also returned.
 ///
@@ -474,6 +478,8 @@ impl<'a> GetMyFiltersRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetMyFiltersRequest, Vec<Filter>);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of filters. Use this operation to get:
 ///
@@ -733,6 +739,8 @@ impl<'a> GetFiltersPaginatedRequest<'a> {
     }
 }
 
+await_request!(GetFiltersPaginatedRequest, Page<FilterDetails>);
+
 /// Returns a filter.
 ///
 /// This operation can be accessed anonymously.
@@ -808,6 +816,8 @@ impl<'a> GetFilterRequest<'a> {
     }
 }
 
+await_request!(GetFilterRequest, Filter);
+
 /// Updates a filter. Use this operation to update a filter's name, description, JQL, or sharing.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however the user must own the filter.
@@ -878,6 +888,8 @@ impl<'a> UpdateFilterRequest<'a> {
     }
 }
 
+await_request!(UpdateFilterRequest, Filter);
+
 /// Delete a filter.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however filters can only be deleted by the creator of the filter or a user with *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -910,6 +922,8 @@ impl<'a> DeleteFilterRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteFilterRequest, ());
 
 /// Returns the columns configured for a filter. The column configuration is used when the filter's results are viewed in *List View* with the *Columns* set to *Filter*.
 ///
@@ -953,6 +967,8 @@ impl<'a> GetColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetColumnsRequest, Vec<ColumnItem>);
 
 /// Sets the columns for a filter. Only navigable fields can be set as columns. Use [Get fields](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-issue-fields/#api-rest-api-3-field-get) to get the list fields in Jira. A navigable field has `navigable` set to `true`.
 ///
@@ -1005,6 +1021,8 @@ impl<'a> SetColumnsRequest<'a> {
     }
 }
 
+await_request!(SetColumnsRequest, ());
+
 /// Reset the user's column configuration for the filter to the default.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira, however, columns are only reset for:
@@ -1045,6 +1063,8 @@ impl<'a> ResetColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ResetColumnsRequest, ());
 
 /// Add a filter as a favorite for the user.
 ///
@@ -1109,6 +1129,8 @@ impl<'a> SetFavouriteForFilterRequest<'a> {
     }
 }
 
+await_request!(SetFavouriteForFilterRequest, Filter);
+
 /// Removes a filter as a favorite for the user. Note that this operation only removes filters visible to the user from the user's favorites list. For example, if the user favorites a public filter that is subsequently made private (and is therefore no longer visible on their favorites list) they cannot remove it from their favorites list.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -1166,6 +1188,8 @@ impl<'a> DeleteFavouriteForFilterRequest<'a> {
     }
 }
 
+await_request!(DeleteFavouriteForFilterRequest, Filter);
+
 /// **Experimental.** Changes the owner of the filter.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira. However, the user must own the filter or have the *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -1206,3 +1230,5 @@ impl<'a> ChangeFilterOwnerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ChangeFilterOwnerRequest, ());

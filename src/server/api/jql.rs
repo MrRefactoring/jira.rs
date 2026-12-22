@@ -53,6 +53,8 @@ impl<'a> GetAutoCompleteRequest<'a> {
     }
 }
 
+await_request!(GetAutoCompleteRequest, JQLReferenceData);
+
 /// Returns auto complete suggestions for JQL search
 #[derive(Clone)]
 pub struct GetFieldAutoCompleteForQueryStringRequest<'a> {
@@ -136,3 +138,5 @@ impl<'a> GetFieldAutoCompleteForQueryStringRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetFieldAutoCompleteForQueryStringRequest, AutoCompleteSuggestions);

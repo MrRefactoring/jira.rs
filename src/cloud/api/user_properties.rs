@@ -115,6 +115,8 @@ impl<'a> GetUserPropertyKeysRequest<'a> {
     }
 }
 
+await_request!(GetUserPropertyKeysRequest, PropertyKeys);
+
 /// Returns the value of a user's property. If no property key is provided [Get user property keys](https://developer.atlassian.com/cloud/jira/platform/rest/v3/api-group-user/#api-rest-api-3-user-properties-get) is called.
 ///
 /// Note: This operation does not access the [user properties](https://confluence.atlassian.com/x/8YxjL) created and maintained in Jira.
@@ -167,6 +169,8 @@ impl<'a> GetUserPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserPropertyRequest, EntityProperty);
 
 /// Sets the value of a user's property. Use this resource to store custom data against a user.
 ///
@@ -228,6 +232,8 @@ impl<'a> SetUserPropertyRequest<'a> {
     }
 }
 
+await_request!(SetUserPropertyRequest, ());
+
 /// Deletes a property from a user.
 ///
 /// Note: This operation does not access the [user properties](https://confluence.atlassian.com/x/8YxjL) created and maintained in Jira.
@@ -280,3 +286,5 @@ impl<'a> DeleteUserPropertyRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteUserPropertyRequest, ());

@@ -81,6 +81,8 @@ impl<'a> GetPermissionsByRequestTypeIdRequest<'a> {
     }
 }
 
+await_request!(GetPermissionsByRequestTypeIdRequest, RequestTypePermission);
+
 /// Upsert the permissions for a customer request type. This operation will overwrite any existing permissions.
 #[derive(Clone)]
 pub struct UpsertRequestTypePermissionRequest<'a> {
@@ -136,3 +138,5 @@ impl<'a> UpsertRequestTypePermissionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpsertRequestTypePermissionRequest, RequestTypePermission);

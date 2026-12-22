@@ -46,3 +46,5 @@ impl<'a> GetInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetInfoRequest, SoftwareInfo);

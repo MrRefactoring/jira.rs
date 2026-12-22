@@ -57,6 +57,8 @@ impl<'a> GetStatusesRequest<'a> {
     }
 }
 
+await_request!(GetStatusesRequest, Vec<StatusDetails>);
+
 /// **Experimental.** Returns paginated list of filtered statuses
 #[derive(Clone)]
 pub struct GetPaginatedStatusesRequest<'a> {
@@ -171,6 +173,8 @@ impl<'a> GetPaginatedStatusesRequest<'a> {
     }
 }
 
+await_request!(GetPaginatedStatusesRequest, Page<StatusDetails>);
+
 /// Returns a full representation of the Status having the given id or name.
 #[derive(Clone)]
 pub struct GetStatusRequest<'a> {
@@ -203,3 +207,5 @@ impl<'a> GetStatusRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetStatusRequest, StatusDetails);

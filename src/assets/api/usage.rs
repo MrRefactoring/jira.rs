@@ -46,3 +46,5 @@ impl<'a> GetTenantUsageInfoRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetTenantUsageInfoRequest, TenantUsageResponse);

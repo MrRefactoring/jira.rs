@@ -158,6 +158,8 @@ impl<'a> GetCustomFieldOptionRequest<'a> {
     }
 }
 
+await_request!(GetCustomFieldOptionRequest, CustomFieldOption);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of all custom field option for a context. Options are returned first then cascading options, in the order they display in Jira.
 ///
 /// This operation works for custom field options created in Jira or the operations from this resource. **To work with issue field select list options created for Connect apps use the [Issue custom field options (apps)](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#api-group-issue-custom-field-options--apps-) operations.**
@@ -293,6 +295,8 @@ impl<'a> GetOptionsForContextRequest<'a> {
     }
 }
 
+await_request!(GetOptionsForContextRequest, Page<CustomFieldContextOption>);
+
 /// Creates options and, where the custom select field is of the type Select List (cascading), cascading options for a custom select field. The options are added to a context of the field.
 ///
 /// The maximum number of options that can be created per request is 1000 and each field can have a maximum of 10000 options.
@@ -349,6 +353,8 @@ impl<'a> CreateCustomFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateCustomFieldOptionRequest, CustomFieldCreatedContextOptionsList);
 
 /// Updates the options of a custom field.
 ///
@@ -407,6 +413,8 @@ impl<'a> UpdateCustomFieldOptionRequest<'a> {
     }
 }
 
+await_request!(UpdateCustomFieldOptionRequest, CustomFieldUpdatedContextOptionsList);
+
 /// Changes the order of custom field options or cascading options in a context.
 ///
 /// This operation works for custom field options created in Jira or the operations from this resource. **To work with issue field select list options created for Connect apps use the [Issue custom field options (apps)](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#api-group-issue-custom-field-options--apps-) operations.**
@@ -462,6 +470,8 @@ impl<'a> ReorderCustomFieldOptionsRequest<'a> {
     }
 }
 
+await_request!(ReorderCustomFieldOptionsRequest, ());
+
 /// Deletes a custom field option.
 ///
 /// Options with cascading options cannot be deleted without deleting the cascading options first.
@@ -507,6 +517,8 @@ impl<'a> DeleteCustomFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteCustomFieldOptionRequest, ());
 
 /// Replaces the options of a custom field.
 ///
@@ -577,3 +589,5 @@ impl<'a> ReplaceCustomFieldOptionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ReplaceCustomFieldOptionRequest, TaskProgressRemoveOptionFromIssuesResult);

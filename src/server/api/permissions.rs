@@ -105,6 +105,8 @@ impl<'a> GetMyPermissionsRequest<'a> {
     }
 }
 
+await_request!(GetMyPermissionsRequest, Permissions);
+
 /// Returns all permissions that are present in the Jira instance - Global, Project and the global ones added by plugins
 #[derive(Clone)]
 pub struct GetAllPermissionsRequest<'a> {
@@ -133,3 +135,5 @@ impl<'a> GetAllPermissionsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllPermissionsRequest, Permissions);

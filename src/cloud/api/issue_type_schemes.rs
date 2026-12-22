@@ -303,6 +303,8 @@ impl<'a> GetAllIssueTypeSchemesRequest<'a> {
     }
 }
 
+await_request!(GetAllIssueTypeSchemesRequest, Page<IssueTypeScheme>);
+
 /// Creates an issue type scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -342,6 +344,8 @@ impl<'a> CreateIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateIssueTypeSchemeRequest, IssueTypeSchemeID);
 
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue type scheme items.
 ///
@@ -435,6 +439,8 @@ impl<'a> GetIssueTypeSchemesMappingRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypeSchemesMappingRequest, Page<IssueTypeSchemeMapping>);
+
 /// Returns a [paginated](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#pagination) list of issue type schemes and, for each issue type scheme, a list of the projects that use it.
 ///
 /// Only issue type schemes used in classic projects are returned.
@@ -517,6 +523,8 @@ impl<'a> GetIssueTypeSchemeForProjectsRequest<'a> {
     }
 }
 
+await_request!(GetIssueTypeSchemeForProjectsRequest, Page<IssueTypeSchemeProjects>);
+
 /// Assigns an issue type scheme to a project.
 ///
 /// If any issues in the project are assigned issue types not present in the new scheme, the operation will fail. To complete the assignment those issues must be updated to use issue types in the new scheme.
@@ -563,6 +571,8 @@ impl<'a> AssignIssueTypeSchemeToProjectRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AssignIssueTypeSchemeToProjectRequest, ());
 
 /// Updates an issue type scheme.
 ///
@@ -611,6 +621,8 @@ impl<'a> UpdateIssueTypeSchemeRequest<'a> {
     }
 }
 
+await_request!(UpdateIssueTypeSchemeRequest, ());
+
 /// Deletes an issue type scheme.
 ///
 /// Only issue type schemes used in classic projects can be deleted. Only issue type schemes not associated with a project can be deleted
@@ -649,6 +661,8 @@ impl<'a> DeleteIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteIssueTypeSchemeRequest, ());
 
 /// Adds issue types to an issue type scheme.
 ///
@@ -696,6 +710,8 @@ impl<'a> AddIssueTypesToIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(AddIssueTypesToIssueTypeSchemeRequest, ());
 
 /// Changes the order of issue types in an issue type scheme.
 ///
@@ -750,6 +766,8 @@ impl<'a> ReorderIssueTypesInIssueTypeSchemeRequest<'a> {
     }
 }
 
+await_request!(ReorderIssueTypesInIssueTypeSchemeRequest, ());
+
 /// Removes an issue type from an issue type scheme.
 ///
 /// This operation cannot remove:
@@ -791,3 +809,5 @@ impl<'a> RemoveIssueTypeFromIssueTypeSchemeRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveIssueTypeFromIssueTypeSchemeRequest, ());

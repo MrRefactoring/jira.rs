@@ -68,6 +68,8 @@ impl<'a> CreateCommentRequest<'a> {
     }
 }
 
+await_request!(CreateCommentRequest, Comment);
+
 /// Get the comments for an object by object ID.
 #[derive(Clone)]
 pub struct GetCommentsRequest<'a> {
@@ -113,3 +115,5 @@ impl<'a> GetCommentsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetCommentsRequest, Vec<Comment>);

@@ -169,6 +169,8 @@ impl<'a> GetApplicationPropertyRequest<'a> {
     }
 }
 
+await_request!(GetApplicationPropertyRequest, Vec<ApplicationProperty>);
+
 /// Returns the application properties that are accessible on the *Advanced Settings* page. To navigate to the *Advanced Settings* page in Jira, choose the Jira icon > **Jira settings** > **System**, **General Configuration** and then click **Advanced Settings** (in the upper right).
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -202,6 +204,8 @@ impl<'a> GetAdvancedSettingsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAdvancedSettingsRequest, Vec<ApplicationProperty>);
 
 /// Changes the value of an application property. For example, you can change the value of the `jira.clone.prefix` from its default value of *CLONE -* to *Clone -* if you prefer sentence case capitalization. Editable properties are described below along with their default values.
 ///
@@ -290,6 +294,8 @@ impl<'a> SetApplicationPropertyRequest<'a> {
     }
 }
 
+await_request!(SetApplicationPropertyRequest, ApplicationProperty);
+
 /// Returns the [global settings](https://confluence.atlassian.com/x/qYXKM) in Jira. These settings determine whether optional features (for example, subtasks, time tracking, and others) are enabled. If time tracking is enabled, this operation also returns the time tracking configuration.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** Permission to access Jira.
@@ -320,3 +326,5 @@ impl<'a> GetConfigurationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetConfigurationRequest, Configuration);

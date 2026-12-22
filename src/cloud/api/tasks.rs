@@ -83,6 +83,8 @@ impl<'a> GetTaskRequest<'a> {
     }
 }
 
+await_request!(GetTaskRequest, TaskProgressObject);
+
 /// **Experimental.** Cancels a task.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** either of:
@@ -120,3 +122,5 @@ impl<'a> CancelTaskRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CancelTaskRequest, ());

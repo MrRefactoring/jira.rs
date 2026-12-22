@@ -263,6 +263,8 @@ impl<'a> GetUserRequest<'a> {
     }
 }
 
+await_request!(GetUserRequest, User);
+
 /// **Experimental.** Create user. By default created user will not be notified with email. If password field is not set then password will be randomly generated.
 #[derive(Clone)]
 pub struct CreateUserRequest<'a> {
@@ -294,6 +296,8 @@ impl<'a> CreateUserRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(CreateUserRequest, UserWrite);
 
 /// **Experimental.** Modify user. The 'value' fields present will override the existing value. Fields skipped in request will not be changed.
 #[derive(Clone)]
@@ -353,6 +357,8 @@ impl<'a> UpdateUserRequest<'a> {
     }
 }
 
+await_request!(UpdateUserRequest, UserWrite);
+
 /// **Experimental.** Removes user and its references (like project roles associations, watches, history). Note: user references will not be removed if multiple User Directories are used and there is a user with the same name existing in another directory (shadowing user).
 #[derive(Clone)]
 pub struct RemoveUserRequest<'a> {
@@ -408,6 +414,8 @@ impl<'a> RemoveUserRequest<'a> {
     }
 }
 
+await_request!(RemoveUserRequest, ());
+
 /// Returns available accessibility personal settings along with `enabled` property that indicates the currently logged-in user preference.
 #[derive(Clone)]
 pub struct GetA11yPersonalSettingsRequest<'a> {
@@ -439,6 +447,8 @@ impl<'a> GetA11yPersonalSettingsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetA11yPersonalSettingsRequest, Vec<A11yPersonalSetting>);
 
 /// Validates user anonymization process.
 #[derive(Clone)]
@@ -496,6 +506,8 @@ impl<'a> ValidateUserAnonymizationRequest<'a> {
     }
 }
 
+await_request!(ValidateUserAnonymizationRequest, UserAnonymizationValidation);
+
 /// Schedules a user anonymization process. Requires system admin permission.
 #[derive(Clone)]
 pub struct ScheduleUserAnonymizationRequest<'a> {
@@ -533,6 +545,8 @@ impl<'a> ScheduleUserAnonymizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ScheduleUserAnonymizationRequest, ());
 
 /// Returns information about a user anonymization operation progress.
 #[derive(Clone)]
@@ -578,6 +592,8 @@ impl<'a> GetUserAnonymizationProgressRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetUserAnonymizationProgressRequest, ());
 
 /// Validates user anonymization re-run process.
 #[derive(Clone)]
@@ -663,6 +679,8 @@ impl<'a> ValidateUserAnonymizationRerunRequest<'a> {
     }
 }
 
+await_request!(ValidateUserAnonymizationRerunRequest, UserAnonymizationValidation);
+
 /// Schedules a user anonymization process. Requires system admin permission.
 #[derive(Clone)]
 pub struct ScheduleUserAnonymizationRerunRequest<'a> {
@@ -703,6 +721,8 @@ impl<'a> ScheduleUserAnonymizationRerunRequest<'a> {
     }
 }
 
+await_request!(ScheduleUserAnonymizationRerunRequest, ());
+
 /// Removes stale user anonymization task, for scenarios when the node that was executing it is no longer alive. Use it only after making sure that the parent node of the task is actually down, and not just having connectivity issues.
 #[derive(Clone)]
 pub struct UnlockAnonymizationRequest<'a> {
@@ -734,6 +754,8 @@ impl<'a> UnlockAnonymizationRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UnlockAnonymizationRequest, ());
 
 /// **Experimental.** Add user to given application. Admin permission will be required to perform this operation.
 #[derive(Clone)]
@@ -791,6 +813,8 @@ impl<'a> AddUserToApplicationRequest<'a> {
     }
 }
 
+await_request!(AddUserToApplicationRequest, ());
+
 /// **Experimental.** Remove user from given application. Admin permission will be required to perform this operation.
 #[derive(Clone)]
 pub struct RemoveUserFromApplicationRequest<'a> {
@@ -847,6 +871,8 @@ impl<'a> RemoveUserFromApplicationRequest<'a> {
     }
 }
 
+await_request!(RemoveUserFromApplicationRequest, ());
+
 /// Converts temporary avatar into a real avatar
 #[derive(Clone)]
 pub struct CreateUserAvatarFromTemporaryRequest<'a> {
@@ -898,6 +924,8 @@ impl<'a> CreateUserAvatarFromTemporaryRequest<'a> {
     }
 }
 
+await_request!(CreateUserAvatarFromTemporaryRequest, Avatar);
+
 /// Updates the avatar for the user.
 #[derive(Clone)]
 pub struct UpdateUserAvatarRequest<'a> {
@@ -948,6 +976,8 @@ impl<'a> UpdateUserAvatarRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(UpdateUserAvatarRequest, Option<Avatar>);
 
 /// Creates temporary avatar using multipart. The response is sent back as JSON stored in a textarea. This is because the client uses remote iframing to submit avatars using multipart. So we must send them a valid HTML page back from which the client parses the JSON from.
 /// Creating a temporary avatar is part of a 3-step process in uploading a new avatar for a user: upload, crop, confirm. This endpoint allows you to use a multipart upload instead of sending the image directly as the request body.
@@ -1016,6 +1046,8 @@ impl<'a> StoreTemporaryUserAvatarUsingMultiPartRequest<'a> {
     }
 }
 
+await_request!(StoreTemporaryUserAvatarUsingMultiPartRequest, serde_json::Value);
+
 /// Deletes avatar
 #[derive(Clone)]
 pub struct DeleteUserAvatarRequest<'a> {
@@ -1062,6 +1094,8 @@ impl<'a> DeleteUserAvatarRequest<'a> {
     }
 }
 
+await_request!(DeleteUserAvatarRequest, ());
+
 /// Returns all avatars which are visible for the currently logged in user.
 #[derive(Clone)]
 pub struct GetAllUserAvatarsRequest<'a> {
@@ -1104,6 +1138,8 @@ impl<'a> GetAllUserAvatarsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAllUserAvatarsRequest, GetAllUserAvatars);
 
 /// Returns the default columns for the given user. Admin permission will be required to get columns for a user other than the currently logged in user.
 #[derive(Clone)]
@@ -1148,6 +1184,8 @@ impl<'a> GetUserDefaultColumnsRequest<'a> {
     }
 }
 
+await_request!(GetUserDefaultColumnsRequest, Vec<ColumnOptions>);
+
 /// Sets the default columns for the given user. Admin permission will be required to get columns for a user other than the currently logged in user.
 #[derive(Clone)]
 pub struct SetUserColumnsRequest<'a> {
@@ -1185,6 +1223,8 @@ impl<'a> SetUserColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetUserColumnsRequest, ());
 
 /// Reset the default columns for the given user to the system default. Admin permission will be required to get columns for a user other than the currently logged in user.
 #[derive(Clone)]
@@ -1228,6 +1268,8 @@ impl<'a> ResetUserColumnsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(ResetUserColumnsRequest, ());
 
 /// **Experimental.** Returns a list of users that match the search string. This resource cannot be accessed anonymously.
 /// Duplicated means that the user has an account in more than one directory
@@ -1279,6 +1321,8 @@ impl<'a> GetDuplicatedUsersCountRequest<'a> {
     }
 }
 
+await_request!(GetDuplicatedUsersCountRequest, User);
+
 /// **Experimental.** Returns duplicated users mapped to their directories with an indication if their accounts are active or not.
 /// Duplicated means that the user has an account in more than one directory and either more than one account is active
 /// or the only active account does not belong to the directory with the highest priority.
@@ -1327,6 +1371,8 @@ impl<'a> GetDuplicatedUsersMappingRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetDuplicatedUsersMappingRequest, Avatar);
 
 /// Returns a list of all users. This resource cannot be accessed anonymously.
 /// This Api is a streaming-like endpoint. For performance and security  reasons, it is not indicating the total
@@ -1422,6 +1468,8 @@ impl<'a> GetUserListRequest<'a> {
     }
 }
 
+await_request!(GetUserListRequest, StreamPage);
+
 /// **Experimental.** Modify user password.
 #[derive(Clone)]
 pub struct ChangeUserPasswordRequest<'a> {
@@ -1486,6 +1534,8 @@ impl<'a> ChangeUserPasswordRequest<'a> {
     }
 }
 
+await_request!(ChangeUserPasswordRequest, ());
+
 /// Invalidates session of given user.
 #[derive(Clone)]
 pub struct DeleteSessionRequest<'a> {
@@ -1518,3 +1568,5 @@ impl<'a> DeleteSessionRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(DeleteSessionRequest, ());

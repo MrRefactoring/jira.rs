@@ -12,6 +12,8 @@ impl<'a> AuditRecordsService<'a> {
         Self { client }
     }
 
+    /// **Deprecated:** The Jira Audit Records API is deprecated. Use the [Workspace Events API](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/) for new integrations and migrate existing integrations to it. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3711) for details. Deprecation does not mean immediate removal; no removal date has been announced.
+    ///
     /// Returns a list of audit records. The list can be filtered to include items:
     ///
     ///  *  where each item in `filter` has at least one match in any of these fields:
@@ -31,11 +33,16 @@ impl<'a> AuditRecordsService<'a> {
     ///  *  created or or before a date and time.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
+    #[deprecated(
+        note = "Use the Workspace Events API instead. See <https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/>."
+    )]
     pub fn get_audit_records(&self) -> GetAuditRecordsRequest<'a> {
         GetAuditRecordsRequest::new(self.client)
     }
 }
 
+/// **Deprecated:** The Jira Audit Records API is deprecated. Use the [Workspace Events API](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/) for new integrations and migrate existing integrations to it. See the [deprecation notice](https://developer.atlassian.com/cloud/jira/platform/changelog/#CHANGE-3711) for details. Deprecation does not mean immediate removal; no removal date has been announced.
+///
 /// Returns a list of audit records. The list can be filtered to include items:
 ///
 ///  *  where each item in `filter` has at least one match in any of these fields:
@@ -167,3 +174,5 @@ impl<'a> GetAuditRecordsRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(GetAuditRecordsRequest, AuditRecords);

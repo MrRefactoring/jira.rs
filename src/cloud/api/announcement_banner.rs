@@ -62,6 +62,8 @@ impl<'a> GetBannerRequest<'a> {
     }
 }
 
+await_request!(GetBannerRequest, AnnouncementBannerConfiguration);
+
 /// Updates the announcement banner configuration.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
@@ -104,3 +106,5 @@ impl<'a> SetBannerRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(SetBannerRequest, ());

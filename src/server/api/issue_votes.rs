@@ -61,6 +61,8 @@ impl<'a> GetVotesRequest<'a> {
     }
 }
 
+await_request!(GetVotesRequest, Votes);
+
 /// Adds voter (currently logged user) to particular ticket. You need to be logged in to use this method.
 #[derive(Clone)]
 pub struct AddVoteRequest<'a> {
@@ -94,6 +96,8 @@ impl<'a> AddVoteRequest<'a> {
     }
 }
 
+await_request!(AddVoteRequest, ());
+
 /// Remove your vote from an issue.
 #[derive(Clone)]
 pub struct RemoveVoteRequest<'a> {
@@ -126,3 +130,5 @@ impl<'a> RemoveVoteRequest<'a> {
         self.client.send_raw(&self.config()?).await
     }
 }
+
+await_request!(RemoveVoteRequest, ());
