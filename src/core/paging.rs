@@ -19,7 +19,8 @@ impl<T, P> PageStep<T, P> {
 core_gate! { cursor_pages {
 impl<T, P: PartialEq> PageStep<T, P> {
     pub(crate) fn cursor(items: Vec<T>, requested: &P, next: Option<P>, last: bool) -> Self {
-        Self { items, next: next.filter(|position| !last && position != requested), cursor: true }
+        let next = next.filter(|position| !last && position != requested);
+        Self { cursor: true, ..Self::new(items, next) }
     }
 }
 } }
