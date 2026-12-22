@@ -92,7 +92,7 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 Передайте в `.jql()` строку, результат макроса `jql!` или запрос, собранный через `fields` и `functions`.
 Для стандартных полей IDE подсказывает доступные операции. Значения строк экранируются.
 
-[Примеры JQL](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Поля и функции](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Переход с 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
+[Примеры JQL](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md) · [Поля и функции](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md) · [Переход с 0.5](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
@@ -234,7 +234,7 @@ async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-[Как работать с пользовательскими полями, последовательными изменениями и массовыми операциями Cloud](docs/issue-operations.md).
+[Как работать с пользовательскими полями, последовательными изменениями и массовыми операциями Cloud](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md).
 
 ## Cloud и Data Center
 

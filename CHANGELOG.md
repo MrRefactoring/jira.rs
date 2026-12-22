@@ -7,6 +7,8 @@ version.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-22
+
 ### Added
 
 - Await generated requests directly on all eleven API surfaces.
@@ -950,6 +952,7 @@ Data Center `issue_worklogs().get_issue_worklog()` returns every worklog in one 
 - Harold Dost published `0.0.1` of this crate name in 2021. That release shares no code with this one, but it kept
   the name alive.
 
+[0.6.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.6.0
 [0.5.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.5.0
 [0.4.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.4.0
 [0.3.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.3.0

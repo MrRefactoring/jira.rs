@@ -1,4 +1,4 @@
-# jira 0.5
+# jira 0.6
 
 > Use this Rust crate to call Jira Cloud and Jira Data Center.
 
@@ -40,9 +40,55 @@ Use string values for user input.
 Do not pass user input to `raw`.
 Jira checks the values and the permissions.
 
+## Read issues
+
+Use `jira.issue_ref("OPS-1").select(["summary"]).await?` to read one issue.
+Use `.await` on a generated request to read one response.
+Use `.stream()` on a paginated request to read the items from all pages.
+Import `jira::futures_util::TryStreamExt` to use `try_next`.
+A clone of a request sends a separate request.
+
+Use `jira.search(query).limit(20).await?` to read up to 20 issues.
+Use `page_size` to set the number of items per request.
+Use `count` for an exact count.
+An exact count on Cloud reads all matching pages up to the limit.
+Use `estimated_count` on Cloud for an estimate.
+
+## Fields
+
+Use `issue.typed_fields()?` to read standard fields on Data Center.
+Use `jira.custom_fields().story_points(Some(board_id)).await?` to identify the field for story points.
+Use `CustomField::<R, W>::new("customfield_12345")?` if you know the field ID.
+Import `CustomField` from `jira::operations`.
+Use type R for reads and type W for writes.
+Use `field.read(&issue)?` to read the value.
+Use `field.jql().gte(5)` to build a condition.
+
+## Write issues
+
+Use `issue_ref.set_summary("Ready").build()?` to inspect the request body.
+Use `issue_ref.set_summary("Ready").await?` to update the issue and read the result.
+Use `without_result().await?` to omit the final read.
+If the client returns `WriteError::Refresh`, retry only the read.
+The write succeeded.
+
+Use `sequence` for steps that must run in order.
+A failure stops the sequence.
+Jira keeps the changes from completed steps.
+Use `settled` to continue after a failed step.
+
+## Cloud bulk operations
+
+Use `jira.get_many(keys).await?` to read issues in input order.
+Use `jira.bulk_task(id).wait().await?` to wait for a bulk operation.
+Use `settled` to inspect partial results.
+If you stop the local wait, the remote task continues.
+
 ## References
 
-- [JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md)
-- [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md)
-- [Rust API](https://docs.rs/jira/0.5.0/jira/)
-- [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
+- [Issue operations](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md)
+
+- [JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md)
+- [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md)
+- [Rust API](https://docs.rs/jira/0.6.0/jira/)
+- [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)

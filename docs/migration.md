@@ -1,4 +1,6 @@
-# Upgrade from jira 0.5 to the development version
+# Upgrade from jira 0.5 to 0.6
+
+Set the dependency version to `0.6`. Rust 1.91 remains the minimum version.
 
 Existing calls to `.send().await` and `.send_raw().await` still work. Generated request builders also implement
 `IntoFuture`, so `.await` alone sends one request. See [issue operations](issue-operations.md) for higher-level reads

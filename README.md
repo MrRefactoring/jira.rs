@@ -92,7 +92,7 @@ async fn latest_issues(jira: &CloudClient) -> jira::Result<SearchAndReconcileRes
 Pass a string, a `jql!` expression or a query built with `fields` and `functions` to `.jql()`.
 Your editor can suggest operators for each built-in field. Both builders escape string values.
 
-[JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql.md) · [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/jql-reference.md) · [Migration from 0.4](https://github.com/MrRefactoring/jira.rs/blob/v0.5.0/docs/migration.md)
+[JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md) · [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md) · [Migration from 0.5](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)
 
 ```rust,no_run
 use jira::cloud::{CloudClient, SearchAndReconcileResults};
@@ -234,7 +234,7 @@ async fn review(jira: &CloudClient) -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-[Read about custom fields, ordered writes and Cloud bulk tasks](docs/issue-operations.md).
+[Read about custom fields, ordered writes and Cloud bulk tasks](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md).
 
 ## Cloud and Data Center
 

@@ -1,6 +1,6 @@
 # Issue operations
 
-These examples use the development version of the crate. Use a configured `CloudClient` or `ServerClient` named `jira`.
+These examples use jira 0.6. Use a configured `CloudClient` or `ServerClient` named `jira`.
 The resource constructors do not send HTTP requests. Reading a child resource does not load its parent.
 
 ## Read one page or walk the results
