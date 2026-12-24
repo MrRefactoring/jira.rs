@@ -73,3 +73,28 @@ fn search(project: &str, phrase: Option<&str>) -> String {
 - A bare call in the macro selects a built-in function. Bind application results to a local variable before you pass them to the macro.
 - Jira checks field values, function compatibility, permissions and installed products. Rust does not check these. Use a complete JQL string for history operators such as `WAS` and `CHANGED`.
 - Use `field`, `func` and `func_with` for custom names. Keep function names under application control. Use `raw` only for trusted JQL fragments. String values are escaped, but Jira still interprets text search syntax inside a search term.
+
+## Parse JQL in an editor
+
+Enable the optional `jql-parser` feature to use `jira::jql::parser`. It works with `default-features = false` and makes no network requests. The builder and the `jql!` macro work without it.
+
+```rust
+use jira::jql::parser::{Expected, parse};
+
+let input = "project = OPS  AND status IN (Open, Do)";
+let parsed = parse(input);
+let cursor = input.find("Do").unwrap() + 2;
+let context = parsed.completion_context(cursor).unwrap();
+assert_eq!(context.expected, Expected::Value);
+assert_eq!(context.field, Some("status"));
+
+let mut edited = input.to_owned();
+edited.replace_range(context.replace, "Done");
+assert_eq!(edited, "project = OPS  AND status IN (Open, Done)");
+```
+
+- `source()` borrows the original query. `tokens()` classifies tokens for highlighting. Whitespace stays in the source.
+- `root()` returns a syntax tree even for incomplete input. Inspect `kind`, `span` and `children` on each node. A query can contain a filter expression and an `ORDER BY` clause. A comparison contains its field, operator, optional operand and any history predicates. Nesting is limited to 64 levels.
+- `diagnostics()` reports local syntax errors. Parsing can resume at the next logical operator. Jira still checks field names, values, function arguments and permissions.
+- `completion_context(byte)` gives the expected category and the range to replace. Field and history predicate names retain their original spelling. For example, `status CHANGED BY ` expects a value for the `BY` predicate.
+- Ranges use UTF-8 bytes with an exclusive end. `position` and `byte_at` convert between byte offsets and zero-based lines and columns. Lines split at LF. Columns count Unicode scalar values. Use `char_offset` and `byte_from_chars` for scalar offsets or `utf16_offset` and `byte_from_utf16` for UTF-16 code units. Invalid boundaries return `None`.

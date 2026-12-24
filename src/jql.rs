@@ -51,6 +51,9 @@ pub mod fields;
 /// Built-in Jira functions for Cloud and Data Center.
 pub mod functions;
 mod macros;
+#[cfg(feature = "jql-parser")]
+#[cfg_attr(docsrs, doc(cfg(feature = "jql-parser")))]
+pub mod parser;
 
 /// The name of a field a clause is about.
 ///
