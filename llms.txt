@@ -40,6 +40,14 @@ Use string values for user input.
 Do not pass user input to `raw`.
 Jira checks the values and the permissions.
 
+## Parse JQL
+
+Enable the `jql-parser` feature for an editor.
+Use `jira::jql::parser::parse` to check the syntax locally.
+Read `diagnostics()` for errors.
+Pass a UTF-8 byte offset to `completion_context()`.
+Jira checks field names, values and permissions.
+
 ## Read issues
 
 Use `jira.issue_ref("OPS-1").select(["summary"]).await?` to read one issue.
@@ -86,9 +94,9 @@ If you stop the local wait, the remote task continues.
 
 ## References
 
-- [Issue operations](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/issue-operations.md)
+- [Issue operations](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/issue-operations.md)
 
-- [JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql.md)
-- [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/jql-reference.md)
-- [Rust API](https://docs.rs/jira/0.6.0/jira/)
-- [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.0/docs/migration.md)
+- [JQL guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/jql.md)
+- [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/jql-reference.md)
+- [Rust API](https://docs.rs/jira/0.6.1/jira/)
+- [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/migration.md)
