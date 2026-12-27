@@ -7,6 +7,14 @@ version.
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-27
+
+### Added
+
+- Enable the optional `jql-parser` feature to parse JQL locally, including incomplete expressions.
+- Inspect syntax trees, token ranges, diagnostics and the completion context at a cursor position.
+- Convert between UTF-8 byte offsets, Unicode scalar positions and UTF-16 offsets.
+
 ## [0.6.0] - 2026-12-22
 
 ### Added
@@ -952,6 +960,7 @@ Data Center `issue_worklogs().get_issue_worklog()` returns every worklog in one 
 - Harold Dost published `0.0.1` of this crate name in 2021. That release shares no code with this one, but it kept
   the name alive.
 
+[0.6.1]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.6.1
 [0.6.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.6.0
 [0.5.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.5.0
 [0.4.0]: https://github.com/MrRefactoring/jira.rs/releases/tag/v0.4.0
