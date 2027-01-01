@@ -12,5 +12,6 @@ pub struct ObjectAttributeValueIn {
     /// | User        | The value is the Jira User key to set |
     /// | Group       | The value is the Jira Group key to set |
     /// | Status      | The value is the Status ID in Assets |
+    /// | People      | The value is an identity ARI of a user, group, or team, for example ari:cloud:identity::user/{accountId} |
     pub value: String,
 }

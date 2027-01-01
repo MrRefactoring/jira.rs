@@ -20,6 +20,7 @@ pub struct ObjectTypeAttributeCreate {
     /// | 4 | Group |
     /// | 6 | Project |
     /// | 7 | Status |
+    /// | 12 | People |
     pub r#type: i64,
     /// | Id | Description (mandatory if type = Default) |
     /// | -- | ----------- |
@@ -41,18 +42,23 @@ pub struct ObjectTypeAttributeCreate {
     /// It is mandatory for Type = Object reference and should point to the referenced object type id
     ///
     /// For a Project attribute (type = 6), the cloud ID of the site used to resolve project values. This reuses typeValue; do not send a separate cloud_id or sitePickerEntry request property. If omitted or blank on create, the current request tenant site is used when its cloud ID is available.
+    ///
+    /// For People (type 12), an optional JSON string describing user group scope and group/team allowlists. Allowed kinds (`user`, `group`, `team`) are set on `ariTypeValidationConfiguration`, not `typeValue`.
     #[serde(rename = "typeValue", default, skip_serializing_if = "Option::is_none")]
     pub type_value: Option<String>,
     /// Valid for Type User. The Jira groups to restrict selection to
     #[serde(rename = "typeValueMulti", default, skip_serializing_if = "Option::is_none")]
     pub type_value_multi: Option<Vec<String>>,
+    /// Valid for Type People (12). Allowed identity kinds that can be stored as values. One or more of `user`, `group`, `team`. Required when creating a People attribute.
+    #[serde(rename = "ariTypeValidationConfiguration", default, skip_serializing_if = "Option::is_none")]
+    pub ari_type_validation_configuration: Option<Vec<String>>,
     /// Valid for Type Url, User, Object and Confluence. For Url (DISABLED, ENABLED), for Object (ReferenceTypeId), for User (SHOW_PROFILE, HIDE_PROFILE), for Confluence (Confluence Space Id). It is mandatory for Type = Object reference
     #[serde(rename = "additionalValue", default, skip_serializing_if = "Option::is_none")]
     pub additional_value: Option<String>,
-    /// Valid for Type Email, Select, Object, User, Group, Version and Project
+    /// Valid for Type Email, Select, Object, User, Group, Version, Project and People
     #[serde(rename = "minimumCardinality", default, skip_serializing_if = "Option::is_none")]
     pub minimum_cardinality: Option<i64>,
-    /// Valid for Type Email, Select, Object, User, Group, Version and Project
+    /// Valid for Type Email, Select, Object, User, Group, Version, Project and People
     #[serde(rename = "maximumCardinality", default, skip_serializing_if = "Option::is_none")]
     pub maximum_cardinality: Option<i64>,
     /// Valid for Integer and Double object type attributes
