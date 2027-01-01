@@ -6,7 +6,7 @@ Reviewed January 1, 2027 against the [Jira Cloud](https://developer.atlassian.co
 
 Keep the same import paths and enable only the API features you use. The default remains `cloud`. Consumers building exhaustive literals for `server::RoleActor`, `assets::ObjectTypeAttributeCreate` or `assets::ObjectTypeAttributeUpdate` need to supply the new optional members or use `..Default::default()`. In exhaustive patterns add `..` to ignore the new members. In particular, a People attribute (type 12) needs `ari_type_validation_configuration` listing the permitted kinds from `user`, `group` and `team`.
 
-Named arrays now use a single `Vec<T>` for a single JSON array. Remove the extra vector around `admin::RoleIds`, `user_management::LifecycleErrors` and the Cloud aliases `LegacyJackson1ListAttachment`, `LegacyJackson1ListColumnItem`, `LegacyJackson1ListIssueEvent`, `LegacyJackson1ListIssueTypeWithStatus`, `LegacyJackson1ListProject`, `LegacyJackson1ListProjectComponent`, `LegacyJackson1ListProjectRoleDetails`, `LegacyJackson1ListProjectType`, `LegacyJackson1ListUserMigration`, `LegacyJackson1ListVersion` and `LegacyJackson1ListWorklog`. For example, replace `vec![vec![role]]` with `vec![role]` for a single role ID.
+Named arrays now use a single `Vec<T>` for a single JSON array. Remove the extra vector around `admin::RoleIds` and `user_management::LifecycleErrors`. The unused Cloud `LegacyJackson1List*` schema aliases have been removed because no operation references them; if your code imported one directly, use the corresponding `Vec<T>` instead. For example, replace `vec![vec![role]]` with `vec![role]` for a single role ID.
 
 ```rust
 use jira::admin::RoleIds;
