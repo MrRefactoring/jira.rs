@@ -527,7 +527,7 @@ impl<'a> SearchIssuesRequest<'a> {
             request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.issues.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), page.is_last.unwrap_or(false)))
+            crate::core::PageStep::token(items, page.next_page_token, page.is_last)
         })
     }
 
@@ -589,7 +589,7 @@ impl<'a> SearchIssuesPostRequest<'a> {
             request.search_and_reconcile_request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.issues.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), page.is_last.unwrap_or(false)))
+            crate::core::PageStep::token(items, page.next_page_token, page.is_last)
         })
     }
 

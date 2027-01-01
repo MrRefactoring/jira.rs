@@ -165,19 +165,16 @@ impl<'a> FindObjectsRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.page = Some(position.0);
-            let requested = request.result_per_page.as_deref().and_then(|size| size.parse::<i64>().ok());
             let page = request.send().await?;
-            let skipped = position.1.unwrap_or_else(|| {
-                let size = page.page_size.filter(|size| *size > 0).or(requested).unwrap_or_default().max(0);
-                position.0.saturating_sub(1).max(0).saturating_mul(size)
-            });
             let items = page.object_entries.unwrap_or_default();
-            let count = items.len() as i64;
-            Ok(crate::core::PageStep::new(
+            crate::core::PageStep::numbered(
                 items,
-                (count > 0 && page.total_filter_count.is_none_or(|total| skipped.saturating_add(count) < total))
-                    .then_some((position.0.saturating_add(1), Some(skipped.saturating_add(count)))),
-            ))
+                position,
+                page.page_number,
+                page.page_size,
+                page.total_filter_count,
+                false,
+            )
         })
     }
 

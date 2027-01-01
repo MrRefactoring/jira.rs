@@ -391,19 +391,9 @@ impl<'a> GetCustomFieldOptionsRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.page = Some(position.0);
-            let requested = request.max_results;
             let page = request.send().await?;
-            let skipped = position.1.unwrap_or_else(|| {
-                let size = requested.unwrap_or_default().max(0);
-                position.0.saturating_sub(1).max(0).saturating_mul(size)
-            });
             let items = page.options.unwrap_or_default();
-            let count = items.len() as i64;
-            Ok(crate::core::PageStep::new(
-                items,
-                (count > 0 && page.total.is_none_or(|total| skipped.saturating_add(count) < total))
-                    .then_some((position.0.saturating_add(1), Some(skipped.saturating_add(count)))),
-            ))
+            crate::core::PageStep::numbered(items, position, None, None, page.total, false)
         })
     }
 

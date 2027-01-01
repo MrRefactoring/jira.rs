@@ -3,11 +3,11 @@ macro_rules! core_gate {
         $(#[cfg($condition)] $item)*
     };
     (page_streams { $($item:item)* }) => { core_gate!(@apply any(
-            feature = "admin", feature = "audit-log", feature = "agile", feature = "assets", feature = "assets-server",
+            feature = "admin", feature = "agile", feature = "assets", feature = "assets-server",
             feature = "cloud", feature = "server", feature = "service-desk", feature = "service-desk-server",
             feature = "teams", feature = "user-provisioning"
         ); $($item)*); };
-    (cursor_pages { $($item:item)* }) => { core_gate!(@apply any(feature = "admin", feature = "audit-log", feature = "agile", feature = "cloud", feature = "server", feature = "teams"); $($item)*); };
+    (cursor_pages { $($item:item)* }) => { core_gate!(@apply any(feature = "admin", feature = "agile", feature = "cloud", feature = "server", feature = "teams"); $($item)*); };
     (offset_pages { $($item:item)* }) => { core_gate!(@apply any(
             feature = "agile", feature = "assets", feature = "assets-server", feature = "cloud",
             feature = "server", feature = "service-desk", feature = "service-desk-server"

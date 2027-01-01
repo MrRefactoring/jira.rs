@@ -16,19 +16,43 @@ impl<T, P> PageStep<T, P> {
     }
 }
 
-#[cfg(feature = "agile")]
+#[cfg(any(feature = "agile", feature = "cloud", feature = "teams", feature = "server"))]
 impl<T> PageStep<T, Option<String>> {
-    pub(crate) fn software(items: Vec<T>, next: Option<String>, last: bool) -> Result<Self> {
-        let next = if last {
-            None
-        } else {
-            let token = next
-                .filter(|token| !token.is_empty())
-                .ok_or(crate::core::Error::Pagination("Software returned isLast=false without a nextPageToken."))?;
-            Some(Some(token))
-        };
+    pub(crate) fn token(items: Vec<T>, next: Option<String>, last: Option<bool>) -> Result<Self> {
+        let token = next.filter(|token| !token.trim().is_empty());
+        if last == Some(false) && token.is_none() {
+            return Err(crate::core::Error::Pagination("A non-final page has no continuation token."));
+        }
+        Ok(Self::cursor(items, token.map(Some), last == Some(true)))
+    }
+}
 
-        Ok(Self::cursor(items, next, last))
+#[cfg(any(feature = "server", feature = "assets-server"))]
+impl<T> PageStep<T, (i64, Option<i64>)> {
+    pub(crate) fn numbered(items: Vec<T>, position: (i64,Option<i64>), number: Option<i64>, size: Option<i64>, total: Option<i64>, last: bool) -> Result<Self> {
+        let (page, skipped) = position;
+        if number.is_some_and(|number| number != page) {
+            return Err(crate::core::Error::Pagination("The server returned a different page number."));
+        }
+        let count = items.len() as i64;
+        let size = size.filter(|size| *size > 0).unwrap_or(count);
+        let skipped = skipped.unwrap_or_else(|| page.saturating_sub(1).max(0).saturating_mul(size));
+        let seen = skipped.saturating_add(count);
+        let next = if count > 0 && !last && total.is_none_or(|total| seen < total) {
+            let next = page.checked_add(1).ok_or(crate::core::Error::Pagination("Page number overflow."))?;
+            Some((next, Some(seen)))
+        } else {
+            None
+        };
+        Ok(Self::new(items, next))
+    }
+}
+
+#[cfg(feature = "cloud")]
+impl<T> PageStep<T, i64> {
+    pub(crate) fn user_window(items: Vec<T>, start: i64, size: i64, last: bool) -> Self {
+        let next = start.saturating_add(size);
+        Self::new(items, (!last && size > 0 && next < 1000).then_some(next))
     }
 }
 
@@ -69,7 +93,7 @@ impl<T> PageStep<T, i64> {
 }
 } }
 
-#[cfg(any(feature = "admin", feature = "audit-log"))]
+#[cfg(feature = "admin")]
 pub(crate) fn cursor_from_url(next: Option<String>) -> Result<Option<String>> {
     let Some(next) = next.filter(|next| !next.is_empty()) else {
         return Ok(None);
@@ -222,7 +246,7 @@ mod tests {
     }
     } }
 
-    #[cfg(any(feature = "admin", feature = "audit-log"))]
+    #[cfg(feature = "admin")]
     #[test]
     fn extracts_cursor_from_absolute_and_relative_urls() {
         assert_eq!(
@@ -233,7 +257,7 @@ mod tests {
         assert_eq!(cursor_from_url(Some("?cursor=third".into())).unwrap(), Some("third".into()));
     }
 
-    #[cfg(any(feature = "admin", feature = "audit-log"))]
+    #[cfg(feature = "admin")]
     #[test]
     fn absent_empty_or_missing_cursor_ends_walk() {
         assert_eq!(cursor_from_url(None).unwrap(), None);
@@ -243,7 +267,7 @@ mod tests {
         assert_eq!(cursor_from_url(Some("/v1/users?limit=2".into())).unwrap(), None);
     }
 
-    #[cfg(any(feature = "admin", feature = "audit-log"))]
+    #[cfg(feature = "admin")]
     #[test]
     fn ignores_fragment_after_query() {
         assert_eq!(

@@ -772,7 +772,7 @@ impl<'a> GetIssuesForSprintRequest<'a> {
             request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.issues;
-            crate::core::PageStep::software(items, page.next_page_token, page.is_last)
+            crate::core::PageStep::token(items, page.next_page_token, Some(page.is_last))
         })
     }
 
