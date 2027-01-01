@@ -6,10 +6,10 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 
 | Status | Operations |
 |---|---:|
-| identical | 169 |
+| identical | 167 |
 | values named on one side | 27 |
 | parameters differ | 28 |
-| platform parameters | 76 |
+| platform parameters | 79 |
 | type differs | 55 |
 | stream on one side | 4 |
 | Paired operations | 302 |
@@ -326,11 +326,11 @@ This matrix compares generated operations in Cloud (`CloudClient` and `AgileClie
 | Method | Data Center endpoint | Cloud endpoint | Status | Note |
 |---|---|---|---|---|
 | `archive_issues` | `POST /rest/api/2/issue/archive` | `PUT /rest/api/3/issue/archive` | parameters differ, platform parameters, type differs | 1 Cloud positional parameters / 0 Data Center; Data Center only: `body`, `notify_users`; `IssueArchivalSyncResponse` / `serde_json::Value` |
-| `assign_issue` | `PUT /rest/api/2/issue/{…}/assignee` | `PUT /rest/api/3/issue/{…}/assignee` | parameters differ | `account_id: Option<String>` / `user: User` |
-| `create_issue` | `POST /rest/api/2/issue` | `POST /rest/api/3/issue` | platform parameters | Cloud only: `prefer_field_associated_errors` |
-| `create_issues` | `POST /rest/api/2/issue/bulk` | `POST /rest/api/3/issue/bulk` | identical | — |
-| `delete_issue` | `DELETE /rest/api/2/issue/{…}` | `DELETE /rest/api/3/issue/{…}` | identical | — |
-| `do_transition` | `POST /rest/api/2/issue/{…}/transitions` | `POST /rest/api/3/issue/{…}/transitions` | platform parameters | Cloud only: `prefer_field_associated_errors` |
+| `assign_issue` | `PUT /rest/api/2/issue/{…}/assignee` | `PUT /rest/api/3/issue/{…}/assignee` | parameters differ, platform parameters | `account_id: Option<String>` / `user: User`; Cloud only: `notify_users` |
+| `create_issue` | `POST /rest/api/2/issue` | `POST /rest/api/3/issue` | platform parameters | Cloud only: `notify_users`, `prefer_field_associated_errors` |
+| `create_issues` | `POST /rest/api/2/issue/bulk` | `POST /rest/api/3/issue/bulk` | platform parameters | Cloud only: `notify_users` |
+| `delete_issue` | `DELETE /rest/api/2/issue/{…}` | `DELETE /rest/api/3/issue/{…}` | platform parameters | Cloud only: `notify_users` |
+| `do_transition` | `POST /rest/api/2/issue/{…}/transitions` | `POST /rest/api/3/issue/{…}/transitions` | platform parameters | Cloud only: `notify_users`, `prefer_field_associated_errors` |
 | `edit_issue` | `PUT /rest/api/2/issue/{…}` | `PUT /rest/api/3/issue/{…}` | platform parameters | Cloud only: `expand`, `override_editable_flag`, `override_screen_security`, `return_issue` |
 | `get_create_issue_meta_issue_type_id` | `GET /rest/api/2/issue/createmeta/{…}/issuetypes/{…}` | `GET /rest/api/3/issue/createmeta/{…}/issuetypes/{…}` | type differs | `PageOfCreateMetaIssueTypeWithField` / `Page<FieldMeta>` |
 | `get_create_issue_meta_issue_types` | `GET /rest/api/2/issue/createmeta/{…}/issuetypes` | `GET /rest/api/3/issue/createmeta/{…}/issuetypes` | type differs | `PageOfCreateMetaIssueTypes` / `Page<CreateMetaIssueType>` |
