@@ -21,6 +21,7 @@ typed, and requests that page have a `stream()`. It covers:
 - **[Jira Service Management API](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro/)** - requests, queues, organizations
 - **[Assets API](https://developer.atlassian.com/cloud/assets/rest/)** - the configuration management database, on Cloud and Data Center
 - **[Teams API](https://developer.atlassian.com/platform/teams/rest/v1/)** - teams and their members
+- **[Workspace Events](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/)** - Jira Cloud audit events
 - **[Organization APIs](https://developer.atlassian.com/cloud/admin/organization/rest/)** - administration, user management and SCIM provisioning
 - **[Jira Data Center API](https://developer.atlassian.com/server/jira/platform/rest/)** - self-hosted Jira, platform and Agile in one surface
 - **[Jira Service Management Data Center API](https://developer.atlassian.com/server/jira-servicedesk/rest/)** - self-hosted requests, queues, request types, organizations
@@ -387,6 +388,29 @@ fn proxied_client() -> Result<Client, Box<dyn std::error::Error>> {
 }
 ```
 
+## Cloud audit events
+
+Enable `audit-log` and use the raw workspace ARI. Cloud OAuth resolves the gateway automatically. With Basic authentication, build a dedicated client for the gateway.
+
+```rust,no_run
+# #[cfg(feature = "audit-log")]
+# async fn read_audit(email: &str, token: &str, workspace_ari: &str) -> jira::Result<()> {
+use jira::{Auth, Client, audit_log::AuditLogClient};
+
+let client = Client::builder()
+    .host("https://api.atlassian.com")
+    .auth(Auth::api_token(email, token))
+    .build()?;
+let audit = AuditLogClient::new(client);
+let page = audit.events().get_workspace_events(workspace_ari).limit(25).await?;
+println!("{} events", page.data.len());
+# Ok(())
+# }
+# fn main() {}
+```
+
+[API changes, limits and migration from 0.6.1](https://github.com/MrRefactoring/jira.rs/blob/master/docs/atlassian-2027.md)
+
 ## Feature flags
 
 One feature per API surface; a surface you do not enable is not compiled.
@@ -399,6 +423,7 @@ One feature per API surface; a surface you do not enable is not compiled.
 | `server` | Jira Data Center, platform and Agile in one surface |
 | `service-desk-server` | Jira Service Management Data Center |
 | `assets` / `assets-server` | Assets, on Cloud and Data Center |
+| `audit-log` | Workspace Events, action discovery and asynchronous audit queries |
 | `admin` | Organization administration |
 | `teams` | Teams |
 | `user-management` / `user-provisioning` | User management and SCIM provisioning |

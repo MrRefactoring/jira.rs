@@ -100,3 +100,5 @@ If you stop the local wait, the remote task continues.
 - [Fields and functions](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/jql-reference.md)
 - [Rust API](https://docs.rs/jira/0.6.1/jira/)
 - [Migration guide](https://github.com/MrRefactoring/jira.rs/blob/v0.6.1/docs/migration.md)
+
+- [Workspace Events, Cloud limits and migration from 0.6.1](https://github.com/MrRefactoring/jira.rs/blob/master/docs/atlassian-2027.md)
