@@ -159,7 +159,7 @@ impl Client {
         Self::decode(config, &response)
     }
 
-    #[cfg(feature = "cloud")]
+    #[cfg(any(feature = "cloud", feature = "audit-log"))]
     pub(crate) async fn poll<T: DeserializeOwned>(&self, config: &RequestConfig) -> Result<(T, Option<Duration>)> {
         let response = self.execute(config).await?;
         let delay = parse_retry_after(response.header("retry-after"), SystemTime::now());
@@ -258,15 +258,17 @@ impl Client {
         #[cfg(feature = "coverage")]
         crate::core::coverage::record(&config.endpoint());
 
-        let base = match &self.inner.oauth {
-            Some(manager) => Some(manager.base_url().await?),
-            None => self.inner.host.clone(),
-        };
-
         let absolute = config.url.starts_with("http://") || config.url.starts_with("https://");
         let path =
             if config.url.starts_with('/') || absolute { config.url.clone() } else { format!("/{}", config.url) };
 
+        let base = match &self.inner.oauth {
+            Some(manager) => Some(manager.base_for_path(&path).await?),
+            None => self.inner.host.clone(),
+        };
+
+        let workspace = path.starts_with("/audit-log/v1/workspaces/");
+        let creates_query = workspace && config.method == Method::POST && path.ends_with("/event-queries");
         let url = match base {
             Some(base) if !absolute => format!("{}{path}", base.trim_end_matches('/')),
             _ => path,
@@ -288,12 +290,16 @@ impl Client {
         let mut attempt = 0;
         let mut delay = self.inner.retry.initial_delay;
         let mut reauthenticated = false;
-        let max_attempts = self.inner.retry.max_attempts.max(1);
+        let max_attempts = if creates_query { 1 } else { self.inner.retry.max_attempts.max(1) };
 
         let response = loop {
             match self.send_once(config, &url, credential.header.as_deref()).await {
                 Err(error) => {
-                    let network = to_network_error(error, &url);
+                    let network = if workspace {
+                        to_network_error(error.without_url(), "/audit-log/v1/workspaces")
+                    } else {
+                        to_network_error(error, &url)
+                    };
 
                     if attempt + 1 < max_attempts && network.is_transient() {
                         attempt += 1;

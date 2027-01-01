@@ -1,7 +1,8 @@
-use serde::{Deserialize, Deserializer};
-use serde_json::Value;
+core_gate! { optional_dates {
+pub fn deserialize_timestamp<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<Option<String>, D::Error> {
+    use serde::Deserialize;
+    use serde_json::Value;
 
-pub fn deserialize_timestamp<'de, D: Deserializer<'de>>(deserializer: D) -> Result<Option<String>, D::Error> {
     match Option::<Value>::deserialize(deserializer)? {
         None | Some(Value::Null) => Ok(None),
         Some(Value::String(text)) => Ok(Some(text)),
@@ -10,8 +11,13 @@ pub fn deserialize_timestamp<'de, D: Deserializer<'de>>(deserializer: D) -> Resu
     }
 }
 
+} }
+
 core_gate! { required_dates {
-pub fn deserialize_required_timestamp<'de, D: Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+pub fn deserialize_required_timestamp<'de, D: serde::Deserializer<'de>>(deserializer: D) -> Result<String, D::Error> {
+    use serde::Deserialize;
+    use serde_json::Value;
+
     match Value::deserialize(deserializer)? {
         Value::String(text) => Ok(text),
         Value::Number(number) => Ok(number.to_string()),

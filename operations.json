@@ -1686,6 +1686,48 @@
     "operation": "getObjectQrCode"
   },
   {
+    "surface": "auditLog",
+    "method": "GET",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-actions",
+    "operation": "getEventActions"
+  },
+  {
+    "surface": "auditLog",
+    "method": "GET",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-queries",
+    "operation": "listWorkspaceEventQueries"
+  },
+  {
+    "surface": "auditLog",
+    "method": "POST",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-queries",
+    "operation": "createWorkspaceEventQuery"
+  },
+  {
+    "surface": "auditLog",
+    "method": "GET",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-queries/{queryId}",
+    "operation": "getWorkspaceEventQuery"
+  },
+  {
+    "surface": "auditLog",
+    "method": "POST",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-queries/{queryId}/cancel",
+    "operation": "cancelWorkspaceEventQuery"
+  },
+  {
+    "surface": "auditLog",
+    "method": "GET",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/event-queries/{queryId}/results",
+    "operation": "getWorkspaceEventQueryResults"
+  },
+  {
+    "surface": "auditLog",
+    "method": "GET",
+    "path": "/audit-log/v1/workspaces/{workspaceId}/events",
+    "operation": "getWorkspaceEvents"
+  },
+  {
     "surface": "cloud",
     "method": "POST",
     "path": "/rest/api/3/agents/bulk/invoke/batch",

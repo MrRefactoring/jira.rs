@@ -154,6 +154,14 @@ the full refresh credentials.",
         Ok(())
     }
 
+    pub(crate) async fn base_for_path(&self, path: &str) -> Result<String> {
+        if path.starts_with("/audit-log/v1/") && matches!(self.inner.deployment, Deployment::Cloud { .. }) {
+            return Ok("https://api.atlassian.com".to_owned());
+        }
+
+        self.base_url().await
+    }
+
     pub(crate) async fn base_url(&self) -> Result<String> {
         match &self.inner.deployment {
             Deployment::Server { host, .. } => Ok(host.clone()),
@@ -525,6 +533,15 @@ mod tests {
         manager.force_refresh(1).await.unwrap();
 
         assert_eq!(server.received_requests().await.unwrap().len(), 2);
+    }
+
+    #[tokio::test]
+    async fn workspace_events_do_not_resolve_a_site() {
+        let server = MockServer::start().await;
+        let config = OAuth2Config { cloud_id: None, ..refreshable(Some("fresh"), None) };
+        let base = manager(&config, &server).base_for_path("/audit-log/v1/workspaces/test/events").await.unwrap();
+        assert_eq!(base, "https://api.atlassian.com");
+        assert!(server.received_requests().await.unwrap().is_empty());
     }
 
     #[tokio::test]

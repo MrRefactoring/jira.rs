@@ -13,6 +13,7 @@ const SURFACES: &[&str] = &[
     "agile",
     "assets",
     "assets_server",
+    "audit_log",
     "cloud",
     "server",
     "service_desk",

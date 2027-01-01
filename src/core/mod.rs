@@ -32,7 +32,8 @@ mod product;
 mod query;
 mod retry;
 mod tenant_context;
-core_gate! { optional_dates { #[cfg(not(feature = "jiff"))] mod timestamp; } }
+#[cfg(not(feature = "jiff"))]
+mod timestamp;
 core_gate! { untagged_variants { pub(crate) mod untagged; } }
 
 pub use auth::{Auth, BoxFuture, OAuth2Config, OAuth2ServerConfig, TokenProvider, TokenRefreshHook};
@@ -49,7 +50,7 @@ pub use error::{
 pub use extensible::Extensible;
 pub use mime::mime_type_for;
 pub use multipart::{Attachment, MultipartBody};
-#[cfg(feature = "admin")]
+#[cfg(any(feature = "admin", feature = "audit-log"))]
 pub(crate) use paging::cursor_from_url;
 core_gate! { page_streams { pub(crate) use paging::{PageStep, stream_pages}; } }
 core_gate! { path_segments { pub(crate) use path::encode_path_segment; } }

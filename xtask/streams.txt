@@ -1,5 +1,6 @@
 admin events poll_events — A polling feed with no last page: the caller keeps the cursor and decides when to ask again, so a stream over it would not end.
 agile issue get_issue — Fetches one issue by key; only its optional expanded changelog is paginated.
+audit_log event_queries get_workspace_event_query_results — A pending query returns 202. The caller waits for Retry-After before polling for a page.
 cloud issue_comments get_comments_by_ids — Fetches the supplied finite list of comment IDs; this request exposes no paging control for its page-shaped answer.
 cloud issue_priorities get_priority — Fetches one priority by ID; only its optional expanded schemes are paginated.
 cloud issues get_change_logs_by_ids — Fetches the supplied finite list of changelog IDs; this request exposes no paging control for its page-shaped answer.

@@ -39,6 +39,10 @@ pub mod assets;
 #[cfg_attr(docsrs, doc(cfg(feature = "assets-server")))]
 pub mod assets_server;
 
+#[cfg(feature = "audit-log")]
+#[cfg_attr(docsrs, doc(cfg(feature = "audit-log")))]
+pub mod audit_log;
+
 #[cfg(feature = "cloud")]
 #[cfg_attr(docsrs, doc(cfg(feature = "cloud")))]
 pub mod cloud;
