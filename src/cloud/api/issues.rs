@@ -530,12 +530,19 @@ pub struct CreateIssueRequest<'a> {
     client: &'a crate::core::Client,
     update_history: Option<bool>,
     prefer_field_associated_errors: Option<bool>,
+    notify_users: Option<bool>,
     issue_update_details: IssueUpdateDetails,
 }
 
 impl<'a> CreateIssueRequest<'a> {
     fn new(client: &'a crate::core::Client, issue_update_details: IssueUpdateDetails) -> Self {
-        Self { client, issue_update_details, update_history: None, prefer_field_associated_errors: None }
+        Self {
+            client,
+            issue_update_details,
+            update_history: None,
+            prefer_field_associated_errors: None,
+            notify_users: None,
+        }
     }
 
     /// Whether the project in which the issue is created is added to the user's **Recently viewed** project list, as shown under **Projects** in Jira. When provided, the issue type and request type are added to the user's history for a project. These values are then used to provide defaults on the issue create screen.
@@ -554,6 +561,13 @@ impl<'a> CreateIssueRequest<'a> {
         self
     }
 
+    #[must_use]
+    pub fn notify_users(mut self, value: bool) -> Self {
+        self.notify_users = Some(value);
+
+        self
+    }
+
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
         let mut config = crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/issue".to_owned());
@@ -566,6 +580,10 @@ impl<'a> CreateIssueRequest<'a> {
             config
                 .query
                 .push(("preferFieldAssociatedErrors".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.notify_users {
+            config.query.push(("notifyUsers".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         let body = match serde_json::to_value(&self.issue_update_details)? {
@@ -727,18 +745,30 @@ await_request!(ArchiveIssuesRequest, IssueArchivalSyncResponse);
 #[derive(Clone)]
 pub struct CreateIssuesRequest<'a> {
     client: &'a crate::core::Client,
+    notify_users: Option<bool>,
     issues_update: IssuesUpdate,
 }
 
 impl<'a> CreateIssuesRequest<'a> {
     fn new(client: &'a crate::core::Client, issues_update: IssuesUpdate) -> Self {
-        Self { client, issues_update }
+        Self { client, issues_update, notify_users: None }
+    }
+
+    #[must_use]
+    pub fn notify_users(mut self, value: bool) -> Self {
+        self.notify_users = Some(value);
+
+        self
     }
 
     /// The request as the transport will send it.
     pub fn config(&self) -> crate::core::Result<crate::core::RequestConfig> {
         let mut config =
             crate::core::RequestConfig::new(crate::core::Method::POST, "/rest/api/3/issue/bulk".to_owned());
+
+        if let Some(value) = &self.notify_users {
+            config.query.push(("notifyUsers".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
 
         let body = match serde_json::to_value(&self.issues_update)? {
             serde_json::Value::Object(object) => object,
@@ -1518,17 +1548,25 @@ pub struct DeleteIssueRequest<'a> {
     client: &'a crate::core::Client,
     issue_id_or_key: String,
     delete_subtasks: Option<bool>,
+    notify_users: Option<bool>,
 }
 
 impl<'a> DeleteIssueRequest<'a> {
     fn new(client: &'a crate::core::Client, issue_id_or_key: impl Into<String>) -> Self {
-        Self { client, issue_id_or_key: issue_id_or_key.into(), delete_subtasks: None }
+        Self { client, issue_id_or_key: issue_id_or_key.into(), delete_subtasks: None, notify_users: None }
     }
 
     /// Whether the issue's subtasks are deleted when the issue is deleted.
     #[must_use]
     pub fn delete_subtasks(mut self, value: bool) -> Self {
         self.delete_subtasks = Some(value);
+
+        self
+    }
+
+    #[must_use]
+    pub fn notify_users(mut self, value: bool) -> Self {
+        self.notify_users = Some(value);
 
         self
     }
@@ -1542,6 +1580,10 @@ impl<'a> DeleteIssueRequest<'a> {
 
         if let Some(value) = &self.delete_subtasks {
             config.query.push(("deleteSubtasks".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.notify_users {
+            config.query.push(("notifyUsers".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         Ok(config)
@@ -1577,12 +1619,20 @@ await_request!(DeleteIssueRequest, ());
 pub struct AssignIssueRequest<'a> {
     client: &'a crate::core::Client,
     issue_id_or_key: String,
+    notify_users: Option<bool>,
     account_id: Option<String>,
 }
 
 impl<'a> AssignIssueRequest<'a> {
     fn new(client: &'a crate::core::Client, issue_id_or_key: impl Into<String>, account_id: Option<String>) -> Self {
-        Self { client, issue_id_or_key: issue_id_or_key.into(), account_id }
+        Self { client, issue_id_or_key: issue_id_or_key.into(), account_id, notify_users: None }
+    }
+
+    #[must_use]
+    pub fn notify_users(mut self, value: bool) -> Self {
+        self.notify_users = Some(value);
+
+        self
     }
 
     /// The request as the transport will send it.
@@ -1591,6 +1641,10 @@ impl<'a> AssignIssueRequest<'a> {
             crate::core::Method::PUT,
             format!("/rest/api/3/issue/{}/assignee", crate::core::encode_path_segment(&self.issue_id_or_key)),
         );
+
+        if let Some(value) = &self.notify_users {
+            config.query.push(("notifyUsers".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
 
         let mut body = serde_json::Map::new();
 
@@ -2040,6 +2094,7 @@ pub struct DoTransitionRequest<'a> {
     client: &'a crate::core::Client,
     issue_id_or_key: String,
     prefer_field_associated_errors: Option<bool>,
+    notify_users: Option<bool>,
     issue_update_details: IssueUpdateDetails,
 }
 
@@ -2054,6 +2109,7 @@ impl<'a> DoTransitionRequest<'a> {
             issue_id_or_key: issue_id_or_key.into(),
             issue_update_details,
             prefer_field_associated_errors: None,
+            notify_users: None,
         }
     }
 
@@ -2061,6 +2117,13 @@ impl<'a> DoTransitionRequest<'a> {
     #[must_use]
     pub fn prefer_field_associated_errors(mut self, value: bool) -> Self {
         self.prefer_field_associated_errors = Some(value);
+
+        self
+    }
+
+    #[must_use]
+    pub fn notify_users(mut self, value: bool) -> Self {
+        self.notify_users = Some(value);
 
         self
     }
@@ -2076,6 +2139,10 @@ impl<'a> DoTransitionRequest<'a> {
             config
                 .query
                 .push(("preferFieldAssociatedErrors".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
+        }
+
+        if let Some(value) = &self.notify_users {
+            config.query.push(("notifyUsers".to_owned(), crate::core::QueryValue::Scalar(value.to_string())));
         }
 
         let body = match serde_json::to_value(&self.issue_update_details)? {

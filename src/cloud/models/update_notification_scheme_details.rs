@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// **Experimental.** Details of a notification scheme.
+/// Details of a notification scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct UpdateNotificationSchemeDetails {
     /// The description of the notification scheme.

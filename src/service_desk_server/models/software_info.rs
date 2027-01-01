@@ -18,4 +18,6 @@ pub struct SoftwareInfo {
     pub is_licensed_for_use: Option<bool>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub get_links: Option<SelfLink>,
+    #[serde(rename = "_links", default, skip_serializing_if = "Option::is_none")]
+    pub links: Option<SelfLink>,
 }
