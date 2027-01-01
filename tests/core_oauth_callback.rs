@@ -83,6 +83,13 @@ fn consent_filters_are_repeated_encoded_and_bounded() {
         generate_authorization_url_with_selected_ids(&params, &["site", "ari:cloud:jira::site/a+b"]).unwrap();
     assert_eq!(filtered, format!("{original}&selectedIds=site&selectedIds=ari%3Acloud%3Ajira%3A%3Asite%2Fa%2Bb"));
 
+    let ids = ["site-id", "organization-id", "ari:cloud:confluence::site/a+b&c=d"];
+    let url = generate_authorization_url_with_selected_ids(&params, &ids).unwrap();
+    let parsed = url::Url::parse(&url).unwrap();
+    let decoded: Vec<_> =
+        parsed.query_pairs().filter(|(key, _)| key == "selectedIds").map(|(_, id)| id.into_owned()).collect();
+    assert_eq!(decoded, ids);
+
     for ids in [vec![], vec!["a"; 51], vec!["a,b"], vec![" "], vec![&"a".repeat(129)[..]]] {
         assert!(generate_authorization_url_with_selected_ids(&params, &ids).unwrap_err().is_config());
     }

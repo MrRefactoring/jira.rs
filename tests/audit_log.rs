@@ -48,6 +48,10 @@ async fn streams_empty_pages_on_the_configured_gateway() {
         .actors([GetWorkspaceEventsRequestActors { id: Some("abc".into()), ..Default::default() }])
         .locations([GetWorkspaceEventsRequestLocations { city: Some("Paris".into()), ..Default::default() }])
         .action(["one", "two"])
+        .ip(["192.0.2.1", "192.0.2.2"])
+        .q("A+B & C")
+        .from(jira::audit_log::EventTimeInput::Variant0(123))
+        .to(jira::audit_log::EventTimeInput::Variant1("2027-01-01T00:00:00+03:00".into()))
         .limit(2)
         .stream();
     assert!(server.received_requests().await.unwrap().is_empty());
@@ -66,6 +70,10 @@ async fn streams_empty_pages_on_the_configured_gateway() {
             assert_eq!(values("actors"), [r#"[{"id":"abc"}]"#]);
             assert_eq!(values("locations"), [r#"[{"city":"Paris"}]"#]);
             assert_eq!(values("action"), ["one", "two"]);
+            assert_eq!(values("ip"), ["192.0.2.1", "192.0.2.2"]);
+            assert_eq!(values("q"), ["A+B & C"]);
+            assert_eq!(values("from"), ["123"]);
+            assert_eq!(values("to"), ["2027-01-01T00:00:00+03:00"]);
             assert_eq!(values("limit"), ["2"]);
         } else {
             assert_eq!(request.url.query(), Some("cursor=x%2By%3D&limit=1"));

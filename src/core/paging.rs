@@ -29,7 +29,14 @@ impl<T> PageStep<T, Option<String>> {
 
 #[cfg(any(feature = "server", feature = "assets-server"))]
 impl<T> PageStep<T, (i64, Option<i64>)> {
-    pub(crate) fn numbered(items: Vec<T>, position: (i64,Option<i64>), number: Option<i64>, size: Option<i64>, total: Option<i64>, last: bool) -> Result<Self> {
+    pub(crate) fn numbered(
+        items: Vec<T>,
+        position: (i64, Option<i64>),
+        number: Option<i64>,
+        size: Option<i64>,
+        total: Option<i64>,
+        last: bool,
+    ) -> Result<Self> {
         let (page, skipped) = position;
         if number.is_some_and(|number| number != page) {
             return Err(crate::core::Error::Pagination("The server returned a different page number."));

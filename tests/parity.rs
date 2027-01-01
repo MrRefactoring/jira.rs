@@ -543,3 +543,36 @@ fn named_arrays_round_trip_one_json_dimension() {
     round_trip::<LegacyJackson1ListVersion>(json!([{"releaseDate":"2010-07-06"}]));
     round_trip::<LegacyJackson1ListWorklog>(json!([{"id":"1"}]));
 }
+
+#[cfg(feature = "admin")]
+#[tokio::test]
+#[allow(deprecated)]
+async fn directory_sort_uses_one_json_array_per_request() {
+    use jira::admin::{AdminClient, GetDirectoryUsersRequestSortBy, GetGroupsRequestSortBy};
+    use serde_json::{Value, json};
+    use wiremock::{Mock, MockServer, ResponseTemplate, matchers::method};
+
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({})))
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = AdminClient::new(Client::builder().host(server.uri()).build().unwrap());
+    let users: GetDirectoryUsersRequestSortBy =
+        serde_json::from_value(json!({"field":"nick_name","direction":"desc"})).unwrap();
+    let groups: GetGroupsRequestSortBy = serde_json::from_value(json!({"field":"name","direction":"asc"})).unwrap();
+    api.users().get_directory_users("org", "dir").sort_by([users]).send_raw().await.unwrap();
+    api.groups().get_groups("org", "dir").sort_by([groups]).send_raw().await.unwrap();
+    for (request, (field, direction)) in
+        server.received_requests().await.unwrap().iter().zip([("nick_name", "desc"), ("name", "asc")])
+    {
+        let criteria: Vec<Value> = request
+            .url
+            .query_pairs()
+            .filter(|(key, _)| key == "sortBy")
+            .map(|(_, v)| serde_json::from_str(&v).unwrap())
+            .collect();
+        assert_eq!(criteria, [json!([{"field":field,"direction":direction}])]);
+    }
+}
