@@ -113,23 +113,11 @@ impl<'a> ListWorkspaceEventQueriesRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages follow the next cursor under `links`. The stream ends
-    /// at the last page or when no next cursor remains.
+    /// Later pages reuse the complete query from `links.next` on the configured gateway.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<EventQuery>> {
-        let first = self.cursor.clone();
-
-        crate::core::stream_pages(self, first, |mut request, position| async move {
-            request.cursor = position.clone();
-            let page = request.send().await?;
-            let items = page.data;
-            Ok(crate::core::PageStep::cursor(
-                items,
-                crate::core::cursor_from_url(page.links.next.clone())?.map(Some),
-                false,
-            ))
-        })
+        self.client.workspace_pages(self.config(), |page: EventQueryPage| (page.data, page.links.next))
     }
 
     /// Sends the request.
@@ -324,12 +312,12 @@ impl<'a> GetWorkspaceEventQueryResultsRequest<'a> {
 
     /// Fetch one result page and the Retry-After delay. A pending query returns no page.
     pub async fn poll(&self) -> crate::core::Result<(Option<WorkspaceEventPage>, Option<std::time::Duration>)> {
-        self.client.poll(&self.config()?).await
+        self.client.poll_workspace(&self.config()?).await
     }
 
     /// Sends the request.
     pub async fn send(self) -> crate::core::Result<Option<WorkspaceEventPage>> {
-        self.client.send(&self.config()?).await
+        Ok(self.poll().await?.0)
     }
 
     /// Sends the request and hands back the body unmodelled.

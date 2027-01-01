@@ -229,23 +229,11 @@ impl<'a> GetWorkspaceEventsRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages follow the next cursor under `links`. The stream ends
-    /// at the last page or when no next cursor remains.
+    /// Later pages reuse the complete query from `links.next` on the configured gateway.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<WorkspaceEvent>> {
-        let first = self.cursor.clone();
-
-        crate::core::stream_pages(self, first, |mut request, position| async move {
-            request.cursor = position.clone();
-            let page = request.send().await?;
-            let items = page.data;
-            Ok(crate::core::PageStep::cursor(
-                items,
-                crate::core::cursor_from_url(page.links.next.clone())?.map(Some),
-                false,
-            ))
-        })
+        self.client.workspace_pages(self.config(), |page: WorkspaceEventPage| (page.data, page.links.next))
     }
 
     /// Sends the request.

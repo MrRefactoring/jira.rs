@@ -159,11 +159,85 @@ impl Client {
         Self::decode(config, &response)
     }
 
-    #[cfg(any(feature = "cloud", feature = "audit-log"))]
+    #[cfg(feature = "cloud")]
     pub(crate) async fn poll<T: DeserializeOwned>(&self, config: &RequestConfig) -> Result<(T, Option<Duration>)> {
         let response = self.execute(config).await?;
         let delay = parse_retry_after(response.header("retry-after"), SystemTime::now());
         Ok((Self::decode(config, &response)?, delay))
+    }
+
+    #[cfg(feature = "audit-log")]
+    pub(crate) async fn poll_workspace<T: DeserializeOwned>(
+        &self,
+        config: &RequestConfig,
+    ) -> Result<(Option<T>, Option<Duration>)> {
+        let response = self.execute(config).await?;
+        let delay = parse_retry_after(response.header("retry-after"), SystemTime::now());
+        match response.status {
+            202 => Ok((None, delay)),
+            200 => Ok((Some(Self::decode(config, &response)?), delay)),
+            status => Err(Error::SchemaMismatch {
+                report: Box::new(SchemaMismatchReport {
+                    endpoint: config.endpoint(),
+                    issues: vec![SchemaMismatchIssue {
+                        path: String::new(),
+                        expected: "HTTP 200 or 202".to_owned(),
+                        received: format!("HTTP {status}"),
+                    }],
+                }),
+                source: None,
+            }),
+        }
+    }
+
+    #[cfg(feature = "audit-log")]
+    pub(crate) fn workspace_pages<'a, P, T>(
+        &'a self,
+        config: Result<RequestConfig>,
+        split: fn(P) -> (Vec<T>, Option<String>),
+    ) -> futures_util::stream::BoxStream<'a, Result<T>>
+    where
+        P: DeserializeOwned + 'a,
+        T: Send + 'a,
+    {
+        use futures_util::{StreamExt, TryStreamExt, stream};
+        let state = (Some(config), None::<String>, std::collections::HashSet::new());
+        stream::try_unfold(state, move |(config, query, mut visited)| async move {
+            let Some(config) = config else { return Ok::<_, Error>(None) };
+            let config = config?;
+            if query.is_none() {
+                for (key, value) in &config.query {
+                    if key == "cursor"
+                        && let QueryValue::Scalar(cursor) = value
+                    {
+                        visited.insert(cursor.clone());
+                    }
+                }
+            }
+            let response = self.execute_with_query(&config, query.as_deref()).await?;
+            let (items, next) = split(Self::decode(&config, &response)?);
+            let query = if let Some(link) = next {
+                let invalid = Error::Pagination("Invalid Workspace Events next link.");
+                let url =
+                    url::Url::parse(&link).map_err(|_| Error::Pagination("Invalid Workspace Events next URL."))?;
+                let path = url.path().strip_prefix("/gateway/api").unwrap_or(url.path());
+                let mut cursors = url.query_pairs().filter(|(key, _)| key == "cursor");
+                let Some((_, cursor)) = cursors.next() else { return Err(invalid) };
+                if path != config.url || cursor.trim().is_empty() || cursors.next().is_some() {
+                    return Err(invalid);
+                }
+                if !visited.insert(cursor.into_owned()) {
+                    return Err(Error::Pagination("The server returned a previously visited cursor."));
+                }
+                url.query().map(str::to_owned)
+            } else {
+                None
+            };
+            let state = (query.as_ref().map(|_| Ok(config)), query, visited);
+            Ok(Some((stream::iter(items.into_iter().map(Ok)), state)))
+        })
+        .try_flatten()
+        .boxed()
     }
 
     fn decode<T: DeserializeOwned>(config: &RequestConfig, response: &RawResponse) -> Result<T> {
@@ -242,7 +316,11 @@ impl Client {
     }
 
     async fn execute(&self, config: &RequestConfig) -> Result<RawResponse> {
-        let request = self.perform(config);
+        self.execute_with_query(config, None).await
+    }
+
+    async fn execute_with_query(&self, config: &RequestConfig, query: Option<&str>) -> Result<RawResponse> {
+        let request = self.perform(config, query);
 
         #[cfg(feature = "tracing")]
         let request = {
@@ -254,7 +332,7 @@ impl Client {
         request.await
     }
 
-    async fn perform(&self, config: &RequestConfig) -> Result<RawResponse> {
+    async fn perform(&self, config: &RequestConfig, query: Option<&str>) -> Result<RawResponse> {
         #[cfg(feature = "coverage")]
         crate::core::coverage::record(&config.endpoint());
 
@@ -263,17 +341,25 @@ impl Client {
             if config.url.starts_with('/') || absolute { config.url.clone() } else { format!("/{}", config.url) };
 
         let base = match &self.inner.oauth {
+            Some(_) if absolute => None,
             Some(manager) => Some(manager.base_for_path(&path).await?),
             None => self.inner.host.clone(),
         };
 
-        let workspace = path.starts_with("/audit-log/v1/workspaces/");
-        let creates_query = workspace && config.method == Method::POST && path.ends_with("/event-queries");
+        let parsed = absolute.then(|| url::Url::parse(&path).ok()).flatten();
+        let route = parsed.as_ref().map_or_else(|| path.split(['?', '#']).next().unwrap_or_default(), url::Url::path);
+        let route = route.strip_prefix("/gateway/api").unwrap_or(route);
+        let workspace = route.starts_with("/audit-log/v1/workspaces/");
+        let creates_query =
+            workspace && config.method == Method::POST && route.trim_end_matches('/').ends_with("/event-queries");
         let url = match base {
             Some(base) if !absolute => format!("{}{path}", base.trim_end_matches('/')),
             _ => path,
         };
-        let url = build_url_with_search_params(&url, &config.query);
+        let url = match query {
+            Some(query) => format!("{url}?{query}"),
+            None => build_url_with_search_params(&url, &config.query),
+        };
 
         let mut credential = self.current_credential().await?;
 
@@ -340,9 +426,18 @@ impl Client {
                     }
 
                     if is_transient_status(response.status) && attempt + 1 < max_attempts {
+                        let mut wait = delay;
+                        if workspace
+                            && let Some(minimum) = parse_retry_after(response.header("retry-after"), SystemTime::now())
+                        {
+                            if minimum > crate::core::retry::LONGEST_WAIT {
+                                break response;
+                            }
+                            wait = wait.max(minimum);
+                        }
                         attempt += 1;
-                        debug!(attempt, wait_ms = delay.as_millis(), status = response.status, "retrying");
-                        tokio::time::sleep(delay).await;
+                        debug!(attempt, wait_ms = wait.as_millis(), status = response.status, "retrying");
+                        tokio::time::sleep(wait).await;
                         delay = self.inner.retry.next_delay(delay);
                         continue;
                     }
