@@ -368,7 +368,7 @@ fn retrying_client() -> jira::Result<Client> {
 }
 ```
 
-`jira::with_retry` applies the same policy around a call you already have.
+The built-in retry policy skips Workspace Events query creation because the server may already have queued it. Use `jira::with_retry` only around operations you know are safe to repeat.
 
 ## Cancellation, proxies and timeouts
 

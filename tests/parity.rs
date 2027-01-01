@@ -517,3 +517,29 @@ fn assets_people_attributes_serialize_allowed_identity_kinds() {
     let wire = serde_json::to_value(request).unwrap();
     assert_eq!(wire["ariTypeValidationConfiguration"], serde_json::json!(["user", "team"]));
 }
+
+#[test]
+#[cfg(all(feature = "admin", feature = "user-management"))]
+fn named_arrays_round_trip_one_json_dimension() {
+    use jira::cloud::*;
+    use serde_json::{Value, json};
+    fn round_trip<T: serde::de::DeserializeOwned + serde::Serialize>(wire: Value) {
+        let items: T = serde_json::from_value(wire.clone()).unwrap();
+        assert_eq!(serde_json::to_value(items).unwrap(), wire);
+    }
+    round_trip::<jira::admin::RoleIds>(json!(["atlassian/org-admin"]));
+    round_trip::<jira::user_management::LifecycleErrors>(json!([{"code":"TEST"}]));
+    round_trip::<LegacyJackson1ListAttachment>(json!([{"filename":"file"}]));
+    round_trip::<LegacyJackson1ListColumnItem>(json!([{"label":"A"}]));
+    round_trip::<LegacyJackson1ListIssueEvent>(json!([{"id":1}]));
+    round_trip::<LegacyJackson1ListIssueTypeWithStatus>(
+        json!([{"id":"1","name":"Bug","self":"url","statuses":[],"subtask":false}]),
+    );
+    round_trip::<LegacyJackson1ListProject>(json!([{"key":"ABC"}]));
+    round_trip::<LegacyJackson1ListProjectComponent>(json!([{"id":"1"}]));
+    round_trip::<LegacyJackson1ListProjectRoleDetails>(json!([{"id":1}]));
+    round_trip::<LegacyJackson1ListProjectType>(json!([{"key":"software"}]));
+    round_trip::<LegacyJackson1ListUserMigration>(json!([{"accountId":"abc"}]));
+    round_trip::<LegacyJackson1ListVersion>(json!([{"releaseDate":"2010-07-06"}]));
+    round_trip::<LegacyJackson1ListWorklog>(json!([{"id":"1"}]));
+}
