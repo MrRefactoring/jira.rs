@@ -2,4 +2,4 @@
 
 use super::*;
 
-pub type LegacyJackson1ListUserMigration = Vec<Vec<UserMigration>>;
+pub type LegacyJackson1ListUserMigration = Vec<UserMigration>;

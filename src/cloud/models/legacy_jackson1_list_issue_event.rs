@@ -2,4 +2,4 @@
 
 use super::*;
 
-pub type LegacyJackson1ListIssueEvent = Vec<Vec<IssueEvent>>;
+pub type LegacyJackson1ListIssueEvent = Vec<IssueEvent>;

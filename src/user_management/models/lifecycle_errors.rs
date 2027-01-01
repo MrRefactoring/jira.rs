@@ -11,4 +11,4 @@ pub struct LifecycleErrorsLifecycleErrors {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub link: Option<String>,
 }
-pub type LifecycleErrors = Vec<Vec<LifecycleErrorsLifecycleErrors>>;
+pub type LifecycleErrors = Vec<LifecycleErrorsLifecycleErrors>;

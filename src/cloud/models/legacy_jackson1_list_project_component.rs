@@ -2,4 +2,4 @@
 
 use super::*;
 
-pub type LegacyJackson1ListProjectComponent = Vec<Vec<ProjectComponent>>;
+pub type LegacyJackson1ListProjectComponent = Vec<ProjectComponent>;

@@ -1286,7 +1286,7 @@ impl<'a> GetGroupsRequest<'a> {
         }
 
         if let Some(value) = &self.sort_by {
-            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::Json(serde_json::to_value(value)?)));
         }
 
         if let Some(value) = &self.role_ids {

@@ -2,4 +2,4 @@
 
 use super::*;
 
-pub type LegacyJackson1ListProjectRoleDetails = Vec<Vec<ProjectRoleDetails>>;
+pub type LegacyJackson1ListProjectRoleDetails = Vec<ProjectRoleDetails>;

@@ -2,4 +2,4 @@
 
 use super::*;
 
-pub type LegacyJackson1ListColumnItem = Vec<Vec<ColumnItem>>;
+pub type LegacyJackson1ListColumnItem = Vec<ColumnItem>;
