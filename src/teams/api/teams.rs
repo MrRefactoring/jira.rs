@@ -138,7 +138,7 @@ impl<'a> QueryTeamsRequest<'a> {
             request.cursor = position.clone();
             let page = request.send().await?;
             let items = page.entities;
-            Ok(crate::core::PageStep::cursor(items, &position, page.cursor.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.cursor.map(Some), false))
         })
     }
 

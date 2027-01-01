@@ -191,12 +191,7 @@ impl<'a> GetAuditEntriesRequest<'a> {
             request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.entries.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(
-                items,
-                &position,
-                page.next_page_token.map(Some),
-                page.is_last.unwrap_or(false),
-            ))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), page.is_last.unwrap_or(false)))
         })
     }
 

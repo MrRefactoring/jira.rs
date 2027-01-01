@@ -544,7 +544,7 @@ impl<'a> GetProjectIssueTypeUsagesForStatusRequest<'a> {
             let page = request.send().await?;
             let page = page.issue_types.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 
@@ -623,7 +623,7 @@ impl<'a> GetProjectUsagesForStatusRequest<'a> {
             let page = request.send().await?;
             let page = page.projects.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 
@@ -702,7 +702,7 @@ impl<'a> GetWorkflowUsagesForStatusRequest<'a> {
             let page = request.send().await?;
             let page = page.workflows.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 

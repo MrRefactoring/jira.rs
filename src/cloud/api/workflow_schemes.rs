@@ -1197,7 +1197,7 @@ impl<'a> GetProjectUsagesForWorkflowSchemeRequest<'a> {
             let page = request.send().await?;
             let page = page.projects.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 

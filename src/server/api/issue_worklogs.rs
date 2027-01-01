@@ -491,12 +491,7 @@ impl<'a> GetIdsOfWorklogsDeletedSinceRequest<'a> {
             request.since = position;
             let page = request.send().await?;
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(
-                items,
-                &position,
-                page.until.map(Some),
-                page.is_last_page.unwrap_or(false),
-            ))
+            Ok(crate::core::PageStep::cursor(items, page.until.map(Some), page.is_last_page.unwrap_or(false)))
         })
     }
 
@@ -598,12 +593,7 @@ impl<'a> GetIdsOfWorklogsModifiedSinceRequest<'a> {
             request.since = position;
             let page = request.send().await?;
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(
-                items,
-                &position,
-                page.until.map(Some),
-                page.is_last_page.unwrap_or(false),
-            ))
+            Ok(crate::core::PageStep::cursor(items, page.until.map(Some), page.is_last_page.unwrap_or(false)))
         })
     }
 

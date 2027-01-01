@@ -181,7 +181,7 @@ impl<'a> GetTeamsRequest<'a> {
             request.cursor = position.clone();
             let page = request.send().await?;
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.cursor.map(Some), page.last.unwrap_or(false)))
+            Ok(crate::core::PageStep::cursor(items, page.cursor.map(Some), page.last.unwrap_or(false)))
         })
     }
 

@@ -143,7 +143,6 @@ impl<'a> GetPoliciesRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 crate::core::cursor_from_url(page.links.as_ref().and_then(|links| links.next.clone()))?.map(Some),
                 false,
             ))

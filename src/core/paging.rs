@@ -16,10 +16,26 @@ impl<T, P> PageStep<T, P> {
     }
 }
 
+#[cfg(feature = "agile")]
+impl<T> PageStep<T, Option<String>> {
+    pub(crate) fn software(items: Vec<T>, next: Option<String>, last: bool) -> Result<Self> {
+        let next = if last {
+            None
+        } else {
+            let token = next
+                .filter(|token| !token.is_empty())
+                .ok_or(crate::core::Error::Pagination("Software returned isLast=false without a nextPageToken."))?;
+            Some(Some(token))
+        };
+
+        Ok(Self::cursor(items, next, last))
+    }
+}
+
 core_gate! { cursor_pages {
-impl<T, P: PartialEq> PageStep<T, P> {
-    pub(crate) fn cursor(items: Vec<T>, requested: &P, next: Option<P>, last: bool) -> Self {
-        let next = next.filter(|position| !last && position != requested);
+impl<T, P> PageStep<T, P> {
+    pub(crate) fn cursor(items: Vec<T>, next: Option<P>, last: bool) -> Self {
+        let next = next.filter(|_| !last);
         Self { cursor: true, ..Self::new(items, next) }
     }
 }
@@ -43,17 +59,17 @@ impl<T> PageStep<T, i64> {
         stride: Option<i64>,
     ) -> Self {
         let count = items.len() as i64;
-        let next = start + stride.filter(|stride| *stride > 0).unwrap_or(count);
+        let next = start.saturating_add(stride.filter(|stride| *stride > 0).unwrap_or(count));
         let short = total.is_none() && size.is_some_and(|size| count < size);
         Self::new(
             items,
-            (count > 0 && !last && total.is_none_or(|total| start + count < total + base) && !short).then_some(next),
+            (count > 0 && !last && total.is_none_or(|total| start.saturating_add(count) < total.saturating_add(base)) && !short).then_some(next),
         )
     }
 }
 } }
 
-#[cfg(feature = "admin")]
+#[cfg(any(feature = "admin", feature = "audit-log"))]
 pub(crate) fn cursor_from_url(next: Option<String>) -> Result<Option<String>> {
     let Some(next) = next.filter(|next| !next.is_empty()) else {
         return Ok(None);
@@ -71,7 +87,7 @@ pub(crate) fn cursor_from_url(next: Option<String>) -> Result<Option<String>> {
 pub(crate) fn stream_pages<'a, R, P, T, F, Fut>(request: R, first: P, fetch: F) -> BoxStream<'a, Result<T>>
 where
     R: Clone + Send + 'a,
-    P: Clone + Eq + std::hash::Hash + Send + 'a,
+    P: Clone + Ord + std::hash::Hash + Send + 'a,
     T: Send + 'a,
     F: Fn(R, P) -> Fut + Send + 'a,
     Fut: Future<Output = Result<PageStep<T, P>>> + Send + 'a,
@@ -81,13 +97,19 @@ where
         let Some(position) = position else {
             return Ok::<_, crate::core::Error>(None);
         };
-        if visited.contains(&position) {
-            return Ok(None);
-        }
+
         let step = fetch(request.clone(), position.clone()).await?;
+
         if step.cursor {
             visited.insert(position);
+
+            if step.next.as_ref().is_some_and(|next| visited.contains(next)) {
+                return Err(crate::core::Error::Pagination("The server returned a previously visited cursor."));
+            }
+        } else if step.next.as_ref().is_some_and(|next| next <= &position) {
+            return Err(crate::core::Error::Pagination("The server returned a page that does not advance."));
         }
+
         Ok(Some((stream::iter(step.items.into_iter().map(Ok)), (request, step.next, fetch, visited))))
     })
     .try_flatten()
@@ -174,20 +196,22 @@ mod tests {
     #[tokio::test]
     async fn detects_cursor_cycles_across_empty_pages() {
         let mut pages = stream_pages((), 0, |(), position| async move {
-            Ok(PageStep::cursor(Vec::<u8>::new(), &position, Some(1 - position), false))
+            Ok(PageStep::cursor(Vec::<u8>::new(), Some(1 - position), false))
         });
-        assert!(pages.next().await.is_none());
+        assert!(matches!(pages.next().await, Some(Err(crate::core::Error::Pagination(_)))));
     }
 
     #[test]
     fn stops_at_absent_cursor() {
-        assert!(PageStep::cursor(vec![1u8], &None::<String>, None, false).next.is_none());
+        assert!(PageStep::cursor(vec![1u8], None::<String>, false).next.is_none());
     }
 
-    #[test]
-    fn stops_when_cursor_does_not_advance() {
-        let position = Some("same".to_owned());
-        assert!(PageStep::cursor(vec![1u8], &position, Some(position.clone()), false).next.is_none());
+    #[tokio::test]
+    async fn rejects_a_repeated_cursor() {
+        let mut pages = stream_pages((), 1, |(), position| async move {
+            Ok(PageStep::cursor(vec![1u8], Some(position), false))
+        });
+        assert!(matches!(pages.next().await, Some(Err(crate::core::Error::Pagination(_)))));
     }
     } }
 
@@ -198,7 +222,7 @@ mod tests {
     }
     } }
 
-    #[cfg(feature = "admin")]
+    #[cfg(any(feature = "admin", feature = "audit-log"))]
     #[test]
     fn extracts_cursor_from_absolute_and_relative_urls() {
         assert_eq!(
@@ -209,7 +233,7 @@ mod tests {
         assert_eq!(cursor_from_url(Some("?cursor=third".into())).unwrap(), Some("third".into()));
     }
 
-    #[cfg(feature = "admin")]
+    #[cfg(any(feature = "admin", feature = "audit-log"))]
     #[test]
     fn absent_empty_or_missing_cursor_ends_walk() {
         assert_eq!(cursor_from_url(None).unwrap(), None);
@@ -219,7 +243,7 @@ mod tests {
         assert_eq!(cursor_from_url(Some("/v1/users?limit=2".into())).unwrap(), None);
     }
 
-    #[cfg(feature = "admin")]
+    #[cfg(any(feature = "admin", feature = "audit-log"))]
     #[test]
     fn ignores_fragment_after_query() {
         assert_eq!(

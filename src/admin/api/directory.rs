@@ -134,7 +134,6 @@ impl<'a> GetDirectoriesForOrgRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))

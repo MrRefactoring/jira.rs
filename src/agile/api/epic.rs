@@ -237,7 +237,7 @@ impl<'a> GetIssuesWithoutEpicRequest<'a> {
             request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.issues;
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), page.is_last))
+            crate::core::PageStep::software(items, page.next_page_token, page.is_last)
         })
     }
 
@@ -522,7 +522,7 @@ impl<'a> GetIssuesForEpicRequest<'a> {
             request.next_page_token = position.clone();
             let page = request.send().await?;
             let items = page.issues;
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), page.is_last))
+            crate::core::PageStep::software(items, page.next_page_token, page.is_last)
         })
     }
 

@@ -148,6 +148,10 @@ pub enum Error {
         details: Box<OAuthErrorDetails>,
     },
 
+    /// The server indicated more results but did not supply a usable next position.
+    #[error("Cannot advance pagination: {0}")]
+    Pagination(&'static str),
+
     /// The client was configured in a way that cannot work — contradictory options, or a required one missing.
     #[error("{0}")]
     Config(String),

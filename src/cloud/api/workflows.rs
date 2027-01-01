@@ -990,7 +990,7 @@ impl<'a> GetWorkflowProjectIssueTypeUsagesRequest<'a> {
             let page = request.send().await?;
             let page = page.issue_types.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 
@@ -1069,7 +1069,7 @@ impl<'a> GetProjectUsagesForWorkflowRequest<'a> {
             let page = request.send().await?;
             let page = page.projects.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 
@@ -1148,7 +1148,7 @@ impl<'a> GetWorkflowSchemeUsagesForWorkflowRequest<'a> {
             let page = request.send().await?;
             let page = page.workflow_schemes.unwrap_or_default();
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.next_page_token.map(Some), false))
+            Ok(crate::core::PageStep::cursor(items, page.next_page_token.map(Some), false))
         })
     }
 
