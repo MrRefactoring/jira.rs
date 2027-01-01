@@ -444,3 +444,121 @@ fn server_issue_lists_use_one_comma_separated_query_value() {
     let agile = jira.board().get_issues_for_board(7).fields(["summary", "status"]).config().unwrap();
     assert!(agile.query.contains(&("fields".to_owned(), jira::core::QueryValue::Scalar("summary,status".to_owned()))));
 }
+
+#[tokio::test]
+async fn issue_notification_preferences_preserve_false_and_omission() {
+    use jira::cloud::{CloudClient, IssueFields, IssueFieldsDescription, IssueUpdateDetails};
+    use wiremock::matchers::{method, path, query_param};
+    use wiremock::{Mock, MockServer, ResponseTemplate};
+
+    let server = MockServer::start().await;
+    let api = CloudClient::new(Client::builder().host(server.uri()).build().unwrap());
+    let issues = api.issues();
+    assert!(!issues.create_issue(Default::default()).config().unwrap().query.iter().any(|(k, _)| k == "notifyUsers"));
+
+    for config in [
+        issues.create_issue(Default::default()).notify_users(false).config(),
+        issues.create_issues(Default::default()).notify_users(false).config(),
+        issues.assign_issue("KEY-1", None).notify_users(false).config(),
+        issues.delete_issue("KEY-1").notify_users(false).config(),
+        issues.do_transition("KEY-1", Default::default()).notify_users(false).config(),
+    ] {
+        assert!(config.unwrap().query.contains(&("notifyUsers".into(), jira::QueryValue::Scalar("false".into()))));
+    }
+
+    Mock::given(method("POST"))
+        .and(path("/rest/api/2/issue"))
+        .and(query_param("notifyUsers", "false"))
+        .respond_with(ResponseTemplate::new(413).set_body_json(serde_json::json!({"errorMessages":["too large"]})))
+        .mount(&server)
+        .await;
+    let fields =
+        IssueFields { description: Some(IssueFieldsDescription::Variant1("wiki".into())), ..Default::default() };
+    let body = IssueUpdateDetails { fields: Some(fields), ..Default::default() };
+    let error = issues.create_issue(body).notify_users(false).await.unwrap_err();
+    assert_eq!(error.status(), Some(413));
+    assert_eq!(error.body().unwrap()["errorMessages"][0], "too large");
+}
+
+#[cfg(feature = "service-desk-server")]
+#[test]
+fn data_center_accepts_legacy_links_and_nested_choices() {
+    use jira::server::{RemoteIssueLinkCreateOrUpdateResponse, RoleActor};
+    use jira::service_desk_server::{Portal, RequestTypeFieldValue, SoftwareInfo};
+    use serde_json::{from_value, json};
+
+    let actor: RoleActor = from_value(json!({"name":"team","id":3,"type":"group","displayName":"Team"})).unwrap();
+    assert_eq!(actor.id, Some(3));
+    assert_eq!(actor.display_name.as_deref(), Some("Team"));
+    let link: RemoteIssueLinkCreateOrUpdateResponse = from_value(json!({"id":9,"self":"link"})).unwrap();
+    assert_eq!(link.self_.as_deref(), Some("link"));
+
+    for key in ["get_links", "_links"] {
+        let body = json!({(key): {"self":"url"}});
+        let portal: Portal = from_value(body.clone()).unwrap();
+        let info: SoftwareInfo = from_value(body).unwrap();
+        assert_eq!(portal.links.or(portal.get_links).unwrap().self_.as_deref(), Some("url"));
+        assert_eq!(info.links.or(info.get_links).unwrap().self_.as_deref(), Some("url"));
+    }
+
+    let choice: RequestTypeFieldValue = from_value(json!({"children":[{"value":"child"}]})).unwrap();
+    assert_eq!(choice.children.unwrap()[0].value.as_deref(), Some("child"));
+}
+
+#[cfg(feature = "assets")]
+#[test]
+fn assets_people_attributes_serialize_allowed_identity_kinds() {
+    let request = jira::assets::ObjectTypeAttributeCreate {
+        name: "Owner".into(),
+        r#type: 12,
+        ari_type_validation_configuration: Some(vec!["user".into(), "team".into()]),
+        ..Default::default()
+    };
+    let wire = serde_json::to_value(request).unwrap();
+    assert_eq!(wire["ariTypeValidationConfiguration"], serde_json::json!(["user", "team"]));
+}
+
+#[test]
+#[cfg(all(feature = "admin", feature = "user-management"))]
+fn named_arrays_round_trip_one_json_dimension() {
+    use serde_json::{Value, json};
+    fn round_trip<T: serde::de::DeserializeOwned + serde::Serialize>(wire: Value) {
+        let items: T = serde_json::from_value(wire.clone()).unwrap();
+        assert_eq!(serde_json::to_value(items).unwrap(), wire);
+    }
+    round_trip::<jira::admin::RoleIds>(json!(["atlassian/org-admin"]));
+    round_trip::<jira::user_management::LifecycleErrors>(json!([{"code":"TEST"}]));
+}
+
+#[cfg(feature = "admin")]
+#[tokio::test]
+#[allow(deprecated)]
+async fn directory_sort_uses_one_json_array_per_request() {
+    use jira::admin::{AdminClient, GetDirectoryUsersRequestSortBy, GetGroupsRequestSortBy};
+    use serde_json::{Value, json};
+    use wiremock::{Mock, MockServer, ResponseTemplate, matchers::method};
+
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({})))
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = AdminClient::new(Client::builder().host(server.uri()).build().unwrap());
+    let users: GetDirectoryUsersRequestSortBy =
+        serde_json::from_value(json!({"field":"nick_name","direction":"desc"})).unwrap();
+    let groups: GetGroupsRequestSortBy = serde_json::from_value(json!({"field":"name","direction":"asc"})).unwrap();
+    api.users().get_directory_users("org", "dir").sort_by([users]).send_raw().await.unwrap();
+    api.groups().get_groups("org", "dir").sort_by([groups]).send_raw().await.unwrap();
+    for (request, (field, direction)) in
+        server.received_requests().await.unwrap().iter().zip([("nick_name", "desc"), ("name", "asc")])
+    {
+        let criteria: Vec<Value> = request
+            .url
+            .query_pairs()
+            .filter(|(key, _)| key == "sortBy")
+            .map(|(_, v)| serde_json::from_str(&v).unwrap())
+            .collect();
+        assert_eq!(criteria, [json!([{"field":field,"direction":direction}])]);
+    }
+}

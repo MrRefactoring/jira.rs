@@ -2,7 +2,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// **Experimental.** The ID of a notification scheme.
+/// The ID of a notification scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct NotificationSchemeId {

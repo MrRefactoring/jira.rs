@@ -32,7 +32,8 @@ mod product;
 mod query;
 mod retry;
 mod tenant_context;
-core_gate! { optional_dates { #[cfg(not(feature = "jiff"))] mod timestamp; } }
+#[cfg(not(feature = "jiff"))]
+mod timestamp;
 core_gate! { untagged_variants { pub(crate) mod untagged; } }
 
 pub use auth::{Auth, BoxFuture, OAuth2Config, OAuth2ServerConfig, TokenProvider, TokenRefreshHook};

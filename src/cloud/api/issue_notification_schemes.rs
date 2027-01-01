@@ -43,7 +43,7 @@ impl<'a> IssueNotificationSchemesService<'a> {
         GetNotificationSchemesRequest::new(self.client)
     }
 
-    /// **Experimental.** Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
+    /// Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn create_notification_scheme(
@@ -67,7 +67,7 @@ impl<'a> IssueNotificationSchemesService<'a> {
         GetNotificationSchemeRequest::new(self.client, id)
     }
 
-    /// **Experimental.** Updates a notification scheme.
+    /// Updates a notification scheme.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn update_notification_scheme(
@@ -91,7 +91,7 @@ impl<'a> IssueNotificationSchemesService<'a> {
         AddNotificationsRequest::new(self.client, id, add_notifications_details)
     }
 
-    /// **Experimental.** Deletes a notification scheme.
+    /// Deletes a notification scheme.
     ///
     /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
     pub fn delete_notification_scheme(
@@ -259,7 +259,7 @@ impl<'a> GetNotificationSchemesRequest<'a> {
 
 await_request!(GetNotificationSchemesRequest, Page<NotificationScheme>);
 
-/// **Experimental.** Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
+/// Creates a notification scheme with notifications. You can create up to 1000 notifications per request.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 #[derive(Clone)]
@@ -476,7 +476,7 @@ impl<'a> GetNotificationSchemeRequest<'a> {
 
 await_request!(GetNotificationSchemeRequest, NotificationScheme);
 
-/// **Experimental.** Updates a notification scheme.
+/// Updates a notification scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 #[derive(Clone)]
@@ -576,7 +576,7 @@ impl<'a> AddNotificationsRequest<'a> {
 
 await_request!(AddNotificationsRequest, ());
 
-/// **Experimental.** Deletes a notification scheme.
+/// Deletes a notification scheme.
 ///
 /// **[Permissions](https://developer.atlassian.com/cloud/jira/platform/rest/v3/intro#permissions) required:** *Administer Jira* [global permission](https://confluence.atlassian.com/x/x4dKLg).
 #[derive(Clone)]

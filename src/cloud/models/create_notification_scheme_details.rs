@@ -3,7 +3,7 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// **Experimental.** Details of an notification scheme.
+/// Details of an notification scheme.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct CreateNotificationSchemeDetails {
     /// The description of the notification scheme.

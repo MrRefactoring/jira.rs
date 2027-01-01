@@ -16,4 +16,6 @@ pub struct Portal {
     pub self_: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub get_links: Option<SelfLink>,
+    #[serde(rename = "_links", default, skip_serializing_if = "Option::is_none")]
+    pub links: Option<SelfLink>,
 }

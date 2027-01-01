@@ -7,6 +7,23 @@ version.
 
 ## [Unreleased]
 
+### Added
+
+- Enable `audit-log` for seven Workspace Events operations, including cursor streams and asynchronous query polling with Retry-After.
+- Filter Cloud OAuth consent with `generate_authorization_url_with_selected_ids`.
+- Set `notify_users` on Cloud create, bulk create, assignment, deletion and transition requests. Read archive actors in issue and webhook fields, and use `agile::Issue::typed_fields` without giving up the fields map.
+- Read Data Center reciprocal link IDs and URLs, JSM links and nested choices.
+
+### Changed
+
+- **Breaking** — Data Center `RoleActor` and Assets People attribute create/update inputs gained optional fields. Update exhaustive literals and patterns. Named array aliases now have the same dimensionality as their JSON. See the [complete migration list](docs/atlassian-2027.md).
+- Notification scheme creation, updates and deletion are stable. Review [Cloud deadlines and OAuth scopes](docs/atlassian-2027.md) before January 11 and January 30, 2027.
+
+### Fixed
+
+- Report missing non-final string cursors, cursor cycles, unexpected page numbers and non-advancing offsets as `Error::Pagination`. Account for capped page sizes on numbered Data Center pages and Cloud user lists. Advance filtered Cloud user searches by the scanned window, including empty windows.
+- Send structured Admin sort criteria as a single JSON array.
+
 ## [0.6.1] - 2026-12-27
 
 ### Added

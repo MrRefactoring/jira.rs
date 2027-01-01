@@ -9,4 +9,6 @@ pub struct RequestTypeFieldValue {
     pub value: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub label: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub children: Option<Vec<RequestTypeFieldValue>>,
 }

@@ -7,7 +7,8 @@ mod types;
 
 pub use helpers::{
     AuthorizationUrlParams, ExchangeCodeParams, RefreshTokenParams, exchange_authorization_code,
-    generate_authorization_url, get_accessible_resources, parse_callback_url, refresh_oauth2_token,
+    generate_authorization_url, generate_authorization_url_with_selected_ids, get_accessible_resources,
+    parse_callback_url, refresh_oauth2_token,
 };
 pub use server::{
     ServerAuthorizationUrlParams, ServerExchangeCodeParams, ServerOAuth2Scope, ServerRefreshTokenParams,

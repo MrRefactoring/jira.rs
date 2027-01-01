@@ -427,8 +427,8 @@ impl<'a> BulkGetUsersMigrationRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// The stream advances by the number returned until an empty page or the operation limit. Jira can cap
+    /// page sizes.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<UserMigration>> {
@@ -436,9 +436,9 @@ impl<'a> BulkGetUsersMigrationRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::offset(items, position, false, None, None))
         })
     }
 
@@ -785,8 +785,8 @@ impl<'a> GetAllUsersDefaultRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// The stream advances by the number returned until an empty page or the operation limit. Jira can cap
+    /// page sizes.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -794,9 +794,9 @@ impl<'a> GetAllUsersDefaultRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::offset(items, position, false, None, None))
         })
     }
 
@@ -876,8 +876,8 @@ impl<'a> GetAllUsersRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// The stream advances by the number returned until an empty page or the operation limit. Jira can cap
+    /// page sizes.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -885,9 +885,9 @@ impl<'a> GetAllUsersRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::offset(items, position, false, None, None))
         })
     }
 

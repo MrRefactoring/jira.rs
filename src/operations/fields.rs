@@ -311,3 +311,11 @@ impl crate::server::Issue {
         self.fields.as_ref().map(|f| serde_json::from_value(serde_json::to_value(f)?)).transpose().map_err(Into::into)
     }
 }
+
+#[cfg(feature = "agile")]
+impl crate::agile::Issue {
+    /// Decode known Software fields while keeping custom fields in the additional map.
+    pub fn typed_fields(&self) -> Result<Option<crate::agile::IssueFields>> {
+        self.fields.as_ref().map(|f| serde_json::from_value(serde_json::to_value(f)?)).transpose().map_err(Into::into)
+    }
+}

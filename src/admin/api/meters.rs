@@ -581,7 +581,6 @@ impl<'a> ListAccountMeterLimitsRequest<'a> {
             let items = page.data;
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 crate::core::cursor_from_url(page.links.next.clone())?.map(Some),
                 false,
             ))
@@ -985,7 +984,6 @@ impl<'a> ListAccountMeterUsageRequest<'a> {
             let items = page.data;
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 crate::core::cursor_from_url(page.links.next.clone())?.map(Some),
                 false,
             ))

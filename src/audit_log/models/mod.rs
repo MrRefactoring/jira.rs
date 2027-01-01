@@ -1,0 +1,67 @@
+// @generated. Do not edit: change the generator or the specification.
+
+#![allow(clippy::doc_lazy_continuation)]
+
+mod actor;
+mod actor_auth;
+mod actor_filter;
+mod actor_filter_array;
+mod api_links;
+mod event_action;
+mod event_action_attributes;
+mod event_action_page;
+mod event_location;
+mod event_object;
+mod event_query;
+mod event_query_attributes;
+mod event_query_create_request;
+mod event_query_envelope;
+mod event_query_filters;
+mod event_query_links;
+mod event_query_page;
+mod event_query_response_filters;
+mod event_time_input;
+mod location_filter;
+mod location_filter_array;
+mod message;
+mod on_behalf_of;
+mod page_links;
+mod public_api_error;
+mod self_link;
+mod total_meta;
+mod workspace_event;
+mod workspace_event_attributes;
+mod workspace_event_page;
+mod workspace_event_page_meta;
+
+pub use actor::*;
+pub use actor_auth::*;
+pub use actor_filter::*;
+pub use actor_filter_array::*;
+pub use api_links::*;
+pub use event_action::*;
+pub use event_action_attributes::*;
+pub use event_action_page::*;
+pub use event_location::*;
+pub use event_object::*;
+pub use event_query::*;
+pub use event_query_attributes::*;
+pub use event_query_create_request::*;
+pub use event_query_envelope::*;
+pub use event_query_filters::*;
+pub use event_query_links::*;
+pub use event_query_page::*;
+pub use event_query_response_filters::*;
+pub use event_time_input::*;
+pub use location_filter::*;
+pub use location_filter_array::*;
+pub use message::*;
+pub use on_behalf_of::*;
+pub use page_links::*;
+pub use public_api_error::*;
+pub use self_link::*;
+pub use total_meta::*;
+pub use workspace_event::*;
+pub use workspace_event_attributes::*;
+pub use workspace_event_page::*;
+pub use workspace_event_page_meta::*;

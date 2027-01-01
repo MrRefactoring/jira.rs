@@ -258,8 +258,8 @@ impl<'a> FindBulkAssignableUsersRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -267,9 +267,10 @@ impl<'a> FindBulkAssignableUsersRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let size = request.max_results.unwrap_or(50);
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::user_window(items, position, size, false))
         })
     }
 
@@ -486,8 +487,8 @@ impl<'a> FindAssignableUsersRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -495,9 +496,10 @@ impl<'a> FindAssignableUsersRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let size = request.max_results.unwrap_or(50);
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::user_window(items, position, size, false))
         })
     }
 
@@ -641,8 +643,8 @@ impl<'a> FindUsersWithAllPermissionsRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -650,9 +652,10 @@ impl<'a> FindUsersWithAllPermissionsRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let size = request.max_results.unwrap_or(50);
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::user_window(items, position, size, false))
         })
     }
 
@@ -897,8 +900,8 @@ impl<'a> FindUsersRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// The stream advances by the number returned until an empty page or the operation limit. Jira can cap
+    /// page sizes.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -906,9 +909,9 @@ impl<'a> FindUsersRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::offset(items, position, false, Some(1000), None))
         })
     }
 
@@ -994,10 +997,8 @@ impl<'a> FindUsersByQueryRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
-    /// a known total, or an empty page.
-    /// The stream also ends without an error at an empty page even if `total` promised more, since the
-    /// listing can change while it is read.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -1007,7 +1008,7 @@ impl<'a> FindUsersByQueryRequest<'a> {
             request.start_at = Some(position);
             let page = request.send().await?;
             let items = page.values;
-            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+            Ok(crate::core::PageStep::user_window(items, page.start_at, page.max_results, page.is_last))
         })
     }
 
@@ -1093,10 +1094,8 @@ impl<'a> FindUserKeysByQueryRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset. The stream ends at the last page,
-    /// a known total, or an empty page.
-    /// The stream also ends without an error at an empty page even if `total` promised more, since the
-    /// listing can change while it is read.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<UserKey>> {
@@ -1106,7 +1105,7 @@ impl<'a> FindUserKeysByQueryRequest<'a> {
             request.start_at = Some(position);
             let page = request.send().await?;
             let items = page.values;
-            Ok(crate::core::PageStep::offset(items, page.start_at, page.is_last, Some(page.total), None))
+            Ok(crate::core::PageStep::user_window(items, page.start_at, page.max_results, page.is_last))
         })
     }
 
@@ -1246,8 +1245,8 @@ impl<'a> FindUsersWithBrowsePermissionRequest<'a> {
 
     /// Every item the request matches, one page fetched at a time.
     ///
-    /// The first page uses this request; later pages advance the offset by the items returned. The stream
-    /// ends at an empty page, or at a short page when a page size was set.
+    /// Jira filters each window after selecting it. The stream advances by the window size through at most
+    /// the first 1,000 users, including empty windows.
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<User>> {
@@ -1255,9 +1254,10 @@ impl<'a> FindUsersWithBrowsePermissionRequest<'a> {
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.start_at = Some(position);
-            let page = request.clone().send().await?;
+            let size = request.max_results.unwrap_or(50);
+            let page = request.send().await?;
             let items = page;
-            Ok(crate::core::PageStep::offset(items, position, false, None, request.max_results))
+            Ok(crate::core::PageStep::user_window(items, position, size, false))
         })
     }
 

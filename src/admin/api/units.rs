@@ -144,7 +144,6 @@ impl<'a> GetUnitsRequest<'a> {
             let items = page.data.units;
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 crate::core::cursor_from_url(page.links.next.clone())?.map(Some),
                 false,
             ))

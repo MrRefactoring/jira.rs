@@ -284,7 +284,6 @@ impl<'a> SearchDirectoryUsersRequest<'a> {
             let items = page.data;
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))
@@ -357,7 +356,6 @@ impl<'a> GetUsersRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 crate::core::cursor_from_url(page.links.as_ref().and_then(|links| links.next.clone()))?.map(Some),
                 false,
             ))
@@ -585,7 +583,6 @@ impl<'a> GetUserRoleAssignmentsRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))
@@ -1363,7 +1360,6 @@ impl<'a> GetUserLastActiveDatesRequest<'a> {
             let items = page.data.map(|data| data.product_access).unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))
@@ -1650,7 +1646,7 @@ impl<'a> GetDirectoryUsersRequest<'a> {
         }
 
         if let Some(value) = &self.sort_by {
-            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::Json(serde_json::to_value(value)?)));
         }
 
         Ok(config)
@@ -1671,7 +1667,6 @@ impl<'a> GetDirectoryUsersRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))

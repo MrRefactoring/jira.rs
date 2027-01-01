@@ -106,12 +106,7 @@ impl<'a> FetchMembersRequest<'a> {
             request.membership_fetch_payload.get_or_insert_with(Default::default).after = position.clone();
             let page = request.send().await?;
             let items = page.results;
-            Ok(crate::core::PageStep::cursor(
-                items,
-                &position,
-                page.page_info.end_cursor.map(Some),
-                !page.page_info.has_next_page,
-            ))
+            crate::core::PageStep::token(items, page.page_info.end_cursor, Some(!page.page_info.has_next_page))
         })
     }
 

@@ -3,9 +3,9 @@ use std::time::Duration;
 
 use crate::core::error::{Error, Result};
 
-const LONGEST_WAIT: Duration = Duration::from_secs(60);
+pub(crate) const LONGEST_WAIT: Duration = Duration::from_secs(60);
 
-/// Opt-in retry for transient transport failures, applied by the client to every request it sends.
+/// Opt-in retry for transient transport failures, except Workspace Events query creation.
 ///
 /// Never retries 4xx (including 401 and 429) or a 5xx other than 502/503/504 — those signal client or server logic,
 /// and masking them would hide real regressions. Disabled by default.
@@ -65,8 +65,8 @@ impl Default for RetryOptions {
 
 /// Runs an operation again while it fails in a way worth retrying.
 ///
-/// Retries a transient transport failure and a 502/503/504 gateway error — the same policy the client applies to its
-/// own requests, so wrapping a call does not change which failures count as temporary. Everything else is returned on
+/// Retries a transient transport failure and a 502/503/504 gateway error. The caller must ensure the operation
+/// is safe to repeat. Never wrap Workspace Events query creation in this helper. Everything else is returned on
 /// the first attempt: 401, 403, 404 and 500 describe the request, not the moment.
 ///
 /// It is therefore a transient-failure helper, not a poller — to wait on eventually-consistent state, loop on the

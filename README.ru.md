@@ -21,6 +21,7 @@ Rust-версия [jira.js](https://github.com/MrRefactoring/jira.js). Кажд�
 - **[Jira Service Management API](https://developer.atlassian.com/cloud/jira/service-desk/rest/intro/)** - запросы, очереди, организации
 - **[Assets API](https://developer.atlassian.com/cloud/assets/rest/)** - база данных управления конфигурациями, в Cloud и Data Center
 - **[Teams API](https://developer.atlassian.com/platform/teams/rest/v1/)** - команды и их участники
+- **[Workspace Events](https://developer.atlassian.com/cloud/admin/audit-log/rest/intro/)** - журнал аудита Jira Cloud
 - **[Organization APIs](https://developer.atlassian.com/cloud/admin/organization/rest/)** - администрирование, управление пользователями и SCIM
 - **[Jira Data Center API](https://developer.atlassian.com/server/jira/platform/rest/)** - Jira на своих серверах, платформа и Agile в одной поверхности
 - **[Jira Service Management Data Center API](https://developer.atlassian.com/server/jira-servicedesk/rest/)** - запросы, очереди, типы запросов и организации на своих серверах
@@ -385,6 +386,12 @@ fn proxied_client() -> Result<Client, Box<dyn std::error::Error>> {
 }
 ```
 
+## События аудита Cloud
+
+Включите `audit-log` и передайте исходный ARI рабочего пространства в `jira::audit_log::AuditLogClient`. Для Basic используйте отдельный клиент с адресом `https://api.atlassian.com`. OAuth 2.0 для Cloud выбирает шлюз автоматически. Функция `audit` по-прежнему служит для проверки схем ответов.
+
+[Изменения API, лимиты и миграция с 0.6.1](https://github.com/MrRefactoring/jira.rs/blob/master/docs/atlassian-2027.md)
+
 ## Флаги сборки
 
 По одной фиче на поверхность API; невключённая поверхность не компилируется.
@@ -397,6 +404,7 @@ fn proxied_client() -> Result<Client, Box<dyn std::error::Error>> {
 | `server` | Jira Data Center: платформа и Agile в одной поверхности |
 | `service-desk-server` | Jira Service Management Data Center |
 | `assets` / `assets-server` | Assets в Cloud и в Data Center |
+| `audit-log` | События аудита рабочего пространства и асинхронные запросы |
 | `admin` | Администрирование организации |
 | `teams` | Teams |
 | `user-management` / `user-provisioning` | Управление пользователями и SCIM-провижининг |

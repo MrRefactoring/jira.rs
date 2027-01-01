@@ -345,8 +345,8 @@ suite!(
     api.user_search().find_users().max_results(2),
     "/rest/api/3/user/search",
     "startAt",
-    [Some("0"), Some("2")],
-    |index: usize, empty: bool| if empty {
+    [Some("0"), Some("2"), Some("3")],
+    |index: usize, empty: bool| if empty || index == 2 {
         json!([])
     } else if index == 0 {
         json!([{"accountId": "a"}, {"accountId": "b"}])
@@ -545,4 +545,191 @@ async fn teams_members_carry_cursor_in_optional_body() {
     let requests = server.received_requests().await.unwrap();
     assert_eq!(requests.len(), 2);
     assert_eq!(serde_json::from_slice::<Value>(&requests[1].body).unwrap()["after"], "next");
+}
+
+#[tokio::test]
+async fn software_reads_through_empty_pages_and_stops_at_null() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(|request: &Request| {
+            assert_eq!(query(request, "expand").as_deref(), Some("names,schema"));
+            let page = match query(request, "nextPageToken").as_deref() {
+                None => json!({"issues":[],"isLast":false,"nextPageToken":"a+b"}),
+                Some("a+b") => json!({"issues":[{"id":"1","key":"X-1","self":"url","fields":{
+                    "summary":"test", "softArchived":{"isArchived":true,"archivedBy":{"accountId":"abc"}}
+                }}],"isLast":true,"nextPageToken":null}),
+                _ => return ResponseTemplate::new(400),
+            };
+            ResponseTemplate::new(200).set_body_json(page)
+        })
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = jira::agile::AgileClient::new(client_for(&server));
+    let issues: Vec<_> =
+        api.board().get_issues_for_board(1).expand(["names", "schema"]).stream().try_collect().await.unwrap();
+    let issue = &issues[0];
+    assert_eq!(issue.fields.as_ref().unwrap()["summary"], "test");
+    let archive = issue.typed_fields().unwrap().unwrap().soft_archived.unwrap();
+    assert_eq!(archive.archived_by.unwrap().account_id.as_deref(), Some("abc"));
+}
+
+#[tokio::test]
+async fn software_detects_missing_and_repeated_tokens() {
+    let server = MockServer::start().await;
+    let api = jira::agile::AgileClient::new(client_for(&server));
+
+    for token in [None, Some(""), Some("repeated")] {
+        server.reset().await;
+        Mock::given(method("GET"))
+            .respond_with(
+                ResponseTemplate::new(200).set_body_json(json!({"issues":[], "isLast": false, "nextPageToken": token})),
+            )
+            .mount(&server)
+            .await;
+        let result = api.board().get_issues_for_board(1).stream().try_next().await;
+        assert!(matches!(result, Err(jira::Error::Pagination(_))));
+    }
+}
+
+#[tokio::test]
+async fn assets_uses_the_effective_page_size_when_starting_mid_list() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(|request: &Request| {
+            let page = query(request, "page").unwrap().parse::<i64>().unwrap();
+            ResponseTemplate::new(200).set_body_json(json!({
+                "objectEntries":[{"id":page}], "pageSize":1, "pageNumber":page, "totalFilterCount":3
+            }))
+        })
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = jira::assets_server::AssetsServerClient::new(client_for(&server));
+    let rows: Vec<_> = api.aql().find_objects().page(2).result_per_page("2").stream().try_collect().await.unwrap();
+    assert_eq!(rows.iter().filter_map(|row| row.id).collect::<Vec<_>>(), [2, 3]);
+}
+
+#[tokio::test]
+async fn numbered_pages_do_not_assume_the_requested_size() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(|request: &Request| {
+            let number = query(request, "page").unwrap().parse::<i64>().unwrap();
+            ResponseTemplate::new(200).set_body_json(json!({
+                "options":[{"id":number}],"total":3,
+                "objectEntries":[{"id":number}],"totalFilterCount":3
+            }))
+        })
+        .expect(4)
+        .mount(&server)
+        .await;
+    let api = jira::server::ServerClient::new(client_for(&server));
+    let rows: Vec<_> =
+        api.issue_fields().get_custom_field_options("1").page(2).max_results(2).stream().try_collect().await.unwrap();
+    assert_eq!(rows.iter().filter_map(|row| row.id).collect::<Vec<_>>(), [2, 3]);
+    let assets = jira::assets_server::AssetsServerClient::new(client_for(&server));
+    let rows: Vec<_> = assets.aql().find_objects().page(2).result_per_page("2").stream().try_collect().await.unwrap();
+    assert_eq!(rows.iter().filter_map(|row| row.id).collect::<Vec<_>>(), [2, 3]);
+}
+
+#[tokio::test]
+async fn repeated_asset_page_is_not_emitted_twice() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "objectEntries":[{"id":1}],"pageNumber":1
+        })))
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = jira::assets_server::AssetsServerClient::new(client_for(&server));
+    let mut stream = api.aql().find_objects().stream();
+    assert_eq!(stream.try_next().await.unwrap().unwrap().id, Some(1));
+    assert!(matches!(stream.try_next().await, Err(jira::Error::Pagination(_))));
+    assert!(stream.try_next().await.unwrap().is_none());
+}
+
+#[tokio::test]
+async fn explicitly_nonfinal_pages_require_a_cursor() {
+    let server = MockServer::start().await;
+    Mock::given(wiremock::matchers::any())
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "issues":[],"isLast":false,"nextPageToken":null,"results":[],"pageInfo":{"hasNextPage":true}
+        })))
+        .mount(&server)
+        .await;
+    let api = jira::cloud::CloudClient::new(client_for(&server));
+    let teams = jira::teams::TeamsClient::new(client_for(&server));
+    assert!(matches!(api.issue_search().search_issues().stream().try_next().await, Err(jira::Error::Pagination(_))));
+    assert!(matches!(
+        teams.team_members().fetch_members("o", "t").stream().try_next().await,
+        Err(jira::Error::Pagination(_))
+    ));
+}
+
+#[tokio::test]
+async fn filtered_user_windows_advance_past_short_and_empty_pages() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(|request: &Request| {
+            let start = query(request, "startAt").unwrap().parse::<i64>().unwrap();
+            let users = match start {
+                994 | 998 => json!([{"accountId":start.to_string()}]),
+                996 => json!([]),
+                _ => return ResponseTemplate::new(400),
+            };
+            let body = if request.url.path().ends_with("/query") {
+                json!({"startAt":start,"maxResults":2,"total":1000,"values":users,"isLast":start==998})
+            } else {
+                users
+            };
+            ResponseTemplate::new(200).set_body_json(body)
+        })
+        .expect(6)
+        .mount(&server)
+        .await;
+    let api = jira::cloud::CloudClient::new(client_for(&server));
+    for stream in [
+        api.user_search().find_assignable_users().start_at(994).max_results(2).stream(),
+        api.user_search().find_users_by_query("x").start_at(994).max_results(5).stream(),
+    ] {
+        let users: Vec<_> = stream.try_collect().await.unwrap();
+        assert_eq!(users.iter().filter_map(|u| u.account_id.as_deref()).collect::<Vec<_>>(), ["994", "998"]);
+    }
+}
+
+#[tokio::test]
+async fn capped_cloud_array_continues_to_an_empty_page() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(|request: &Request| {
+            let start = query(request, "startAt").unwrap();
+            ResponseTemplate::new(200).set_body_json(match start.as_str() {
+                "0" | "1" => json!([{"accountId":start}]),
+                _ => json!([]),
+            })
+        })
+        .expect(3)
+        .mount(&server)
+        .await;
+    let api = jira::cloud::CloudClient::new(client_for(&server));
+    let users: Vec<_> = api.users().get_all_users().max_results(10).stream().try_collect().await.unwrap();
+    assert_eq!(users.len(), 2);
+}
+
+#[tokio::test]
+async fn repeated_server_offset_does_not_duplicate_results() {
+    let server = MockServer::start().await;
+    Mock::given(method("GET"))
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "start":0,"isLastPage":false,"values":[{"filename":"a.png"}]
+        })))
+        .expect(2)
+        .mount(&server)
+        .await;
+    let api = jira::service_desk::ServiceDeskClient::new(client_for(&server));
+    let mut stream = api.request().get_attachments_for_request("X-1").stream();
+    assert!(stream.try_next().await.unwrap().is_some());
+    assert!(matches!(stream.try_next().await, Err(jira::Error::Pagination(_))));
 }

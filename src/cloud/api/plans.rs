@@ -200,7 +200,7 @@ impl<'a> GetPlansRequest<'a> {
             request.cursor = position.clone();
             let page = request.send().await?;
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(items, &position, page.cursor.map(Some), page.last.unwrap_or(false)))
+            crate::core::PageStep::token(items, page.cursor, page.last)
         })
     }
 

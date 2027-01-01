@@ -268,7 +268,6 @@ impl<'a> SearchDirectoryGroupsRequest<'a> {
             let items = page.data;
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))
@@ -440,7 +439,6 @@ impl<'a> GetGroupRoleAssignmentsRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))
@@ -1286,7 +1284,7 @@ impl<'a> GetGroupsRequest<'a> {
         }
 
         if let Some(value) = &self.sort_by {
-            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::from_serializable(value)?));
+            config.query.push(("sortBy".to_owned(), crate::core::QueryValue::Json(serde_json::to_value(value)?)));
         }
 
         if let Some(value) = &self.role_ids {
@@ -1311,7 +1309,6 @@ impl<'a> GetGroupsRequest<'a> {
             let items = page.data.unwrap_or_default();
             Ok(crate::core::PageStep::cursor(
                 items,
-                &position,
                 page.links.as_ref().and_then(|links| links.next.clone()).filter(|cursor| !cursor.is_empty()).map(Some),
                 false,
             ))

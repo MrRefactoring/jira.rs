@@ -387,18 +387,13 @@ impl<'a> GetCustomFieldOptionsRequest<'a> {
     /// Reading it needs `TryStreamExt`,
     /// re-exported as [`crate::futures_util`].
     pub fn stream(self) -> futures_util::stream::BoxStream<'a, crate::core::Result<CustomFieldOption>> {
-        let first = (self.page.unwrap_or(1), 0_i64);
+        let first = (self.page.unwrap_or(1), None::<i64>);
 
         crate::core::stream_pages(self, first, |mut request, position| async move {
             request.page = Some(position.0);
             let page = request.send().await?;
             let items = page.options.unwrap_or_default();
-            let count = items.len() as i64;
-            Ok(crate::core::PageStep::new(
-                items,
-                (count > 0 && page.total.is_none_or(|total| position.1 + count < total))
-                    .then_some((position.0 + 1, position.1 + count)),
-            ))
+            crate::core::PageStep::numbered(items, position, None, None, page.total, false)
         })
     }
 

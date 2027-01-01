@@ -1448,12 +1448,7 @@ impl<'a> GetUserListRequest<'a> {
             }
             let page: StreamPage = request.client.send(&config).await?;
             let items = page.values.unwrap_or_default();
-            Ok(crate::core::PageStep::cursor(
-                items,
-                &position,
-                page.next_cursor.map(Some),
-                page.is_last.unwrap_or(false),
-            ))
+            crate::core::PageStep::token(items, page.next_cursor, page.is_last)
         })
     }
 

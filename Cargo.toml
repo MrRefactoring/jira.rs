@@ -28,6 +28,7 @@ admin = []
 agile = []
 assets = []
 assets-server = []
+audit-log = []
 cloud = []
 server = []
 service-desk = []
@@ -85,6 +86,7 @@ features = [
   "assets",
   "assets-server",
   "audit",
+  "audit-log",
   "cloud",
   "jql-parser",
   "server",
