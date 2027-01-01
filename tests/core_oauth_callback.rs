@@ -69,3 +69,23 @@ fn a_state_of_a_different_length_never_matches() {
 
     assert_eq!(error.oauth_code(), Some("invalid_state"));
 }
+
+#[test]
+fn consent_filters_are_repeated_encoded_and_bounded() {
+    use jira::core::oauth::{
+        AuthorizationUrlParams, generate_authorization_url, generate_authorization_url_with_selected_ids,
+    };
+
+    let params = AuthorizationUrlParams::new("app", ["read:jira-work"], "https://example.org", "state");
+    let original = generate_authorization_url(&params);
+    assert!(!original.contains("selectedIds"));
+    let filtered =
+        generate_authorization_url_with_selected_ids(&params, &["site", "ari:cloud:jira::site/a+b"]).unwrap();
+    assert_eq!(filtered, format!("{original}&selectedIds=site&selectedIds=ari%3Acloud%3Ajira%3A%3Asite%2Fa%2Bb"));
+
+    for ids in [vec![], vec!["a"; 51], vec!["a,b"], vec![" "], vec![&"a".repeat(129)[..]]] {
+        assert!(generate_authorization_url_with_selected_ids(&params, &ids).unwrap_err().is_config());
+    }
+
+    assert!(generate_authorization_url_with_selected_ids(&params, &vec!["a".repeat(128); 50]).is_ok());
+}

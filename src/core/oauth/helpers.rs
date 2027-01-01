@@ -148,6 +148,31 @@ pub fn generate_authorization_url(params: &AuthorizationUrlParams) -> String {
     format!("{AUTHORIZE_URL}?{query}")
 }
 
+/// Restrict Cloud consent to 1–50 site IDs, organization IDs or workspace ARIs.
+/// This does not select a runtime site. Use [`generate_authorization_url`] for unrestricted consent.
+pub fn generate_authorization_url_with_selected_ids(
+    params: &AuthorizationUrlParams,
+    selected_ids: &[impl AsRef<str>],
+) -> Result<String> {
+    if !(1..=50).contains(&selected_ids.len()) {
+        return Err(Error::config("Provide between 1 and 50 selectedIds."));
+    }
+
+    let mut url = form_urlencoded::Serializer::new(generate_authorization_url(params));
+
+    for id in selected_ids {
+        let id = id.as_ref();
+
+        if id.trim().is_empty() || id.contains(',') || id.chars().count() > 128 {
+            return Err(Error::config("Each selectedId must be a single nonblank ID of at most 128 characters."));
+        }
+
+        url.append_pair("selectedIds", id);
+    }
+
+    Ok(url.finish())
+}
+
 /// Exchange the authorization `code` from the redirect callback for tokens.
 pub async fn exchange_authorization_code(params: &ExchangeCodeParams) -> Result<TokenResponse> {
     let body = json!({
